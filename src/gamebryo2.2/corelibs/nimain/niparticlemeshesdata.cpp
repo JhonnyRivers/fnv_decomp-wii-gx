@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 
 // src/gamebryo2.2/corelibs/nimain/niparticlemeshesdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niparticlemeshesdata.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -81,8 +85,12 @@ bool NiParticleMeshesData::IsMeshNodeEqual(void* pkObject)
     return reinterpret_cast<EqualityResultByte>((*reinterpret_cast<void***>(mine))[23])(mine, other);
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
 
 // Links the object to kStream, then swaps m_spRootNode to the stream's object, releasing the old one and retaining the new one.
 // @fnv 0x00a98d60
@@ -106,8 +114,12 @@ void NiParticleMeshesData::LinkObject_00a98d60(NiStream& kStream)
 
 void __cdecl _delete(void*, unsigned int);
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 
 inline void NiNode::IncRefCount()
 {
@@ -160,7 +172,9 @@ NiParticleMeshesData::NiParticleMeshesData() throw()
     m_bNeedsPropertyEffectUpdate = false;
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend) throw();
+#endif
 
 // The shared base has no declaration for its particle-removal implementation.
 struct ParticleRemoval : NiParticlesData

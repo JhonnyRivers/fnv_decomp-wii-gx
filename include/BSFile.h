@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #include "NiFile.h"
@@ -21,7 +22,11 @@ public:
     virtual unsigned int GetFileSize();
 
     virtual bool Open(bool, bool); // 0x20
+#if defined(GEKKO)
+    virtual bool AttachFileStream(FILE*);
+#else
     virtual bool AttachFileStream(_iobuf*);
+#endif
     virtual unsigned int GetSize();
     virtual unsigned int Read(BSStringT<wchar_t>&, unsigned int);
     virtual unsigned int Read(BSStringT<char>&, unsigned int);

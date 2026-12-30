@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nidefaultavobjectpalette_decls.h: declares NiBinaryStream
 #ifndef NIDEFAULTAVOBJECTPALETTE_DECLS_H
 #define NIDEFAULTAVOBJECTPALETTE_DECLS_H
@@ -23,7 +27,9 @@ template <class T> void ReadBinaryValue(NiStream& stream, T& value)
 }
 
 extern NiFixedString EmptyFS;
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 void __cdecl NiFree(void*);
 
 #endif

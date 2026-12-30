@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 
 // src/gamebryo2.2/corelibs/nimain/nirenderer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirenderer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -55,7 +59,9 @@ void __stdcall NiRenderer_GetViewerStrings(StrArr* pkStrings)
 }
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs) throw();
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p) throw();
+#endif
 
 static __forceinline void ReleaseRendererObject(NiObject* object) throw()
 {

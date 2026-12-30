@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nidynamiceffect_decls.h: stream and pool helpers
 #ifndef FNV_NIDYNAMICEFFECT_DECLS_H
 #define FNV_NIDYNAMICEFFECT_DECLS_H
@@ -6,7 +10,9 @@
 #include "../../../../include/NiTListItem.h"
 #include "../../../../include/RecursiveSpinLock.h"
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
+#endif
 
 template <class T> inline void ReadBinaryValue(NiStream& stream, T& value)
 {

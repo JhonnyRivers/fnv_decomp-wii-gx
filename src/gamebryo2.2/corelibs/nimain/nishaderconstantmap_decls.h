@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nishaderconstantmap_decls.h: declares NiGlobalStringTable, NiFixedString, NiShaderConstantMap, ShaderConstantMapEntry
 #ifndef NISHADERCONSTANTMAP_DECLS_H
 #define NISHADERCONSTANTMAP_DECLS_H
@@ -5,8 +9,12 @@
 class IMemoryHeap;
 #include "MemoryManager.h"
 extern MemoryManager g_memoryManager;
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 class NiGlobalStringTable
 {
   public:

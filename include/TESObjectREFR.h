@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #include "TESForm.h"
@@ -53,8 +54,8 @@ class Idle;
 struct ResultList;
 }
 
-enum OBJECT_ACTION;
-enum RADIO_RANGE_TYPE;
+#include "OBJECT_ACTION.h"
+#include "RADIO_RANGE_TYPE.h"
 
 // pdb: class TESObjectREFR, size 0x68, bases: TESForm, TESChildCell, 6 members
 class TESObjectREFR : public TESForm, public TESChildCell

@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nishader.cpp: NiShader (10 functions)
 
 #include "../../../../include/NiShader.h"
@@ -30,7 +34,9 @@ extern int DAT_0109f584;
 extern int DAT_0101dce4;
 extern char* DAT_0109b220;
 extern volatile long DAT_011f4400;
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 void __cdecl FUN_00aa1460(void*, unsigned int);
 
 // Preserve the scalar deleting destructor's register ABI using the shared layout.

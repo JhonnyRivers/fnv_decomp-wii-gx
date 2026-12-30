@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 extern "C" void* DAT_0109babc;
 
 // NiNode.h and NiTexturingProperty.h currently declare incompatible NiTArray
@@ -11,8 +15,12 @@ extern "C" void* DAT_0109babc;
 #include "../../../../include/NiSourceTexture.h"
 #include "../../../../include/NiStream.h"
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
 
 inline void NiRefObject::IncRefCount()

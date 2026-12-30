@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #include "../../../../include/NiTStringPointerMap.h"
 // gamebryo2.2/corelibs/nimain/ninode.cpp: NiNode, ChildNode, ChildArray, NiPointLight and more (37 functions)
 
@@ -75,8 +79,12 @@ class CloningProcess
     NiTStringPointerMap<ShaderBufferRecord*>* m_pCloneMap;
 };
 
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 inline void NiRefObject::IncRefCount()
 {
     InterlockedIncrement((volatile long*)&m_uiRefCount);
@@ -554,7 +562,9 @@ void* __fastcall FUN_00a5ece0(void* pThis, int, unsigned int flags)
     return pThis;
 }
 
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct NodeStub
 {
     virtual void V00();
@@ -633,7 +643,9 @@ void __fastcall ReleaseChildRef(NiNode* node, int, unsigned int uiIndex)
 }
 
 namespace fnv_00a5d8f0 {
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct NodeStub
 {
     virtual void V00();
@@ -931,7 +943,9 @@ bool __fastcall RegisterChildStreamables(NiNode* node, int, NiStream& kStream)
 }  // namespace fnv_00a5e5b0
 
 namespace fnv_00a89890 {
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct ArrStub
 {
     NiRefObject* m_kPointA[7];
@@ -962,7 +976,9 @@ void __fastcall NiPropertyState_dtor(ArrStub* self)
 }  // namespace fnv_00a89890
 
 namespace fnv_00a93ea0 {
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct NodeStub
 {
     virtual void V00();
@@ -1190,8 +1206,12 @@ void StandInNode::ApplyTransformToChildren(const NiMatrix3& kMat, const StandInP
     }
 }
 
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 
 struct ChildNode;
 
@@ -2034,8 +2054,12 @@ void SUNode::NiNode_SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelect
 }
 
 namespace fnv_00a5e690 {
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* p);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* p);
+#endif
 
 struct NiRefA
 {
@@ -2166,8 +2190,12 @@ void S00a5e690_Obj::GetChild(unsigned int i, NiRefA** aspAVObject)
 }  // namespace fnv_00a5e690
 
 namespace fnv_00a5e780 {
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct RefObj
 {
     virtual void V00() throw();
@@ -2461,8 +2489,12 @@ void Node::ReadChildListFromStream(NiStream* kStream)
 
 namespace fnv_00a5ed10 {
 struct HeldChild;
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 
 struct ChildNode;
 

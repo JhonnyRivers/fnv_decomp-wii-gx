@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #include "TESObject.h"
@@ -37,13 +38,14 @@ public:
     };
 
     unsigned char unk18[0xC];
+    struct BoundDataView
+    {
+        Bounds kMinBoundsCur;
+        Bounds kMaxPoint;
+    };
     union
     {
         TESBoundObject__BOUND_DATA TESBoundObjectBounds;
-        struct TESBoundObjectBounds
-        {
-            Bounds kMinBoundsCur;
-            Bounds kMaxPoint;
-        } kBoundData;
+        BoundDataView kBoundData;
     };
 };

@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #include "NiProperty.h"
@@ -42,7 +43,7 @@ class NiShadeProperty : public NiProperty
     NiShadeProperty& operator=(const NiShadeProperty& property);
 
     static NiObject* CreateObject();
-#ifndef __clang__   // declared, never defined or called; clang takes it for an override of NiProperty::GetType
+#if !defined(__clang__) && !defined(__GNUC__)   // MSVC-only unused declaration
     static int GetType();
 #endif
     static NiShadeProperty* GetDefault();

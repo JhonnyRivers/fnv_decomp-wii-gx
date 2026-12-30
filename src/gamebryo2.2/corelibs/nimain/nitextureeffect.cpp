@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 
 // gamebryo2.2/corelibs/nimain/nitextureeffect.cpp
 // NiTextureEffect: static texture-type string table init.
@@ -130,8 +134,12 @@ bool FUN_00a92a30_shell::NiTextureEffect_RegisterStreamables(NiStream& kStream)
 }
 
 namespace fnv_00a929d0 {
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 struct FUN_00a929d0_Holder : NiDynamicEffect
 {
     char _pad[0x60];
@@ -513,8 +521,12 @@ void* __cdecl NiTextureEffect_CreateObject()
     return 0;
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 struct TextureRef
 {
     virtual void Destroy();

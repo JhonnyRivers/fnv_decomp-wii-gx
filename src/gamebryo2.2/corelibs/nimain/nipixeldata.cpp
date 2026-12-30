@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nipixeldata.cpp: NiPixelData (13 functions)
 
 #include "../../../../include/NiPixelData.h"
@@ -350,8 +354,12 @@ void NiPixelData::GetViewerStrings(NiViewerStringsArray* strings)
     pkStrings->AppendReference(pcString);
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
+#endif
 struct RendererDataBase_s
 {
     void LinkObject(NiStream& kStream);

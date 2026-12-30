@@ -1,9 +1,17 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nioldscreenspace.cpp: NiScreenPolygon, NiScreenGeometry, Holder, HolderBase and more (45 functions)
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 #include "../../../../include/ImageSpaceTexture.h"
 #include "../../../../include/NiPointer.h"
 #include "../../../../include/NiPoint2.h"

@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 
 // src/gamebryo2.2/corelibs/nimain/nishadeproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nishadeproperty.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -117,8 +121,12 @@ bool NiShadeProperty::NiCullingProperty_IsEqual(NiObject* pkObject)
     return n;
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
 inline void ReleaseProperty(NiShadeProperty* property)

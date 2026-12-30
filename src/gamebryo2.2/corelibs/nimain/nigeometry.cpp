@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 extern unsigned int DAT_011f42a0;
 
 #include "../../../../include/NiTStringPointerMap.h"
@@ -51,8 +55,12 @@ inline bool NiGeometry::GetFlag13() const { return (m_uFlags >> 13) & 1; }
 class CloningProcess;
 template <class T> void ReadBinaryValue(NiStream& stream, T& value);
 template <> void ReadBinaryValue<unsigned int>(NiStream& stream, unsigned int& value);
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* value);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
+#endif
 template <class T> inline NiPointer<T>::NiPointer() : m_pObject(0) {}
 template <class T> inline NiPointer<T>::NiPointer(T* pkNew) : m_pObject(pkNew)
 {

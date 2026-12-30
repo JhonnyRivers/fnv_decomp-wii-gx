@@ -35,6 +35,11 @@ Legenda obrigatória:
   - Avanço M1 em 2026-12-30 por `@codex` em `main`. Substituídas declarações de enums por includes existentes, adaptados os includes de templates para GCC e o armazenamento de tipos de arquivo no Wii. Layout de `PathingAvoidNode` verificado por `static_assert`.
   - Evidência: `powershell -ExecutionPolicy Bypass -File tools/wii_probe_bscore.ps1` → 21/29 unidades compiladas em objetos PowerPC, exit 1. Resultados e logs em `build/wii/bscore-probe/`. O build do bootstrap passou com `make -B -f Makefile.wii` (exit 0).
   - Pendentes: 8 unidades de bscore com erros de templates, tipos e I/O. A sondagem compila separadamente e ainda não valida link do motor.
+
+  - Rodada M1 de 2026-12-30 por `@codex` em `main`. `tools/wii_probe_bscore.ps1` compilou 29/29 unidades PowerPC, exit 0. Ajustados tipos de arquivo, templates, declarações e adaptações de atomics.
+  - Sondagem adicional com `tools/wii_probe_module.ps1` compilou `bssystem` 20/23, `bssystemutilities` 12/13, `bsmain` 3/10, `nimain` 152/202 e `nisystem` 19/25. Resultados por unidade em `build/wii/module-probe/`.
+  - M1 permanece bloqueada por APIs Windows, propriedades MSVC, SSE e outras diferenças de C++. As sondagens geram objetos independentes. O motor completo ainda não foi compilado ou ligado.
+  - Build do bootstrap `make -B -f Makefile.wii` → exit 0. Dolphin expanded → `COMPAT_OK`, `HEADER_OK`, `OS_OK`, `FRAMES_10_OK`.
 - `[!]` **M2 — Camada PAL Base (`PAL_OS`, `PAL_Memory`, `PAL_FS`)** (`@opencode/*`, branch `feat/m2-pal-base`, worktree `.worktrees/m2-pal-base`, 2026-12-29)
   - Escopo: `PAL_OS` sobre Tuxedo (`libogc` 3.x), `PAL_Memory` estilo NVHR separando MEM1/MEM2 com telemetria e modo debug expandido, `PAL_FS` POSIX/`libfat`/`libdvm` para HDD USB 2.0 (IOS58).
   - Critério de DONE: teste automatizado lê/faz parse de `.esm`/`.bsa` de teste no Dolphin e imprime métricas de memória sem leaks/crashes.

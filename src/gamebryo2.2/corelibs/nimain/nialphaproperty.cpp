@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nialphaproperty.cpp: NiAlphaProperty (12 functions)
 
 #include "../../../../include/BSFadeNode.h"
@@ -71,7 +75,9 @@ unsigned char __fastcall IsAlphaPropertyEqual(NiAlphaProperty* self, int, NiObje
            ((unsigned char)(self->m_uFlags >> 13) & 1) == ((unsigned char)(pkAlpha->m_uFlags >> 13) & 1);
 }
 
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct RefObj
 {
     virtual void Destroy();
@@ -151,7 +157,9 @@ struct NiPropertyCtorStub
     void NiDitherProperty_CreateObject();
 };
 extern unsigned char vftable_NiAlphaProperty[];
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 
 // Allocates a 0x1c-byte NiAlphaProperty, initialises its vtable and flags, and stores it in DAT_011f4410 with reference counting.
 // @fnv 0x00a5cef0

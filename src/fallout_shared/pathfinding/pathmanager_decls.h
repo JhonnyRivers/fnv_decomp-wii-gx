@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #include "../../../include/Pathing.h"
 #include "../../../include/RecursiveSpinLock.h"
 // fallout_shared/pathfinding/pathmanager_decls.h: unit-specific path manager declarations
@@ -6,12 +7,7 @@
 class WaitableObject;
 class PathingRequest;
 
-enum PATHING_MESSAGE_TYPE
-{
-    PATHING_MESSAGE_TYPE_PMT_UNDEF = -1,
-    PATHING_MESSAGE_TYPE_PMT_OK = 0,
-    PATHING_MESSAGE_TYPE_PMT_ERROR = 1
-};
+#include "../../../include/PATHING_MESSAGE_TYPE.h"
 
 // pdb: class ActorPathingMessage, size 0x8, 2 members
 class ActorPathingMessage

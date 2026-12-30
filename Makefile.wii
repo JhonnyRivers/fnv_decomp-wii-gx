@@ -1,3 +1,4 @@
+# Wii portability adaptations authored by Codex, 2026-12-30.
 #---------------------------------------------------------------------------------
 # Makefile.wii ? Native Nintendo Wii build for fnv_decomp-wii-gx
 # Separate from tools/build_and_match.py (byte-matching PC build).
@@ -48,7 +49,7 @@ OPT_FLAGS   := -O2
 COMMON_FLAGS := -g $(OPT_FLAGS) -Wall -Wextra -ffunction-sections -fdata-sections $(MACHDEP) $(INCLUDES)
 
 CFLAGS      := $(COMMON_FLAGS)
-CXXFLAGS    := $(COMMON_FLAGS) -std=gnu++17 -fno-exceptions -fno-rtti
+CXXFLAGS    := $(COMMON_FLAGS) -std=gnu++17 -fno-exceptions -frtti
 ASFLAGS     := -g $(MACHDEP) $(INCLUDES)
 
 ifeq ($(AUTOTEST_EXIT),1)

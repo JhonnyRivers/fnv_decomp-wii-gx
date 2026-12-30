@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 // bscore/oei_io_thread_decls.h: declares IORequest, IO_Thread
 #ifndef FNV_OEI_IO_THREAD_DECLS_H
 #define FNV_OEI_IO_THREAD_DECLS_H
@@ -7,14 +8,20 @@
 #include "RecursiveLock.h"
 #include "_RTL_CRITICAL_SECTION.h"
 
+#if defined(GEKKO)
+#include <stdio.h>
+typedef FILE FnvIOFile;
+#else
 struct _iobuf;
 extern "C" int __cdecl fseek(_iobuf*, long, int);
 extern "C" size_t __cdecl fread(void*, size_t, size_t, _iobuf*);
 extern "C" size_t __cdecl fwrite(const void*, size_t, size_t, _iobuf*);
+typedef _iobuf FnvIOFile;
+#endif
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*, long, long*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+
+
 extern "C" void(__stdcall* fnv_EnterCriticalSection)(_RTL_CRITICAL_SECTION*);
 extern "C" void(__stdcall* fnv_LeaveCriticalSection)(_RTL_CRITICAL_SECTION*);
 
@@ -51,7 +58,7 @@ enum Seek_Whence_Type
 class IORequest
 {
   public:
-    _iobuf* m_pFile;
+    FnvIOFile* m_pFile;
     IO_Request_Type m_eRequestType;
     Seek_Whence_Type m_eSeekWhence;
     void* m_pBuffer;

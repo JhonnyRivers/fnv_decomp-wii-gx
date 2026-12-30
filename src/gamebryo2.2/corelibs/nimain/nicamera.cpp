@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nicamera.cpp: NiCamera, ComparableCamera, CamLook, ScreenCamera and more (20 functions)
 
 #include "../../../../include/BSFadeNode.h"
@@ -35,8 +39,12 @@ extern MemoryManager g_memoryManager;
 extern const double runtimeInitializationDouble2;
 extern "C"
 {
+#if !defined(GEKKO)
     __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
+#endif
+#if !defined(GEKKO)
     __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
+#endif
 }
 
 

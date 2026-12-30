@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #include "../../include/BSStringT.h"
 // bscore/bssimplelist_h_unit.cpp: RangeConsumer, CopyOwner, Thing (41 functions)
 
@@ -1565,6 +1566,7 @@ bool Thing::NavMeshObstacleManager_ProcessDisabledNavMeshes()
     return true;
 }
 
+#if !defined(GEKKO)
 #include <windows.h>
 struct _TREEITEM;
 typedef _TREEITEM* HTREEITEM;
@@ -1610,6 +1612,8 @@ void FUN_004d65a0_Class::ProcessTreeItemHandles_004d65a0(unsigned int key)
     }
 }
 
+
+#endif
 
 // The original texture-list getter shares the no-argument thiscall body at 0x00500940.
 // The shared class has no declaration for it; fastcall passes the model in ECX.

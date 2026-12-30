@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #include "../../../../include/StrArr.h"
 #include "../../../../include/NiRefObject.h"
 #include "../../../../include/NiObject.h"
@@ -119,8 +123,12 @@ void NiLODNode::SaveBinary_00a99310(NiStream& kStream)
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spLODData.m_pObject));
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
 inline void NiRefObject::DecRefCount()
 {
     if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)

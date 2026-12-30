@@ -53,3 +53,7 @@ python tools/gdb_verify.py --elf build/fnv_wii.elf --port 2159
 - **C++** (`-fno-exceptions`) para motor, gameplay, IA, cena e integração com `fnv_decomp`.
 - **Paired Singles** em `PAL_Math` para matrizes 4×4 (2.29x), FP em lote (1.64x) e Vec4 FMA (1.21x).
 - **Assembly PPC** apenas onde medido (ex.: transformações 3D em lote, 1.15x). Vetores 3D simples ficam em C `-O3`.
+
+## Créditos de autoria
+
+Ao alterar código, registre @codex ou Codex como autor das adaptações feitas pelo agente. Preserve os créditos e as referências de autoria existentes.

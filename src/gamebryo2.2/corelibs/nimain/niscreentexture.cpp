@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #include "../../../../include/NiRenderer.h"
 #include "../../../../include/NiScreenTexture.h"
 #include "../../../../include/NiColorA.h"
@@ -46,7 +50,9 @@ bool NiScreenTexture::RegisterStreamables(NiStream& kStream)
 
 extern int DAT_010a048c;
 void __cdecl _NiFreeAlias(void*);
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 // @fnv 0x00a95590
 // src: GUESS 0x00a95590 (confidence: medium)
 // pdb: NiScreenTexture::~NiScreenTexture | NiScreenTexture.obj | retail, object-file run extension, low
@@ -184,7 +190,9 @@ void ScreenRectArray::NiTSet_NiScreenTexture_ScreenRect_NiTMallocInterface_NiScr
     }
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 struct RectCopy
 {
     short top, left;

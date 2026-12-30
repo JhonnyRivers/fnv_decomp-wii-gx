@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #if defined(GEKKO)
@@ -7,7 +8,19 @@ struct _FILETIME {
     uint32_t dwLowDateTime;
     uint32_t dwHighDateTime;
 };
-union _ULARGE_INTEGER;
+class _ULARGE_INTEGER;
+struct _SYSTEMTIME {
+    uint16_t wYear, wMonth, wDayOfWeek, wDay;
+    uint16_t wHour, wMinute, wSecond, wMilliseconds;
+};
+struct _WIN32_FIND_DATAA {
+    uint32_t dwFileAttributes;
+    _FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
+    uint32_t nFileSizeHigh, nFileSizeLow, dwReserved0, dwReserved1;
+    char cFileName[260];
+    char cAlternateFileName[14];
+};
+static_assert(sizeof(_WIN32_FIND_DATAA) == 320, "Win32 file data storage layout");
 #else
 #include <windows.h>
 #endif

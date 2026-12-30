@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nismartpointer_decls.h: unit-specific declarations
 #ifndef FNV_NISMARTPOINTER_DECLS_H
 #define FNV_NISMARTPOINTER_DECLS_H
@@ -11,8 +15,12 @@
 #include "../../../../include/PathingRequest.h"
 
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
+#endif
 
 class WaitableObject
 {

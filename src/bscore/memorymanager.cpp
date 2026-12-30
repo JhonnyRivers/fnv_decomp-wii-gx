@@ -1,3 +1,8 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#include "../../include/_RTL_CRITICAL_SECTION.h"
+#if defined(GEKKO)
+#include <malloc.h>
+#endif
 // bscore/memorymanager.cpp: MemoryManager, TESQuest, TESActorBaseData, Actor and more (21 functions)
 
 #include "memorymanager_identity.h"
@@ -68,7 +73,11 @@ unsigned int MemoryManager::Size(const void* apPtr)
             else
             {
                 unsigned int systemSize = 0;
+#if defined(GEKKO)
+                systemSize = (unsigned int)malloc_usable_size(const_cast<void*>(apPtr));
+#else
                 systemSize = _msize(const_cast<void*>(apPtr));
+#endif
                 size = systemSize;
             }
         }

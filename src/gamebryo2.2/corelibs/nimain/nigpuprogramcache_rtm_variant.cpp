@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #include <new>
 #include "../../../../include/MemoryManager.h"
 #include "../../../../include/NiFile.h"
@@ -42,8 +46,12 @@ struct FUN_00aa2200
     unsigned char initialized;
     FUN_00aa2200();
 };
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 extern char* _EmptyFS;
 inline NiObjPtr& NiObjPtr::operator=(const NiObjPtr& p)
 {
@@ -328,8 +336,12 @@ __declspec(noinline) void OwnerMap::GetNextEntry(MapItem*& pos, NiFixedString& k
     pos = 0;
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 
 extern char* _EmptyFS;
 

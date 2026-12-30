@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #ifndef FNV_NITFIXEDSTRINGMAP_DECLS_H
 #define FNV_NITFIXEDSTRINGMAP_DECLS_H
 
@@ -6,8 +10,12 @@
 
 class NiAVObject;
 extern NiFixedString EmptyFS;
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 
 #include "../../../../include/NiTFixedStringMap.h"
 typedef NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString, NiAVObject*> >, NiAVObject*> NiAVObjectFixedStringMap;

@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #include "../../../../include/BSThreadCriticalSectionPC.h"
 // gamebryo2.2/corelibs/nimain/nistream.cpp: NiStream, NiStreamImpl, ThisObj, Receiver and more (64 functions)
 #include "../../../../include/MEM_CONTEXT.h"
@@ -58,8 +62,12 @@ class ImageSpaceTexture;
 #include "../../../../include/hkPackedNiTriStripsData.h"
 #include "../../../../include/bhkLiquidAction.h"
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 #include "../../../../include/NiTNewInterface.h"
 #include "../../../../include/NiTArray.h"
 #include "../../../../include/NiTLargeArray.h"
@@ -1220,8 +1228,12 @@ unsigned int __cdecl NiStream_GetVersionFromString(const char* pcVersionString)
     return value;
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 
 template <> void NiTLargeArray<NiFixedString, NiTNewInterface<NiFixedString> >::SetSize(unsigned int) throw();
 
@@ -2720,7 +2732,9 @@ static __forceinline void ReadStream(NiBinaryStream* s, char* buf, unsigned int 
 char* __cdecl FUN_00a5b690(char* p);
 char* __cdecl _NiMalloc_00aa1070(unsigned int size);
 void __cdecl _NiFree_00aa10f0(char* p);
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+#endif
 
 // NiStream.h lacks the char** string-table reader used at 0x00a64ea0.
 class Cls_a64ea0
@@ -2798,8 +2812,12 @@ void Cls_a64ea0::NiStream_LoadCStringAsFixedString(char** kString)
     }
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 
 void* __cdecl NiTObjectArray_NiPointer_NiScreenTexture_NiTObjectArray_NiPointer_NiScreenTexture(unsigned int);
 void __cdecl FUN_00a47600(void*);
@@ -3073,8 +3091,12 @@ namespace fnv_00a65800 {
 extern "C" int __cdecl strcmp(const char* pA, const char* pB);
 extern "C" int __cdecl strcpy_s(char* pDest, unsigned int uiSize, const char* pSrc);
 extern "C" int __cdecl strcat_s(char* pDest, size_t uiSize, const char* pSrc);
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
+#endif
 
 __declspec(nothrow) void* __cdecl _NiMalloc_00aa1070(unsigned int uiSize);
 __declspec(nothrow) void __cdecl _NiFree_00aa10f0(void* pvMem);
@@ -3157,7 +3179,9 @@ bool NiStream::LoadRTTIAndObjects()
 namespace fnv_00a65b00 {
 void* __cdecl _NiMalloc_00aa1070(unsigned int size) throw();
 void __cdecl _NiFree_00aa10f0(void* apMemory) throw();
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*) throw();
+#endif
 
 template <class T> __forceinline void NiStreamLoad(NiBinaryStream& kStream, T& value)
 {

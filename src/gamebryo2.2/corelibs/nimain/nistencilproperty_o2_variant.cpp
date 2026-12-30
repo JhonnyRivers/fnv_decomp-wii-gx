@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 
 // src/gamebryo2.2/corelibs/nimain/nistencilproperty_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/nimain/nistencilproperty.cpp functions whose prologue its flags cannot
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
@@ -88,7 +92,9 @@ void* __cdecl NiStencilProperty_CreateObject()
 }
 
 extern NiObject* DAT_011f4a14;
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 // @fnv 0x00a6f4d0
 // src: XBOX_PDB 0x00a6f4d0
 // pdb: NiStencilProperty::_SDMShutdown | NiStencilProperty.obj | retail, upstream name already matches, high

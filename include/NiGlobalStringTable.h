@@ -1,9 +1,14 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 typedef char* GlobalStringHandle;
 
+#if defined(_MSC_VER)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
+#else
+#include "fnv_interlocked_compat.h"
+#endif
 
 // pdb: class NiGlobalStringTable, size 0x2100 (here 0x1), 2 members
 class NiGlobalStringTable

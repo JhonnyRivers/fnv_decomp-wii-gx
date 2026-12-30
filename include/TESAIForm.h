@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #include "BaseFormComponent.h"
@@ -115,9 +116,6 @@ public:
     // Explicit cleanup through DestroyPackageList() avoids the shared PackageList destructor.
     union
     {
-        struct
-        {
-            PackageList packages;
-        };
+        PackageList packages;
     };
 };

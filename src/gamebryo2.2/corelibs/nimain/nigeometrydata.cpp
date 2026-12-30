@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nigeometrydata.cpp: NiGeometryData, NiGeometryDataRecovered, NiGeometryDataCmp, GeomData and more (36 functions)
 
 #include "nigeometrydata_decls.h"
@@ -432,7 +436,9 @@ struct FUN_00a67c70_shell : public NiGeometryData
     void NiGeometryData_dtor();
 };
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
+#endif
 
 extern MemoryManager g_memoryManager;
 extern NiObjectGroup* DAT_011f4880;

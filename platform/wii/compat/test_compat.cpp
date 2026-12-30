@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 /* platform/wii/compat/test_compat.cpp
  *
  * M1 smoke test for the Wii compat layer (msvc_compat.h + endian_wii.h).
@@ -9,6 +10,9 @@
 #include "msvc_compat.h"
 #include "endian_wii.h"
 #include "x86_intrinsics_compat.h"
+#if defined(GEKKO)
+#include "../../../include/fnv_interlocked_compat.h"
+#endif
 
 #include <stdio.h>
 #include <string.h>
@@ -160,6 +164,11 @@ extern "C" int fnv_wii_m1_compat_selftest(void)
     failures += (fnv_test_fastcall(40, 2) == 42) ? 0 : 1;
     failures += (fnv_test_noinline(21) == 42) ? 0 : 1;
     failures += fnv_test_endian();
+#if defined(GEKKO)
+    volatile long counter = 0;
+    if (InterlockedIncrement(&counter) != 1 || InterlockedDecrement(&counter) != 0)
+        ++failures;
+#endif
 
     (void)fnv_test_aligned_buf;
     (void)fnv_test_timebase;

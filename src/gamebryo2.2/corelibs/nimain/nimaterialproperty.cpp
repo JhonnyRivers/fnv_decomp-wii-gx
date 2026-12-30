@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nimaterialproperty.cpp (8 functions)
 
 #include "../../../../include/BSFadeNode.h"
@@ -47,8 +51,12 @@ template <class T> inline void ReadBinaryValue(NiStream& stream, T& value)
     stream.m_pkIstr->Read(&value, sizeof(T));
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 
 // Preserve the property unit's inlined reference-count operations.
 inline void NiRefObject::IncRefCount()
@@ -166,7 +174,9 @@ bool __fastcall NiMaterialProperty_IsEqual(const NiMaterialProperty* pThis, void
 }
 
 extern void* DAT_011f4a64;
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct Holder
 {
     virtual void f0();

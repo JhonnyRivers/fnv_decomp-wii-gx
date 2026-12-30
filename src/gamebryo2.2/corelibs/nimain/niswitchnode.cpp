@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiObject.h"
 #include "../../../../include/NiObjectNET.h"
@@ -157,8 +161,12 @@ void FUN_00a944a0_shell::SetChildAtIndex(unsigned int i, NiAVObject* pkChild, Ni
     NiNode::SetAtAlt(i, pkChild, aspAVObject);
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 
 template <> __declspec(nothrow) inline NiPointer<NiRefObject>::NiPointer() : m_pObject(0)
 {
@@ -264,8 +272,12 @@ template <> __declspec(nothrow) inline NiPointer<NiAVObject>& NiPointer<NiAVObje
 }
 
 namespace fnv_00a93dd0 {
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* plValue);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* plValue);
+#endif
 
 struct A93DD0Node : NiSwitchNode
 {

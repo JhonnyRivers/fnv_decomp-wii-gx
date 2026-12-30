@@ -1,3 +1,4 @@
+# Wii portability adaptations authored by Codex, 2026-12-30.
 param(
     [string]$Compiler = "C:\devkitPro\devkitPPC\bin\powerpc-eabi-g++.exe"
 )
@@ -14,7 +15,7 @@ try {
         $log = Join-Path $out ($stem + ".log")
         $obj = Join-Path $out ($stem + ".o")
         $ErrorActionPreference = "Continue"
-        & $Compiler -std=gnu++17 -fno-exceptions -fno-rtti -DGEKKO -DHW_RVL -Iinclude -include platform/wii/compat/msvc_compat.h -fmax-errors=3 -c $file.FullName -o $obj *> $log
+        & $Compiler -std=gnu++17 -fno-exceptions -frtti -DGEKKO -DHW_RVL -Iinclude -include platform/wii/compat/msvc_compat.h -fmax-errors=3 -c $file.FullName -o $obj *> $log
         $ErrorActionPreference = "Stop"
         [pscustomobject]@{ File = $file.Name; Exit = $LASTEXITCODE }
     }

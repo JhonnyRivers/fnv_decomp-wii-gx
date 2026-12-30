@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #include "BaseFormComponent.h"
@@ -17,7 +18,7 @@ class IDebugText;
 class QueuedFile;
 class TESBoundObject;
 class TESModel;
-enum IO_TASK_PRIORITY;
+#include "IO_TASK_PRIORITY.h"
 
 template <class T, unsigned int Growth> class BSSimpleArray;
 template <class Key, class Value> class NiTMap;

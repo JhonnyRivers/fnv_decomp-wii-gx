@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 
 // src/gamebryo2.2/corelibs/nimain/nifogproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nifogproperty.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -10,7 +14,9 @@
 #include "../../../../include/NiProperty.h"
 
 extern NiFogProperty* DAT_011f5f3c;
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 // Releases the global fog property and clears the pointer.
 // @fnv 0x00a9a120
 // src: COMMUNITY 0x00a9a120
@@ -359,7 +365,9 @@ void FogPropertyRoutines::SaveBinary(NiStream& kStream)
     self->m_kColor.SaveBinary(kStream);
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
 inline void NiRefObject::IncRefCount()
 {
     InterlockedIncrement(reinterpret_cast<volatile long*>(&m_uiRefCount));

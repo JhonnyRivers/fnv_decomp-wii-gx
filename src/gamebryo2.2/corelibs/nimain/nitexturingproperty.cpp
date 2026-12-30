@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nitexturingproperty.cpp: Holder, NiTexturingProperty, Map, MyThis and more (44 functions)
 
 #include "../../../../include/NiTexturingProperty.h"
@@ -12,8 +16,12 @@
 #include "../../../../include/NiTPrimitiveArray.h"
 #include "../../../../include/MemoryManager.h"
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 extern MemoryManager g_memoryManager;
 
 // The shared declaration exposes the operations; retain this unit's inline transfers.
@@ -439,7 +447,9 @@ const char* const* NiDynamicEffect_GetRTTI()
     return &g_011f4a28_arg1;
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 struct FUN_00a69e00
 {
     unsigned short m_usFlags;

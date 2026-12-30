@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nitexture.cpp: NiObjectNET, NiTexture, Elements (13 functions)
 
 #include "../../../../include/MemoryManager.h"
@@ -8,7 +12,9 @@
 
 extern "C" void(__stdcall* fnv_EnterCriticalSection)(void*);
 extern "C" void(__stdcall* fnv_LeaveCriticalSection)(void*);
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
+#endif
 extern unsigned char DAT_011f4380;
 
 // Removes the extra-data entry at index under a critical section, releasing its reference and shifting the remaining entries down.

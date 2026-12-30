@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #include "../../../../include/NiTArray.h"
 
 // src/gamebryo2.2/corelibs/nimain/nicullingproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nicullingproperty.cpp).
@@ -86,8 +90,12 @@ void __thiscall NiCullingProperty::LoadBinary_00a8f650(NiStream& kStream)
 extern void* __cdecl Object_DispatchCommandFour(unsigned int);
 extern "C" void __fastcall FUN_00a5c200(void*);
 extern int DAT_0109f68c;
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 
 __forceinline void DecCullingPropertyRef(NiCullingProperty* property)
 {

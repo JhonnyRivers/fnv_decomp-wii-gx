@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/niimageconverter.cpp: NiImageConverter, ImageOwner (17 functions)
 
 #include "../../../../include/NiImageConverter.h"
@@ -17,8 +21,12 @@ NiImageConverter* NiImageConverter::GetSharedImageConverter()
     return DAT_011f4a7c;
 }
 
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 extern long volatile DAT_011f4400;
 inline NiRefObject::NiRefObject() : m_uiRefCount(0)
 {
@@ -154,8 +162,12 @@ bool __stdcall ArePixelFormatsEqual(void* apFormatA, void* apFormatB)
 }
 
 namespace fnv_00a76960 {
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 struct FileNameComponents
 {
     FileNameComponents(const char* pcFullPath);

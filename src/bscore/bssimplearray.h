@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #include "../../include/BSSimpleArray.h"
 // bscore/bssimplearray.h: declares SearchBounds
 #ifndef BSSIMPLEARRAY_H
@@ -8,6 +9,12 @@
 namespace Tile {
 class Value;
 }
+
+// Explicit declarations precede uses that would instantiate these members.
+template <> void BSSimpleArray<PathingAvoidNode, 1024>::_InitialSetup(unsigned int, unsigned int);
+template <> void BSSimpleArray<Tile::Value*, 8>::Insert(unsigned int, Tile::Value*&);
+template <> unsigned int BSSimpleArray<Tile::Value*, 8>::ReserveIndex();
+template <> void BSSimpleArray<Tile::Value*, 8>::ReallocateStorage(unsigned int, unsigned int);
 
 template <>
 // @fnv 0x00A0CB90
@@ -255,7 +262,7 @@ SandboxProcedureData::SandboxProcedureData()
 // Do not define the covered construction helper until its own callees are admissible.
 // @fnv 0x006E3DE0
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::_DeallocateBuffer | PathingRequest.obj | debug, object-file run extension, low
-void BSSimpleArray<PathingAvoidNode, 1024>::_InitialSetup(unsigned int capacity, unsigned int initialSize)
+template <> void BSSimpleArray<PathingAvoidNode, 1024>::_InitialSetup(unsigned int capacity, unsigned int initialSize)
 {
     pBuffer = 0;
     iSize = 0;

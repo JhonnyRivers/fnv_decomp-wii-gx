@@ -1,9 +1,11 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 
 // src/bscore/bssimplelist_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
 // byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/bscore/bssimplelist.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
 // to their real unit once identified.
 
 #include "InventoryStackRecord.h"
+#include "../../include/BSSimpleList.h"
 template class BSSimpleList<InventoryStackRecord*>;
 
 struct Memory185

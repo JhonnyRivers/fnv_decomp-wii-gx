@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/ni2dbuffer.cpp: Ni2DBuffer (6 functions)
 
 #include "ni2dbuffer_decls.h"
@@ -54,7 +58,9 @@ bool __stdcall Ni2DBuffer_IsEqual(NiObject* pkObject)
     return false;
 }
 
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 inline void Ni2DBuffer::RendererData::DecRefCount()
 {
     if (InterlockedDecrement(reinterpret_cast<volatile long*>(&m_uiRefCount)) == 0)

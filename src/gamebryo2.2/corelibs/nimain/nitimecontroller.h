@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #ifndef FNV_NITIMECONTROLLER_UNIT_H
 #define FNV_NITIMECONTROLLER_UNIT_H
 
@@ -12,8 +16,12 @@
 #include "../../../../include/NiStream.h"
 #include "../../../../include/NiTimeController.h"
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
 
 __forceinline void NiRefObject::IncRefCount()
 {

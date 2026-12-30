@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 // bscore/bssimplelist.cpp: TargetClass, ObsList, GList, ActList and more (39 functions)
 
 #define FNV64_NIPOINTER_INLINE_BODIES
@@ -526,7 +527,6 @@ FUN_00619740::FUN_00619740()
 }
 
 namespace fnv_00631540 {
-void* __cdecl operator new(unsigned int);
 
 struct FUN_006317f0
 {

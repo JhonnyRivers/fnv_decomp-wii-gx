@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #include "BaseFormComponent.h"
@@ -87,9 +88,6 @@ public:
             unsigned int count;
             InventoryItemEntry** objects;
         };
-        struct
-        {
-            BSSimpleList<InventoryStackRecord*> objectList;
-        };
+        BSSimpleList<InventoryStackRecord*> objectList;
     };
 };

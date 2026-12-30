@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/niloddata.cpp: NiLODData (5 functions)
 #include "../../../../include/NiLODData.h"
 
@@ -20,7 +24,9 @@ const char* __cdecl NiLODData_GetRTTI()
     return (const char*)&g_011f5ee8_arg1;
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
 extern long volatile DAT_011f4400;
 extern int DAT_0109b4f4;
 inline NiRefObject::NiRefObject() : m_uiRefCount(0)

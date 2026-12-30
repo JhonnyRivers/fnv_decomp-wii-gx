@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 #include "../../../../include/MemoryManager.h"
 #include "../../../../include/NiPropertyState.h"
 #include "../../../../include/NiProperty.h"
@@ -624,7 +628,9 @@ void __fastcall SaveAVObject(NiAVObject* object, void*, NiStream& kStream)
 }
 }  // namespace fnv_00a5a900
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+#endif
 
 struct Child
 {
@@ -833,8 +839,12 @@ void NiAVObject::UpdateProperties()
     }
 }
 
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct LoadedRef
 {
     virtual ~LoadedRef();
@@ -1586,8 +1596,12 @@ void WorkerProperties::NiPropertyState_Reset()
 }  // namespace fnv_00a89960
 
 namespace fnv_00a5a170 {
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 
 class A170Obj
 {

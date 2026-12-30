@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/niobjectnet.cpp: NiObjectNET, ShortArray, MorphTarget, bhkSphereShape and more (26 functions)
 
 #include <stddef.h>
@@ -14,7 +18,9 @@
 #include "../../../../include/MemoryManager.h"
 #include "../../../../include/NiShader.h"
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 extern char* _EmptyFS;
 
 
@@ -567,8 +573,12 @@ struct FUN_00a5c290_shell : public NiObjectNET
 
 extern "C" size_t __cdecl strlen(const char*);
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 extern char* _EmptyFS;
 int strcpy_s(char*, unsigned int, const char*);
 void NiFree(void*);
@@ -697,8 +707,12 @@ void FUN_00a5c290_shell::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningPro
 }
 }  // namespace fnv_00a5c290
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 struct ControllerPointerProxy
 {
     NiTimeController* m_pObject;
@@ -764,7 +778,9 @@ void ControllerOwner::NiObjectNET_RemoveController(NiTimeController* pkControl)
 
 // Deleting destructor of an NiObjectNET-style object: drop extra data, the controller and the name, then free.
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
+#endif
 
 class C7B0RefObject
 {
@@ -1194,7 +1210,9 @@ struct FUN_00a5bca0_shell : public NiObjectNET
     bool SetExtraDataName(NiExtraData*);
 };
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 
 extern char* _EmptyFS;
 struct NamedObj

@@ -1,9 +1,17 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // gamebryo2.2/corelibs/nimain/nioldscreenspace_decls.h: declares ScreenReference, ScreenPointer
 #ifndef NIOLD_SCREENSPACE_DECLS_H
 #define NIOLD_SCREENSPACE_DECLS_H
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+#endif
 class ScreenReference
 {
   public:

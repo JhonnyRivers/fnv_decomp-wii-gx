@@ -1,3 +1,7 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h"
+#endif
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
 #define Destroy Destroy_fnv_00ee9070
@@ -115,8 +119,12 @@ FUN_00aa2200::FUN_00aa2200()
     initialized = 1;
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+#endif
 extern char* _EmptyFS;
 
 inline NiFixedString& NiFixedString::operator=(const NiFixedString& s)
@@ -746,7 +754,9 @@ void* NiGPUProgramCache::LookupAndVisit(const char* pcName, void* kUniforms)
 }
 
 namespace fnv_00ee9bf0 {
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+#endif
 extern long DAT_011f4400;
 extern unsigned int DAT_0109b220;
 void* __cdecl _NiMalloc_00aa1070(unsigned int);

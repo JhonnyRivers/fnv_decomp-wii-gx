@@ -1,3 +1,4 @@
+// Wii portability adaptations authored by Codex, 2026-12-30.
 #pragma once
 
 #include "MobileObject.h"
@@ -75,12 +76,12 @@ class Idle;
 struct ResultList;
 }
 
-enum DIALOGUE_EMOTION;
-enum SIT_SLEEP_STATE;
-enum ACTOR_LIFE_STATE;
-enum ACTOR_CRITICAL_STAGE;
-enum ANIM_GROUP_ENUM;
-enum SEX;
+#include "DIALOGUE_EMOTION.h"
+#include "SIT_SLEEP_STATE.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "ACTOR_CRITICAL_STAGE.h"
+#include "ANIM_GROUP_ENUM.h"
+#include "SEX.h"
 
 class Actor : public MobileObject,
               public MagicCaster,
