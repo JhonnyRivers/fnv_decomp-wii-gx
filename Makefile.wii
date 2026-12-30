@@ -1,0 +1,104 @@
+#---------------------------------------------------------------------------------
+# Makefile.wii — Native Nintendo Wii build for fnv_decomp-wii-gx
+# Separate from tools/build_and_match.py (byte-matching PC build).
+# Usage:
+#   make -f Makefile.wii
+#   make -f Makefile.wii clean
+#   make -f Makefile.wii AUTOTEST_EXIT=1
+#---------------------------------------------------------------------------------
+.SUFFIXES:
+
+ifeq ($(strip $(DEVKITPPC)),)
+$(error "Please set DEVKITPPC in your environment (e.g. export DEVKITPPC=/opt/devkitpro/devkitPPC)")
+endif
+
+include $(DEVKITPPC)/wii_rules
+
+#---------------------------------------------------------------------------------
+# Output layout (keeps build/units.json and build/image_check.json untouched)
+#---------------------------------------------------------------------------------
+TARGET_NAME := fnv_wii
+OUT_DIR     := $(CURDIR)/build
+OBJ_DIR     := $(OUT_DIR)/wii/obj
+OUTPUT      := $(OUT_DIR)/$(TARGET_NAME)
+
+#---------------------------------------------------------------------------------
+# M0 sources (future modules append cleanly here)
+#---------------------------------------------------------------------------------
+CPP_SOURCES := \
+	platform/wii/boot/main_wii.cpp
+
+C_SOURCES   :=
+S_SOURCES   :=
+
+INCLUDES    := \
+	-I$(CURDIR)/platform/wii \
+	-I$(LIBOGC_INC)
+
+#---------------------------------------------------------------------------------
+# Compiler & linker flags (per ADR-0002: -fno-exceptions for C++)
+#---------------------------------------------------------------------------------
+OPT_FLAGS   := -O2
+COMMON_FLAGS := -g $(OPT_FLAGS) -Wall -Wextra -ffunction-sections -fdata-sections $(MACHDEP) $(INCLUDES)
+
+CFLAGS      := $(COMMON_FLAGS)
+CXXFLAGS    := $(COMMON_FLAGS) -std=gnu++17 -fno-exceptions -fno-rtti
+ASFLAGS     := -g $(MACHDEP) $(INCLUDES)
+
+ifeq ($(AUTOTEST_EXIT),1)
+COMMON_FLAGS += -DFNV_WII_AUTOTEST_EXIT=1
+endif
+
+LDFLAGS     := -g $(MACHDEP) -Wl,--gc-sections -Wl,-Map,$(OUTPUT).map
+LIBPATHS    := -L$(LIBOGC_LIB)
+LIBS        := -lwiiuse -lbte -logc -lm
+
+#---------------------------------------------------------------------------------
+# Object list
+#---------------------------------------------------------------------------------
+OBJS := \
+	$(patsubst %.cpp,$(OBJ_DIR)/%.o,$(CPP_SOURCES)) \
+	$(patsubst %.c,$(OBJ_DIR)/%.o,$(C_SOURCES)) \
+	$(patsubst %.S,$(OBJ_DIR)/%.o,$(S_SOURCES))
+
+DEPS := $(OBJS:.o=.d)
+
+#---------------------------------------------------------------------------------
+# Targets
+#---------------------------------------------------------------------------------
+.PHONY: all clean run
+
+all: $(OUTPUT).dol
+
+$(OUTPUT).dol: $(OUTPUT).elf
+	@echo "[ELF2DOL] $(notdir $@)"
+	@elf2dol $< $@
+
+$(OUTPUT).elf: $(OBJS)
+	@mkdir -p $(dir $@)
+	@echo "[LD] $(notdir $@)"
+	@$(CXX) $(OBJS) $(LDFLAGS) $(LIBPATHS) $(LIBS) -o $@
+
+$(OBJ_DIR)/%.o: %.cpp
+	@mkdir -p $(dir $@)
+	@echo "[CXX] $<"
+	@$(CXX) -MMD -MP -MF $(@:.o=.d) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/%.o: %.c
+	@mkdir -p $(dir $@)
+	@echo "[CC] $<"
+	@$(CC) -MMD -MP -MF $(@:.o=.d) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/%.o: %.S
+	@mkdir -p $(dir $@)
+	@echo "[AS] $<"
+	@$(CC) -MMD -MP -MF $(@:.o=.d) -x assembler-with-cpp $(ASFLAGS) -c $< -o $@
+
+clean:
+	@echo "[CLEAN] Wii build outputs"
+	@rm -rf $(OUT_DIR)/wii $(OUTPUT).elf $(OUTPUT).dol $(OUTPUT).map
+
+run: $(OUTPUT).dol
+	wiiload $(OUTPUT).dol
+
+-include $(DEPS)

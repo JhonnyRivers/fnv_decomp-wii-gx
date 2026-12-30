@@ -1,0 +1,59 @@
+# PROGRESS.md — Painel de Status (`fnv_decomp-wii-gx`)
+
+Legenda obrigatória:
+- `[ ]` **TODO** — não iniciado
+- `[~]` **IN_PROGRESS** — em andamento (`@agent-id`, branch/worktree, data)
+- `[x]` **DONE** — concluído (compila + passou no critério de validação com evidência registrada)
+- `[!]` **BLOCKED** — bloqueado (descrever bloqueio exato e erro/log)
+
+> **Regra:** nenhuma tarefa pode ser marcada como `[x]` sem evidência (comando, saída de `OSReport`, log/captura do Dolphin ou hash de commit).
+
+---
+
+## Macro-Fase A — "Make It Run" (Dolphin com Memória Expandida OK)
+
+- `[x]` **M0 — Infraestrutura, Docs e Harness de Teste** (`@gemini-helium-m0`, branch `main`, 2026-12-29)
+  - Escopo: `AGENTS.md`, `PROGRESS.md`, `docs/adr/ADR-0001`, `docs/adr/ADR-0002`, `docs/handoffs/`, `Makefile.wii`, `platform/wii/boot/main_wii.cpp`, `tools/run_dolphin.sh`, `tools/run_dolphin.ps1`, `tools/gdb_verify.py`.
+  - Critério de DONE: `.dol` mínimo faz boot no Dolphin, imprime `BOOT_OK` via `OSReport` e símbolos são resolvidos no GDB.
+  - Evidência:
+    - Build: `make -f Makefile.wii` → `exit 0` (`devkitPPC` 16.2.0, `libOGC` Release `'v3.2.1'`, sem warnings), gerando `build/fnv_wii.elf`, `build/fnv_wii.dol`, `build/fnv_wii.map`.
+    - Dolphin 2612 (`expanded`): `tools/run_dolphin.ps1 -Profile expanded -TimeoutSec 6` → `OSREPORT`: `[M0] BOOT_OK`, `[M0] FRAMES_10_OK`, `MEM1 Arena: 62.41 MiB [0x80197000 - 0x84000000]`, `MEM2 Arena: 127.67 MiB [0x90000800 - 0x97fab780]`, `Tuxedo KThread: 0x800ce5c8 prio=0x3f OK`, `aspect=16:9`.
+    - Dolphin 2612 (`retail`): `tools/run_dolphin.ps1 -Profile retail -TimeoutSec 5` → `OSREPORT`: `[M0] BOOT_OK`, `[M0] FRAMES_10_OK`, `MEM1 Arena: 22.41 MiB [0x80197000 - 0x81800000]`, `MEM2 Arena: 53.79 MiB [0x90000800 - 0x935cb780]`.
+    - GDB Stub: `tools/gdb_verify.py --elf build/fnv_wii.elf --port 2159` (com `EnableDebugging = True`, `CPUCore = 0`, `-d`) → `exit 0`, `GDB_VERIFY_OK`: stop inicial em `0x80003f00 (__app_start)`, breakpoint em `0x800045a8 (fnv_wii_m0_heartbeat @ main_wii.cpp:26)`, `LR=0x800043f0 (main @ main_wii.cpp:141)`.
+    - Handoff: [docs/handoffs/2026-12-29-m0-bootstrap.md](docs/handoffs/2026-12-29-m0-bootstrap.md).
+
+- `[ ]` **M1 — Adaptação de Compilação C++ / Endianness / Convenções MSVC**
+  - Escopo: macros de neutralização MSVC (`__thiscall`, `__fastcall`, `__stdcall`, `__declspec`, `__forceinline`), fallbacks portáveis para intrinsics x86/SSE/x87, auditoria e ADR de *byte-swap* big-endian (`.esm/.bsa/.nif/.kf/.dds` e saves).
+  - Critério de DONE: módulos core do jogo e Gamebryo compilam sem erros para PowerPC EABI.
+
+- `[ ]` **M2 — Camada PAL Base (`PAL_OS`, `PAL_Memory`, `PAL_FS`)**
+  - Escopo: `PAL_OS` sobre Tuxedo (`libogc` 3.x), `PAL_Memory` estilo NVHR separando MEM1/MEM2 com telemetria e modo debug expandido, `PAL_FS` POSIX/`libfat`/`libdvm` para HDD USB 2.0 (IOS58).
+  - Critério de DONE: teste automatizado lê/faz parse de `.esm`/`.bsa` de teste no Dolphin e imprime métricas de memória sem leaks/crashes.
+
+- `[ ]` **M3 — `PAL_Math` (Otimizada para Broadway)**
+  - Escopo: API base em C `-O3`; Paired Singles para matrizes 4×4 (2.29x), FP em lote (1.64x) e Vec4 FMA (1.21x); Assembly seletivo para transformações 3D em lote (1.15x).
+  - Critério de DONE: testes unitários no Dolphin confirmam equivalência numérica e benchmark reproduz ganhos sobre C `-O2`.
+
+- `[ ]` **M4 — Renderizador Mínimo `NiDX9` → GX/TEV (480p, 4:3 e 16:9)**
+  - Escopo: backend GX nativo; remoção de shaders HLSL e bump/glow/cubemaps (`_n.dds`, `_g.dds`); TEV 1–4 estágios (difusa + iluminação por vértice + névoa); 480p, 4:3 e 16:9 via `CONF_GetAspectRatio()`.
+  - Critério de DONE: renderizar geometria real do jogo (menu ou interior inicial) no Dolphin sem hangs de GX/FIFO, com captura de frame validada.
+
+- `[ ]` **M5 — Subsistema de Áudio e Controles Completos da Wii**
+  - Escopo: `PAL_Audio` sobre `aesndlib` (DSP-ADPCM, até 32 vozes); `PAL_Input` com hot-plug para Wii Remote + Nunchuk (IR), MotionPlus, Classic Controller / Pro, GameCube (`PAD`) e Wii Remote horizontal.
+  - Critério de DONE: smoke test no Dolphin valida troca de input e reprodução de áudio sem stalls.
+
+- `[ ]` **M6 — Primeiro Boot Jogável Completo no Dolphin (Memória Expandida)**
+  - Escopo: integrar M1–M5, stubbar SpeedTree dinâmico e vídeos Bink (skip/THP), estabilizar Havok 7.1.0 sem SSE.
+  - Critério de DONE: entrar no menu, carregar save/novo jogo (interior de Goodsprings) e caminhar/interagir no Dolphin.
+
+---
+
+## Macro-Fase B — "Make It Fit & Fast" (Hardware Real da Wii)
+
+- `[ ]` **M7 — Conversor Offline de Assets (PC → HDD USB 2.0)**
+  - Escopo: ferramenta Python/C++ sobre `Data/` do jogador: remover normal/bump/glow maps, priorizar/simplificar LODs (`_lod.nif`), `.dds` → `.tpl` (CMPR), áudio → DSP-ADPCM, remover zlib dos `.bsa` e gravar big-endian alinhado a 32 bytes.
+  - Critério de DONE: pipeline converte um subconjunto real de assets e carrega no Dolphin/Wii sem erros de alinhamento/endianness.
+
+- `[ ]` **M8 — Streaming Assíncrono USB 2.0 + Orçamento de 24 MB MEM1 / ~54 MB MEM2**
+  - Escopo: janela deslizante de células, overlays de código frio em MEM2, pool agressivo de descarte e auto-tuner de fade distance/LOD para **33,3 ms/frame (30 fps)** e **< 54 MB de MEM2** sem memory override.
+  - Critério de DONE: execução estável em Dolphin (24/64 MB) e revalidação em Wii real com HDD USB 2.0 + IOS58.

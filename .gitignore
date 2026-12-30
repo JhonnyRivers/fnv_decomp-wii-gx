@@ -11,3 +11,12 @@ results*.json
 /out/
 /obj/
 __pycache__/
+
+# Wii port build artifacts
+/build/wii/
+/build/*.dol
+/build/*.elf
+/build/*.map
+/build/*.d
+/build/*.o
+/.worktrees/
