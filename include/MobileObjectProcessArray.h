@@ -3,7 +3,7 @@
 #include "NiTexturingProperty.h"
 
 class MobileObject;
-enum PROCESS_TYPE;
+#include "PROCESS_TYPE.h"
 
 class MobileObjectProcessArray
 {

@@ -18,7 +18,7 @@ class ScriptReferencedObject;
 class ScriptVariableInfo;
 class TESObjectREFR;
 class TESQuest;
-enum COMPILER_NAME;
+#include "COMPILER_NAME.h"
 
 // pdb: class Script, size 0x54, bases: TESForm, 9 members
 class Script : public TESForm

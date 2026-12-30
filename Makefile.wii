@@ -1,5 +1,5 @@
 #---------------------------------------------------------------------------------
-# Makefile.wii — Native Nintendo Wii build for fnv_decomp-wii-gx
+# Makefile.wii ? Native Nintendo Wii build for fnv_decomp-wii-gx
 # Separate from tools/build_and_match.py (byte-matching PC build).
 # Usage:
 #   make -f Makefile.wii
@@ -26,9 +26,15 @@ OUTPUT      := $(OUT_DIR)/$(TARGET_NAME)
 # M0 sources (future modules append cleanly here)
 #---------------------------------------------------------------------------------
 CPP_SOURCES := \
-	platform/wii/boot/main_wii.cpp
+	platform/wii/boot/main_wii.cpp \
+	platform/wii/compat/test_compat.cpp
 
-C_SOURCES   :=
+C_SOURCES   := \
+	platform/wii/pal/pal_fs_header.c \
+	platform/wii/pal/test_pal_fs_header.c \
+	platform/wii/pal/pal_os.c \
+	platform/wii/pal/test_pal_os.c
+
 S_SOURCES   :=
 
 INCLUDES    := \

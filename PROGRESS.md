@@ -26,14 +26,20 @@ Legenda obrigatória:
   - Escopo: macros de neutralização MSVC (`__thiscall`, `__fastcall`, `__stdcall`, `__declspec`, `__forceinline`), fallbacks portáveis para intrinsics x86/SSE/x87, auditoria e ADR de *byte-swap* big-endian (`.esm/.bsa/.nif/.kf/.dds` e saves).
   - Critério de DONE: módulos core do jogo e Gamebryo compilam sem erros para PowerPC EABI.
   - Concluído em branch: `ADR-0003-endianness-byteswap-strategy.md`, `msvc_compat.h`, `endian_wii.h`, `x86_intrinsics_compat.h`, `test_compat.cpp` (`rc=0`, sem warnings).
-  - Bloqueio/Pendente: renomear `main`→`fnv_wii_m1_compat_selftest` em `test_compat.cpp`, integrar no `Makefile.wii` e testar no Dolphin + probe contra `src/bscore/`. Pausado por `FreeUsageLimitError` (OpenCode, `retryAfterMs=4169000` ~69 min) e `429/502` em `freellmapi`.
+  - Histórico do handoff anterior: renomear `main`→`fnv_wii_m1_compat_selftest` em `test_compat.cpp`, integrar no `Makefile.wii` e testar no Dolphin + probe contra `src/bscore/`. Pausado por `FreeUsageLimitError` (OpenCode, `retryAfterMs=4169000` ~69 min) e `429/502` em `freellmapi`.
 
+  - Integração parcial em `main` por `@codex` (2026-12-30) concluída. Self-test renomeado e chamado no boot; helpers e ADR-0003 integrados.
+  - Evidência: `make -B -f Makefile.wii` → exit 0. Dolphin expanded e retail, 8 s → `[M1] COMPAT_OK`, `[M0] FRAMES_10_OK`.
+  - Bloqueio atual: sondagem PowerPC de `src/bscore/*.cpp` com `-Iinclude -include platform/wii/compat/msvc_compat.h -fsyntax-only` → exit 1. Exemplos: enums sem declaração válida, agregados com construtores e `windows.h` ausente. Log local em `build/wii/bscore-probe.log`.
 - `[!]` **M2 — Camada PAL Base (`PAL_OS`, `PAL_Memory`, `PAL_FS`)** (`@opencode/*`, branch `feat/m2-pal-base`, worktree `.worktrees/m2-pal-base`, 2026-12-29)
   - Escopo: `PAL_OS` sobre Tuxedo (`libogc` 3.x), `PAL_Memory` estilo NVHR separando MEM1/MEM2 com telemetria e modo debug expandido, `PAL_FS` POSIX/`libfat`/`libdvm` para HDD USB 2.0 (IOS58).
   - Critério de DONE: teste automatizado lê/faz parse de `.esm`/`.bsa` de teste no Dolphin e imprime métricas de memória sem leaks/crashes.
   - Concluído em branch: `ADR-0004-pal-memory-and-fs.md`, `pal_os.h`, `pal_os.c` (`rc=0`, 15 símbolos `pal_*` verificados via `nm`), `pal_memory.h`, `pal_fs.h`.
   - Bloqueio/Pendente: faltam `pal_memory.c`, `pal_fs.c` e `test_pal_base.c` (dois stubs de 850B foram descartados pelo coordenador). Pausado por `FreeUsageLimitError` (OpenCode ~69 min) e `429/502` em `freellmapi`.
 
+  - Integração parcial em `main` por `@codex` (2026-12-30) concluída. PAL_OS e detecção de cabeçalhos TES4/BSA integrados; testes usam bytes sintéticos.
+  - Evidência: `make -B -f Makefile.wii` → exit 0. Dolphin expanded e retail, 8 s → `[M2] HEADER_OK`, `[M2] OS_OK`, `[M0] FRAMES_10_OK`.
+  - Pendente: implementar `pal_memory.c` e restante de `pal_fs.c`, testar arquivos em dispositivo e métricas de memória sem vazamentos. A validação de arquivos reais e arenas ainda não ocorreu.
 - `[!]` **M3 — `PAL_Math` (Otimizada para Broadway)** (`@opencode/*`, branch `feat/m3-pal-math`, worktree `.worktrees/m3-pal-math`, 2026-12-29)
   - Escopo: API base em C `-O3`; Paired Singles para matrizes 4×4 (2.29x), FP em lote (1.64x) e Vec4 FMA (1.21x); Assembly seletivo para transformações 3D em lote (1.15x).
   - Critério de DONE: testes unitários no Dolphin confirmam equivalência numérica e benchmark reproduz ganhos sobre C `-O2`.

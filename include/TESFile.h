@@ -1,6 +1,16 @@
 #pragma once
 
+#if defined(GEKKO)
+#include <stdint.h>
+// Storage-compatible file timestamp. Convert fields explicitly at I/O boundaries.
+struct _FILETIME {
+    uint32_t dwLowDateTime;
+    uint32_t dwHighDateTime;
+};
+union _ULARGE_INTEGER;
+#else
 #include <windows.h>
+#endif
 #include "FormRecordHeader.h"
 #include "TESFileHeader.h"
 #ifndef FNV_LAYOUT_SUPPORT_H
@@ -17,8 +27,8 @@ class TESForm;
 class TESRecordHeader;
 class Flt;
 template <class T_Key, class T_Data> class NiTPointerMap;
-enum TES_RETURN_CODE;
-enum CHUNK_ID;
+#include "TES_RETURN_CODE.h"
+#include "CHUNK_ID.h"
 
 #pragma pack(push, 4)
 // pdb: class TESFile, size 0x42c, 46 members

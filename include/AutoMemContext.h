@@ -1,6 +1,6 @@
 #pragma once
 
-enum MEM_CONTEXT;
+#include "MEM_CONTEXT.h"
 
 // pdb: class AutoMemContext, size 0x4, 1 members
 class AutoMemContext

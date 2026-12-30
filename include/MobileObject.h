@@ -15,7 +15,7 @@ class Actor;
 class TESPackage;
 class TESTopicInfo;
 class bhkCharacterController;
-enum PROCESS_TYPE;
+#include "PROCESS_TYPE.h"
 
 // pdb: class MobileObject, size 0x88, bases: TESObjectREFR, 17 members
 class MobileObject : public TESObjectREFR

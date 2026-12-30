@@ -5,7 +5,7 @@
 #include "FileEntryListCollection.h"
 
 class TESFile;
-enum CHUNK_ID;
+#include "CHUNK_ID.h"
 
 // pdb: class TESModelList, size 0x14, bases: BaseFormComponent, 2 members
 class TESModelList : public BaseFormComponent

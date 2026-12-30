@@ -5,7 +5,7 @@
 
 class SaveFile;
 class FormExtra;
-enum ENUM_FORM_ID;
+#include "ENUM_FORM_ID.h"
 
 // pdb: class BGSLoadFormBuffer, size 0x30, bases: BGSLoadGameBuffer, 6 members
 class BGSLoadFormBuffer : public BGSLoadGameBuffer

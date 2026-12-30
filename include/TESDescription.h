@@ -4,7 +4,7 @@
 
 class TESForm;
 class TESFile;
-enum CHUNK_ID;
+#include "CHUNK_ID.h"
 
 // pdb: class TESDescription, size 0x8, bases: BaseFormComponent, 1 members
 class TESDescription : public BaseFormComponent

@@ -14,7 +14,7 @@ template <class T> class BSSimpleList;
 template <class T_Key, class T_Data> class NiTPointerMap;
 template <class T> class BSTCaseInsensitiveStringMap;
 template <class T> class NiTLargePrimitiveArray;
-enum ENUM_FORM_ID;
+#include "ENUM_FORM_ID.h"
 
 // pdb: class TESForm, size 0x18, bases: BaseFormComponent, 4 members
 class TESForm : public BaseFormComponent

@@ -15,6 +15,11 @@
 #include <cstdio>
 #include <cstdlib>
 
+extern "C" int fnv_wii_m1_compat_selftest(void);
+
+extern "C" int pal_fs_header_selftest(void);
+extern "C" int pal_os_selftest(void);
+
 namespace {
 
 void* g_xfb = nullptr;
@@ -117,6 +122,13 @@ int main(int argc, char** argv) {
     log_both(buf);
 
     log_memory_arenas();
+
+    const int compat_result = fnv_wii_m1_compat_selftest();
+    log_both(compat_result == 0 ? "[M1] COMPAT_OK" : "[M1] COMPAT_FAILED");
+    const int header_result = pal_fs_header_selftest();
+    log_both(header_result == 0 ? "[M2] HEADER_OK" : "[M2] HEADER_FAILED");
+    const int os_result = pal_os_selftest();
+    log_both(os_result == 0 ? "[M2] OS_OK" : "[M2] OS_FAILED");
 
     KThread* self = KThreadGetSelf();
     std::snprintf(buf, sizeof(buf),

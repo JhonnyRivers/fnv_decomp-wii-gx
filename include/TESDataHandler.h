@@ -11,6 +11,14 @@ namespace TESDataHandlerStorage
 template <class T> class BSSimpleList;
 
 template <class T> class NiTMallocInterface;
+#if !defined(_MSC_VER)
+#include "NiTArray.h"
+#include "NiTPrimitiveArray.h"
+#include "NiTAbstractPoolAllocator.h"
+#include "NiTPointerAllocator.h"
+#include "NiTListBase.h"
+#include "NiTPointerListBase.h"
+#else
 __if_not_exists(NiTArray)
 {
 #include "NiTArray.h"
@@ -41,6 +49,7 @@ __if_not_exists(NiTPointerListBase)
 {
 #include "NiTPointerListBase.h"
 }
+#endif
 #include "NiTPointerList.h"
 
 class AlchemyItem;

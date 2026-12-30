@@ -12,6 +12,13 @@ class NavMeshTriangle;
 class PathingAvoidNode
 {
 public:
+#if defined(GEKKO)
+    NiPoint3 m_kLocation;
+    NiPoint3 TwoComponentVector;
+    float fRadius;
+    float m_fPathingCostCur;
+    int eType;
+#else
     union
     {
         struct
@@ -36,6 +43,7 @@ public:
         };
     };
 
+#endif
     PathingAvoidNode(const NiPoint3&, float, float);
     float GetAvoidanceAtPoint(NiPoint3*);
     NavMeshTriangle* GetAvoidanceAtPoint(unsigned short);
