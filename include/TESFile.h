@@ -4,15 +4,17 @@
 #if defined(GEKKO)
 #include <stdint.h>
 // Storage-compatible file timestamp. Convert fields explicitly at I/O boundaries.
+#if !defined(FNV_WII_WINDOWS_H)
 struct _FILETIME {
     uint32_t dwLowDateTime;
     uint32_t dwHighDateTime;
 };
-class _ULARGE_INTEGER;
 struct _SYSTEMTIME {
     uint16_t wYear, wMonth, wDayOfWeek, wDay;
     uint16_t wHour, wMinute, wSecond, wMilliseconds;
 };
+#endif
+class _ULARGE_INTEGER;
 struct _WIN32_FIND_DATAA {
     uint32_t dwFileAttributes;
     _FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;

@@ -4,6 +4,7 @@
 #include "NiAVObject.h"
 #include "PathingLocation.h"
 #include "PathingActorData.h"
+#include "PATHING_REQUEST_TYPE.h"
 #include "NiPoint3.h"
 
 class Actor;
@@ -17,7 +18,6 @@ class PathingDebugOutput;
 class PathingRequestOwner;
 class NiMatrix3;
 template <class T, unsigned int N> class BSSimpleArray;
-enum PATHING_REQUEST_TYPE;
 
 // pdb: class PathingRequest, size 0xb0, bases: NiRefObject, 29 members
 class PathingRequest : public NiRefObject
@@ -125,13 +125,9 @@ public:
     Actor* pActor;
     PathingLocation Origin;
     PathingLocation Destination;
-    union
-    {
-        struct
-        {
-            PathingActorData PathingActorState;
-        };
-    };
+    // The original single-member anonymous overlay is layout-neutral but rejected by GCC
+    // because PathingActorData has a constructor. Keep the member at the same offset.
+    PathingActorData PathingActorState;
     float fActorRadius; // src: XBOX_RETAIL_PDB +0x68 (old: m_fFirstValueAfterActorData)
     float fActorHeight; // src: XBOX_RETAIL_PDB +0x6c (old: m_fSecondValueAfterActorData)
     float fGoalZDelta; // src: XBOX_RETAIL_PDB +0x70 (old: PathingActorSpatialData)

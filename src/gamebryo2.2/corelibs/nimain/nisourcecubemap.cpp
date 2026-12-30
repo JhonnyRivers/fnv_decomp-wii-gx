@@ -1,4 +1,5 @@
 // Wii portability adaptations authored by Codex, 2026-12-30.
+#include <new>
 #if defined(GEKKO)
 #include "fnv_interlocked_compat.h"
 #endif
@@ -105,7 +106,7 @@ NiSourceCubeMap* __cdecl CreateNiSourceCubeMap()
     if (p)
     {
         NiSourceCubeMap* n = static_cast<NiSourceCubeMap*>(p);
-        n->NiSourceTexture::NiSourceTexture();
+        ::new (static_cast<void*>(n)) NiSourceTexture(); // Codex: invoke the base constructor in allocated storage.
         *(unsigned int*)(n) = (int)&DAT_0109babc;
         n->m_eFace = 0;
         return n;
@@ -240,10 +241,12 @@ extern "C"
     void __cdecl NiImageConverter_ConvertFilenameToPlatformSpecific(char** kPath, unsigned int* kPlatformSpecificPath);
 }
 
+#if !defined(GEKKO)
 inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
+#endif
 
 extern "C" char* DAT_0109b220;
 extern "C" unsigned char DAT_011a9594;

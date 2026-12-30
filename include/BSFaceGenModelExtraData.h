@@ -21,13 +21,8 @@ public:
     void* FUN_0065bef0(unsigned int flags);
 
 
-    union
-    {
-        struct
-        {
-            NiPointer<BSFaceGenModel> m_spModel;
-        };
-        int unk0C;
-    };
+    // Codex Wii adaptation: keep the sole used 4-byte runtime view as a direct
+    // member; the integer alias had no call sites and made GCC reject the union.
+    NiPointer<BSFaceGenModel> m_spModel;
 };
 

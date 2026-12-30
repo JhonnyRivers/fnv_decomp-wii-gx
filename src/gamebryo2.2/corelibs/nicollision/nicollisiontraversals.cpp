@@ -1580,12 +1580,13 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const Local
     double cachedm10 = reinterpret_cast<const Mat3&>(xform.rotation).m10;
     LocalVec3 difference = *kOrigin - *reinterpret_cast<const LocalVec3*>(&xform.position);
     float invScale = 1.0f / xform.scale;
-    CopyVector(difference, *reinterpret_cast<const LocalVec3*>(
-        &reinterpret_cast<const Mat3LocalView&>(xform.rotation).InverseRotate(difference.x, difference.y, difference.z)));
+    const LocalVec3 inverseRotated = reinterpret_cast<const Mat3LocalView&>(xform.rotation)
+        .InverseRotate(difference.x, difference.y, difference.z);
+    CopyVector(difference, inverseRotated);
     LocalVec3 localStart = difference * invScale;
-    CopyVector(difference, *reinterpret_cast<const LocalVec3*>(
-        &reinterpret_cast<const Mat3LocalView&>(xform.rotation).RotateCaptured(
-            *reinterpret_cast<const ::LocalVec3*>(kDir), cachedm01, cachedm02, cachedm10)));
+    const LocalVec3 rotatedDirection = reinterpret_cast<const Mat3LocalView&>(xform.rotation).RotateCaptured(
+        *reinterpret_cast<const ::LocalVec3*>(kDir), cachedm01, cachedm02, cachedm10);
+    CopyVector(difference, rotatedDirection);
     LocalVec3 localDirection = difference * invScale;
     bool anyHit = false;
     const unsigned short triangleCount = pkTBG->mesh->GetTriangleTotal();
@@ -1646,9 +1647,8 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const Local
             QueryResult* result = kPick->output.GetTexture(pkTBG);
             if (kPick->coordinateMode == 1)
             {
-                const LocalVec3& rotated = *reinterpret_cast<const LocalVec3*>(
-                    &reinterpret_cast<const Mat3LocalView&>(xform.rotation).FUN_004b4500(
-                        *reinterpret_cast<const ::LocalVec3*>(&point)));
+                const LocalVec3 rotated = reinterpret_cast<const Mat3LocalView&>(xform.rotation)
+                    .FUN_004b4500(*reinterpret_cast<const ::LocalVec3*>(&point));
                 float scale = xform.scale;
                 LocalVec3 scaled(rotated.x * scale, rotated.y * scale, rotated.z * scale);
                 CopyVector(point, scaled.Added(*reinterpret_cast<const LocalVec3*>(&xform.position)));
@@ -1727,9 +1727,11 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const Local
                 }
                 reinterpret_cast<RaycastPoint&>(normal).Unitize_004a0c10();
                 if (kPick->coordinateMode == 1)
-                    CopyVector(normal, *reinterpret_cast<const LocalVec3*>(
-                        &reinterpret_cast<const Mat3LocalView&>(xform.rotation).FUN_004b4500(
-                            *reinterpret_cast<const ::LocalVec3*>(&normal))));
+                {
+                    const LocalVec3 rotatedNormal = reinterpret_cast<const Mat3LocalView&>(xform.rotation)
+                        .FUN_004b4500(*reinterpret_cast<const ::LocalVec3*>(&normal));
+                    CopyVector(normal, rotatedNormal);
+                }
                 result->normal.AssignOutput(normal);
             }
             else
@@ -2099,9 +2101,9 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
                 QueryResult* result = kPick->output.GetTexture(pkTBG);
                 if (kPick->coordinateMode == 1)
                 {
-                    point = ScalePoint(xform.scale, *reinterpret_cast<const NiPoint3*>(
-                        &reinterpret_cast<const Mat3&>(xform.rotation).FUN_004b4500(
-                            reinterpret_cast<const ::NiPoint3*>(&point))))
+                    const NiPoint3 rotatedPoint = reinterpret_cast<const Mat3&>(xform.rotation)
+                        .FUN_004b4500(reinterpret_cast<const ::NiPoint3*>(&point));
+                    point = ScalePoint(xform.scale, rotatedPoint)
                         .Added(*reinterpret_cast<const NiPoint3*>(&xform.position));
                 }
                 result->point = point;
@@ -2176,9 +2178,11 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
                     // RaycastPoint declares the same normalize routine with its noalias contract.
                     reinterpret_cast<RaycastPoint&>(normal).Unitize_004a0c10();
                     if (kPick->coordinateMode == 1)
-                        normal = *reinterpret_cast<const NiPoint3*>(
-                            &reinterpret_cast<const Mat3&>(xform.rotation).FUN_004b4500(
-                                reinterpret_cast<const ::NiPoint3*>(&normal)));
+                    {
+                        const NiPoint3 rotatedNormal = reinterpret_cast<const Mat3&>(xform.rotation)
+                            .FUN_004b4500(reinterpret_cast<const ::NiPoint3*>(&normal));
+                        normal = rotatedNormal;
+                    }
                     result->normal.AssignOutput(normal);
                 }
                 else

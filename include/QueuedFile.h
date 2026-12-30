@@ -2,8 +2,8 @@
 
 #include "IOTask.h"
 #include "NiAVObject.h"
+#include "MEM_CONTEXT.h"
 
-enum MEM_CONTEXT;
 class QueuedChildren;
 class QueuedParents;
 

@@ -403,9 +403,9 @@ void __cdecl AdvancePosition(NiBinaryStream* a, void* b, unsigned int c);
 // pdb locals: stLength
 bool __stdcall NiGPUProgramCache_LoadString(NiBinaryStream* kStream, unsigned int pcBuffer, unsigned int stBufferSize)
 {
+    char* out = (char*)pcBuffer; // Codex: declare before the goto target for GCC C++ conformance.
     if (stBufferSize == 0)
         goto fail;
-    char* out = (char*)pcBuffer;
     if (out != 0)
     {
         unsigned int* pLength = &stBufferSize;
@@ -1111,7 +1111,9 @@ void __cdecl NiStreamLoadBinary_00a575b0(NiFile* pkFile, unsigned int* puiValue)
 // pdb locals: pkFile, acString, kBool, uiNumPrograms, uiNumProgramsAdded, bIsLittleEndian, uiCacheFileVersion, bAnyDeprecated, pcHeader, acBuffer, bDeprecated, bSuccess
 bool NiGPUProgramCache::LoadCacheFile()
 {
-    bool bExists = m_kWorkingDir != DAT_0109b220 && (NiFile_DirectoryExists(m_kWorkingDir) || NiFile_CreateDirectoryRecursive(m_kWorkingDir));
+    bool bExists = m_kWorkingDir != NiFixedString(static_cast<const char*>(DAT_0109b220)) &&
+                   (NiFile_DirectoryExists(m_kWorkingDir) ||
+                    NiFile_CreateDirectoryRecursive(m_kWorkingDir)); // Codex: disambiguate GCC string conversion.
     if (!bExists)
         return false;
 

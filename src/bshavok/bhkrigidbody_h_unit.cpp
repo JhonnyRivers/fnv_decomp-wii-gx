@@ -104,12 +104,13 @@ struct C8F670Pair
 
 template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
 {
+        // Codex: make inherited Havok storage names dependent for GCC template lookup.
         C8F670Allocator& alloc = hkMemoryRouter_getInstance().heap();
-        m_iElementCount = 0;
-        if ((m_iCapacityState & 0x80000000) == 0)
-            alloc.ReturnMemory(m_data, getCapacity() * sizeof(T));
-        m_data = 0;
-        m_iCapacityState = 0x80000000;
+        this->m_iElementCount = 0;
+        if ((this->m_iCapacityState & 0x80000000) == 0)
+            alloc.ReturnMemory(this->m_data, this->getCapacity() * sizeof(T));
+        this->m_data = 0;
+        this->m_iCapacityState = 0x80000000;
     
 }
 

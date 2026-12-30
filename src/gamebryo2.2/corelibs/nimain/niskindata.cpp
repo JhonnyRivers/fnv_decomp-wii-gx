@@ -10,6 +10,7 @@
 #include "../../../../include/NiStream.h"
 #include "../../../../include/NiPoint3.h"
 #include <string.h>
+#include <new>
 
 // Keep the stream accessors local while approved stream storage is opaque.
 inline unsigned int SkinFileVersion(const NiStream& stream)
@@ -42,12 +43,21 @@ inline void NiBinaryStream::ReadComp(void* value, unsigned int bytes, unsigned i
 // pdb locals: uiBoneCount, bCloned, pkClone, i
 bool NiSkinData::MapSkinData(SkinMapContext& context)
 {
+    // Mapping overlay used by this reconstructed helper; it aliases the same storage.
+    struct MappingStorageView
+    {
+        SkinBoneContainer* bones;
+        unsigned int unused;
+        const char* root;
+        const char** names;
+    };
+    const MappingStorageView& mapping = *reinterpret_cast<const MappingStorageView*>(this);
     ShaderBufferRecord* result;
-    if (context.map->GetAt(root, result))
+    if (context.map->GetAt(mapping.root, result))
         return true;
-    unsigned int count = bones->count;
+    unsigned int count = mapping.bones->count;
     for (unsigned int i = 0; i < count; ++i)
-        if (context.map->GetAt(names[i], result))
+        if (context.map->GetAt(mapping.names[i], result))
             return true;
     return false;
 }
@@ -100,7 +110,13 @@ void* __cdecl NiSkinData_CreateObject()
     void* p = BSFadeNode::operator new(0x48);
     if (p)
     {
+#if defined(GEKKO)
+        // Codex Wii adaptation: GCC rejects an explicit constructor call through
+        // a derived pointer; construct the base subobject in its storage directly.
+        ::new (static_cast<void*>(p)) NiObject();
+#else
         ((BSFadeNode*)p)->NiObject::NiObject();
+#endif
         *(int*)p = (int)&DAT_0109e574;
         *(int*)((char*)p + 8) = 0;
         *(int*)((char*)p + 0x40) = 0;

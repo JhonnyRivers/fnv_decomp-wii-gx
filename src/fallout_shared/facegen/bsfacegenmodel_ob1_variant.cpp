@@ -4,6 +4,7 @@
 // to their real unit once identified.
 
 #include "bsfacegenmodel_decls.h"
+#include <stdlib.h>
 
 extern "C" unsigned int __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
@@ -85,8 +86,8 @@ inline char* AllocateChars(unsigned int ItemUpdateArray, char*)
 {
     if (ItemUpdateArray <= 0)
         ItemUpdateArray = 0;
-    else if (((unsigned int)(-1) / ItemUpdateArray) < sizeof(char))
-        throw std::bad_alloc(0);
+    // Codex Wii adaptation: char allocation cannot overflow this unsigned product;
+    // keep the function compatible with the port's -fno-exceptions build.
     return (char*)::operator new(ItemUpdateArray * sizeof(char));
 }
 struct CharAllocator
@@ -264,24 +265,15 @@ struct String : public StringVal
             uiNewres = uiNewsize;
         else if (uiNewres / 3 < m_uiRes / 2 && m_uiRes <= max_size() - m_uiRes / 2)
             uiNewres = m_uiRes + m_uiRes / 2;
-        char* pcPtr = 0;
-        try
-        {
-            pcPtr = m_kAlval.allocate(uiNewres + 1);
-        }
-        catch (...)
+        char* pcPtr = m_kAlval.allocate(uiNewres + 1);
+        if (!pcPtr)
         {
             uiNewres = uiNewsize;
-            try
-            {
-                pcPtr = m_kAlval.allocate(uiNewres + 1);
-            }
-            catch (...)
-            {
-                _Tidy(true);
-                throw;
-            }
+            pcPtr = m_kAlval.allocate(uiNewres + 1);
         }
+        // Keep the current string intact if both allocation sizes fail.
+        if (!pcPtr)
+            return;
         if (0 < uiOldlen)
             TraitsHelper::CopyS(pcPtr, uiNewres + 1, _Myptr(), uiOldlen);
         _Tidy(true);
@@ -378,7 +370,12 @@ class length_error : public logic_error
 // src: GUESS 0x00ac0b00 (confidence: medium)
 void __cdecl Object_Length_error_Thunk()
 {
+#if defined(GEKKO)
+    // Codex Wii adaptation: preserve the fatal length-error contract without C++ EH.
+    abort();
+#else
     throw std::length_error("vector<T> too long");
+#endif
 }
 
 namespace xlenb0f {
@@ -450,7 +447,12 @@ template <class T> inline T* BxAllocate(unsigned int count, T*)
     }
     else if (((unsigned int)(-1) / count) < sizeof(T))
     {
+#if defined(GEKKO)
+        // Codex Wii adaptation: retain the allocation-overflow fatal path without EH.
+        abort();
+#else
         throw BxBadAlloc(0);
+#endif
     }
     return (T*)operator new(count * sizeof(T));
 }
@@ -592,24 +594,14 @@ struct BxString : public BxStringVal
         {
             _Newres = _Myres + _Myres / 2;
         }
-        char* _Ptr = 0;
-        try
-        {
-            _Ptr = _Alval.allocate(_Newres + 1);
-        }
-        catch (...)
+        char* _Ptr = _Alval.allocate(_Newres + 1);
+        if (!_Ptr)
         {
             _Newres = _Newsize;
-            try
-            {
-                _Ptr = _Alval.allocate(_Newres + 1);
-            }
-            catch (...)
-            {
-                _Tidy(true);
-                throw;
-            }
+            _Ptr = _Alval.allocate(_Newres + 1);
         }
+        if (!_Ptr)
+            return;
         if (0 < _Oldlen)
         {
             BxTraitsHelper::copy_s<BxStrTraits>(_Ptr, _Newres + 1, _Myptr(), _Oldlen);
@@ -719,5 +711,10 @@ using namespace xlenb0f;
 // src: GUESS 0x00b0fb80 (confidence: medium)
 void BxVecBase::BxLengthError_Thunk()
 {
+#if defined(GEKKO)
+    // Codex Wii adaptation: vector length overflow is fatal on the no-EH target.
+    abort();
+#else
     throw BxLengthError("vector<T> too long");
+#endif
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "NiRefObject.h"
+#include "HAIR_PART.h"
 
 class BSFaceGenTexture;
 class FaceGenCoordinate;
@@ -14,7 +15,6 @@ class NiTriBasedGeom;
 template <class T> class NiPointer;
 template <class T> class FaceGenMatrix;
 typedef FaceGenMatrix<float> FaceGenCoord;
-enum HAIR_PART;
 
 class __declspec(align(16)) BSFaceGenModel : public NiRefObject
 {

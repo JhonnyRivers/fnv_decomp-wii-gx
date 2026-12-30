@@ -2,7 +2,7 @@
 
 namespace ActorValue
 {
-    enum Index;
+    enum Index : int;
 }
 
 class List;

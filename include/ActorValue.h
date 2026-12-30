@@ -3,7 +3,7 @@
 // ActorValue::Index and ActorValue::Section (namespace-scoped in the PDB)
 namespace ActorValue
 {
-    enum Index
+    enum Index : int
     {
         ActorValue__Index_AGGRESSION = 0,
         ActorValue__Index_CONFIDENCE = 1,

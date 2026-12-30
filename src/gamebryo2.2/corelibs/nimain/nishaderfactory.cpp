@@ -7,6 +7,15 @@
 #include "../../../../include/NiGPUProgram.h"
 #include "../../../../include/NiFile.h"
 
+// Codex Wii adaptation: declare explicit map destructor specializations before
+// this translation unit's first map use, which GCC correctly treats as instantiation.
+class NiGlobalConstantEntry;
+template <>
+NiTFixedStringMap<NiGlobalConstantEntry*>::~NiTFixedStringMap();
+template <>
+NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString, NiGlobalConstantEntry*> >,
+                      NiGlobalConstantEntry*>::~NiTFixedStringMapBase();
+
 inline NiRefObject::NiRefObject()
 {
     m_uiRefCount = 0;

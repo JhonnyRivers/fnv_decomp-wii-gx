@@ -1,6 +1,10 @@
 
 #include "threadsafestructures_ThreadSafeStructuresMatch.h"
 
+// Codex: declare the concrete specialization before queue code can instantiate it.
+template<>
+ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>::ThreadInterfaceManager(unsigned int maxThreads);
+
 template<>
 // @fnv 0x0044B350
 // pdb: LockFreeQueue<NiPointer<QueuedReference> >::LockFreeQueue<NiPointer<QueuedReference> > | ModelLoader.obj | debug, call graph, medium

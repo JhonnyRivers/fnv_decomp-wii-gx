@@ -19,6 +19,10 @@ public:
         unsigned int streamState;
         int m_5c4;
     };
+#if defined(GEKKO)
+    // Codex: retain the active pointer at +0x5c8 without a non-trivial anonymous union.
+    NiPointer<BSNodeReferences> m_spNodeReferences;
+#else
     union
     {
         struct
@@ -28,6 +32,7 @@ public:
         int unk5c8;
         int m_5c8;
     };
+#endif
 
     BSStream();
     virtual ~BSStream();

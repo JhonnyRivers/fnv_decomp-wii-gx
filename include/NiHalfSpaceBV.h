@@ -12,6 +12,10 @@ class NiPlane4;
 class NiHalfSpaceBV : public NiBoundingVolume
 {
 public:
+#if defined(GEKKO)
+    // Codex: keep the live NiPlane at +0x4 without a non-trivial anonymous union.
+    NiPlane m_kHalfSpacePlane;
+#else
     union
     {
         struct
@@ -24,6 +28,7 @@ public:
             char pad[15];
         };
     };
+#endif
     NiPoint3 m_kCenter;
 
     NiHalfSpaceBV(const NiPoint3& kPoint, const NiPoint3& kNormal);

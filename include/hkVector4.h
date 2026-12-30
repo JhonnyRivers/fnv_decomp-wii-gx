@@ -1,9 +1,13 @@
 #pragma once
 #include <stddef.h>
+#if defined(GEKKO)
+#include <xmmintrin.h> // Codex: use the scalar Wii SSE type compatibility layer.
+#else
 __if_not_exists(__m128)   // a unit that declares its own __m128 and intrinsics keeps them (as hkSimdReal.h)
 {
 #include <xmmintrin.h>
 }
+#endif
 #include "hkSimdReal.h"
 
 #ifndef __clang__   // clang's <xmmintrin.h> defines these inline; MSVC keeps the declarations (and its $SG numbering)

@@ -2,6 +2,7 @@
 // fallout_shared/facegen/bsfacegenmanager.cpp: BSFaceGenManager, FGModelCache, BSFaceGenModelMap_t, TESRace and more (111 functions)
 
 #include <windows.h>
+#include <new>
 #include "../../../include/FaceGenMatrix.h"
 #include "../../../include/BSStringT.h"
 #define FNV64_NIPOINTER_INLINE_BODIES
@@ -114,7 +115,11 @@ namespace fnv_00654720 {
 // pdb: BSFaceGenManager::GetFaceGenCoord | BSFaceGenManager.obj | debug, call graph, medium
 FaceGenCoordinates* BSFaceGenManager::GetFaceGenCoordinates()
 {
+#if defined(GEKKO)
+    return GetFaceGenManager()->GetCoordinates();
+#else
     return &GetFaceGenManager()->coords;
+#endif
 }
 
 // @fnv 0x00651b30
@@ -367,7 +372,12 @@ namespace fnv_00651630 {
 // src: GUESS 0x00651630 (confidence: medium)
 void* __fastcall BSFaceGenManager_InitializeFaceGenMatrix(FaceGenMatrix<float>* pThis)
 {
+#if defined(GEKKO)
+    // Codex Wii adaptation: GCC does not accept an explicit constructor call.
+    ::new (static_cast<void*>(pThis)) FaceGenMatrix<float>();
+#else
     pThis->FaceGenMatrix<float>::FaceGenMatrix();
+#endif
     return pThis;
 }
 }  // namespace fnv_00651630
@@ -380,7 +390,12 @@ void FR2MatrixVTC_float_dtor();
 // src: GUESS 0x00651670 (confidence: low)
 void* __fastcall BSFaceGenManager_EvaluateValue_00651670(void* p)
 {
+#if defined(GEKKO)
+    FUN_ehvec_ctor(p, 0x20, 2, reinterpret_cast<void*>(&FUN_ctor),
+                   reinterpret_cast<void*>(&FR2MatrixVTC_float_dtor));
+#else
     FUN_ehvec_ctor(p, 0x20, 2, &FUN_ctor, &FR2MatrixVTC_float_dtor);
+#endif
     return p;
 }
 
@@ -4661,7 +4676,8 @@ void __cdecl ComputeBoundingSphere(BoundingSphere* sphere, PointIterator* points
     if (count <= 0)
     {
         sphere->FUN_0098ddd0(pathingrequestZero);
-        sphere->FUN_0063f790(0.0f);
+        float zeroRadius = 0.0f;
+        sphere->FUN_0063f790(zeroRadius);
         return;
     }
     // Local spellings and scopes preserve the original MSVC9 stack layout.
@@ -4692,7 +4708,9 @@ void __cdecl ComputeBoundingSphere(BoundingSphere* sphere, PointIterator* points
             if (reinterpret_cast<NiPoint3&>(minimum).z < radiusSquared.z)
                 reinterpret_cast<NiPoint3&>(minimum).z = radiusSquared.z;
         }
-        *reinterpret_cast<V3*>(&point) = *reinterpret_cast<const V3*>(&(0.5f * (maximum + reinterpret_cast<NiPoint3&>(minimum))));
+        NiPoint3 centerSum = maximum + reinterpret_cast<NiPoint3&>(minimum);
+        centerSum = 0.5f * centerSum;
+        *reinterpret_cast<V3*>(&point) = *reinterpret_cast<const V3*>(&centerSum);
         second = *points;
         for (center = 0; center < count; ++center, second.AddToA())
         {
@@ -4706,7 +4724,8 @@ void __cdecl ComputeBoundingSphere(BoundingSphere* sphere, PointIterator* points
                 first = distanceSquared;
         }
         sphere->FUN_0098ddd0(point);
-        sphere->FUN_0063f790(NiSqrt_004579e0(first));
+        float radius = NiSqrt_004579e0(first);
+        sphere->FUN_0063f790(radius);
     }
 }
 

@@ -111,4 +111,8 @@ static inline unsigned int fnv_wii_rdtsc_low(void) {
 #endif
 #endif /* powerpc */
 
+/* Secure-CRT helpers used throughout the decompiled MSVC sources
+ * (strcpy_s, memcpy_s, _stricmp, ...). */
+#include "msvc_crt_compat.h"
+
 #endif /* !_MSC_VER */

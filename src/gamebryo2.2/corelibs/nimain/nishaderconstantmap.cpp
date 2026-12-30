@@ -112,7 +112,9 @@ inline void* NiShaderConstantMap::ShaderConstantMapEntry::operator new[](unsigne
 extern "C" int strcpy_s(char*, unsigned int, const char*);
 // The mutable-source C++ overload is distinct from the CRT entry point.
 int strcpy_s(char*, unsigned int, char*);
+#if !defined(GEKKO)
 extern "C" char* strchr(char*, int);
+#endif
 extern "C" int isdigit(int);
 extern "C" char* strtok_s(char*, const char*, char**);
 long FUN_00eca6d3(const char*);

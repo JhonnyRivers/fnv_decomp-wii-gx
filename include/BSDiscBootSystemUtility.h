@@ -1,6 +1,6 @@
 #pragma once
 
-enum BSDiscBootSystemUtility__NOTIFICATION_TYPE;
+enum BSDiscBootSystemUtility__NOTIFICATION_TYPE : int;
 
 // pdb: class BSDiscBootSystemUtility, size 0x50, 4 members
 class BSDiscBootSystemUtility

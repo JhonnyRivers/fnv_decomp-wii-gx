@@ -11,5 +11,6 @@ float& bhkCharacterController::GetVectorElement(int index)
 CharacterControllerValue MobileObject::GetVectorElement()
 {
     bhkCharacterController* controller = GetPhysicsCharacterController();
-    return controller ? reinterpret_cast<const CharacterControllerValue&>(controller->bhkCharacterController_GetCollisionFilter()) : CharacterControllerValue(0);
+    // Codex: both ABI wrappers carry the filter value in their first 32-bit field.
+    return controller ? CharacterControllerValue(controller->bhkCharacterController_GetCollisionFilter().value) : CharacterControllerValue(0);
 }

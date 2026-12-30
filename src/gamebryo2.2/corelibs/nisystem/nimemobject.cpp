@@ -29,7 +29,9 @@ struct _NiAllocatorDummy
     virtual void Deallocate(void* pvMemory, int aiAllocationType, size_t stSizeInBytes);
 };
 
+#if !defined(GEKKO)
 __pragma(optimize("gsty", on))
+#endif
 // @fnv 0x00aa1490
 // src: GUESS 0x00aa1490 (confidence: low)
     void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* apMemory, unsigned int stElementSize)

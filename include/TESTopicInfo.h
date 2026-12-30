@@ -4,6 +4,8 @@
 #include "PerkEntryConditionSet.h"
 #include "TopicInfoData.h"
 #include "TESFile.h"
+#include "DIALOGUE_TYPE.h"
+#include "SPEECH_CHALLENGE_LEVEL.h"
 
 class ActorValueInfo;
 class BGSPerk;
@@ -19,8 +21,6 @@ class TESTopic;
 class TESTopicInfoData;
 class XActor;
 
-enum DIALOGUE_TYPE;
-enum SPEECH_CHALLENGE_LEVEL;
 
 // pdb: class TESTopicInfo, size 0x50, bases: TESForm, 12 members
 class TESTopicInfo : public TESForm

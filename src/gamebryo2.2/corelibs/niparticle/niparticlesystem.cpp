@@ -1572,13 +1572,13 @@ template <class TAlloc, class T> __declspec(noinline) void NiTPointerListBase<TA
     NiTListItem<T>* pkNode = new NiTListItem<T>;
     pkNode->m_element = element;
     pkNode->m_pkNext = 0;
-    pkNode->m_pkPrev = m_pkTail;
-    if (m_pkTail)
-        m_pkTail->m_pkNext = pkNode;
+    pkNode->m_pkPrev = this->m_pkTail;
+    if (this->m_pkTail)
+        this->m_pkTail->m_pkNext = pkNode;
     else
-        m_pkHead = pkNode;
-    m_pkTail = pkNode;
-    m_kItemCount.m_uiCount++;
+        this->m_pkHead = pkNode;
+    this->m_pkTail = pkNode;
+    this->m_kItemCount.m_uiCount++;
 }
 
 struct ParticleCloneBase

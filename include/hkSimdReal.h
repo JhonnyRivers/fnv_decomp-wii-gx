@@ -4,10 +4,14 @@
 #include <mmintrin.h>
 #include <malloc.h>
 
+#if defined(GEKKO)
+#include <xmmintrin.h> // Codex: MSVC conditional include is unavailable in GCC.
+#else
 __if_not_exists(__m128)
 {
 #include <xmmintrin.h>
 }
+#endif
 
 // src: HAVOK_SRC (name); existing decompiled scalar packet declarations.
 // pdb: class hkSimdReal, size 0x10, 1 members

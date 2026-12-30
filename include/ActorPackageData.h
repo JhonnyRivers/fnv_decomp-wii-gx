@@ -1,9 +1,10 @@
 #pragma once
 
+#include "PTYPE.h"
+
 class TESObjectREFR;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-enum PTYPE;
 
 // pdb: class ActorPackageData, size 0x4, 0 members
 class ActorPackageData

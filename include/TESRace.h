@@ -12,6 +12,8 @@
 #include "BGSTextureModel.h"
 #include "NiTPrimitiveArray.h"
 #include "FaceGenMatrix.h"
+#include "SEX.h"
+#include "BIPED_OBJECT.h"
 
 template <class T> class NiPointer;
 
@@ -24,8 +26,6 @@ class BGSVoiceType;
 class BSFaceGenNiNode;
 class FaceGenUndo;
 
-enum SEX;
-enum BIPED_OBJECT;
 
 // pdb: class TESRace, size 0x4e4 (here 0x524), bases: TESForm, TESFullName, TESDescription, TESSpellList, TESReactionForm, 22 members
 class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList, public TESReactionForm

@@ -1,5 +1,8 @@
 #include "../../../include/BSFaceGenBaseMorphExtraData.h"
 #include "../../../include/FaceGenMatrix.h"
+// Codex: declare explicit float specializations before any local use instantiates them.
+template <> float* FaceGenMatrix<float>::GetElementPointerChecked(unsigned int);
+template <> unsigned int FaceGenMatrix<float>::std_vector_float_std_allocator_float_size();
 // RTTI 0x0101dce4 and ctor 0x004968b0 identify the 8-byte NiRefObject base, not PathingInfo.
 #include "../../../include/NiRefObject.h"
 // fallout_shared/facegen/bsfacegenmorphdata.cpp: BSFaceGenMorphDataHead, DifferentialArray, BSFaceGenMorphDataHair (26 functions)

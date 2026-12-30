@@ -59,6 +59,22 @@ struct FaceGenModels
 class BSFaceGenManager
 {
 public:
+#if defined(GEKKO)
+    // Codex Wii layout adaptation: these fields were the active overlay arm in the
+    // port and exactly fill 0x1194 bytes. Keep them as ordinary members so GCC can
+    // construct their non-trivial types while preserving their original offsets.
+    FaceGenSam m_kSam;
+    FaceGenCtls m_kCtls;
+    FaceGenModels m_kModels;
+    unsigned int m_auiInfo[4];
+    FaceGenCoordinates* GetCoordinates()
+    {
+        return reinterpret_cast<FaceGenCoordinates*>(reinterpret_cast<char*>(this) + 8);
+    }
+    static_assert(sizeof(FaceGenSam) == 0xb8, "FaceGenSam storage layout");
+    static_assert(sizeof(FaceGenCtls) == 0x60, "FaceGenCtls storage layout");
+    static_assert(sizeof(FaceGenModels) == 0x106c, "FaceGenModels storage layout");
+#else
     union
     {
         struct
@@ -75,6 +91,7 @@ public:
             unsigned int m_auiInfo[4];
         };
     };
+#endif
     union
     {
         BSFaceGenModelMap* cache;

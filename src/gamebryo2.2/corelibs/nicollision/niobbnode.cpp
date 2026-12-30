@@ -45,10 +45,11 @@ int NiOBBNode::TestChildren(void* origin, void* dir, int pick, int bIntersects, 
 {
     if (uiChangeStamp != boundsId(this))
     {
-        ((QueryContext*)pad1)->NiOBBox_Transform((char*)pObj + 0x68);
+        // Codex: the former MSVC property aliases the bounds byte storage at +0x4.
+        ((QueryContext*)GetBoundsData())->NiOBBox_Transform((char*)pObj + 0x68);
         boundsId(this) = uiChangeStamp;
     }
-    if (!((QueryContext*)pad1)->NiOBBox_TestIntersection(origin, dir))
+    if (!((QueryContext*)GetBoundsData())->NiOBBox_TestIntersection(origin, dir))
         return 0;
     int result;
     if (m_pLeft != 0)
@@ -518,17 +519,17 @@ bool NiOBBNode::CompareTreeRecursive(NiOBBNode* pTestNode, char* pkObj0, char* p
 
     if (uiChangeStamp0 != boundsId(this))
     {
-        (*(MyContext*)this->pad1).NiOBBox_Transform(pkObj0 + 0x68);
+        (*(MyContext*)this->GetBoundsData()).NiOBBox_Transform(pkObj0 + 0x68);
         boundsId(this) = uiChangeStamp0;
     }
 
     if (uiChangeStamp1 != boundsId(pTestNode))
     {
-        (*(MyContext*)pTestNode->pad1).NiOBBox_Transform(pkObj1 + 0x68);
+        (*(MyContext*)pTestNode->GetBoundsData()).NiOBBox_Transform(pkObj1 + 0x68);
         boundsId(pTestNode) = uiChangeStamp1;
     }
 
-    if (!(*(MyContext*)this->pad1).NiOBBox_TestIntersection(&(*(MyContext*)pTestNode->pad1)))
+    if (!(*(MyContext*)this->GetBoundsData()).NiOBBox_TestIntersection(&(*(MyContext*)pTestNode->GetBoundsData())))
         return false;
 
     if (!iMaxDepth || !iTestMaxDepth)

@@ -2,7 +2,11 @@
 
 #include <stddef.h>
 
+#if defined(GEKKO)
+#include <xmmintrin.h> // Codex: use the scalar Wii SSE type compatibility layer.
+#else
 __if_not_exists(__m128) { union __m128; }
+#endif
 
 class hkRotation;
 class hkVector4;

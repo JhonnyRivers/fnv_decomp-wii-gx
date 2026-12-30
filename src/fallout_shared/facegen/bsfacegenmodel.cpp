@@ -1,4 +1,5 @@
 #include "../../../include/BSStringT.h"
+#include <stdint.h>
 // fallout_shared/facegen/bsfacegenmodel.cpp: BSFaceGenModel, FaceGenTriData, DelStandIn, FileSizeInfo and more (43 functions)
 
 #include "../../../include/AutoMemHelper.h"
@@ -1007,13 +1008,13 @@ struct FileSizeInfo
     FileSizeInfo(const char* apName, AccessMode aeAccessMode, OpenMode aeOpenMode, bool abAllowAsync);
     ~FileSizeInfo();
     ErrorCode Modelloader_GetReferencedThis();
-    ErrorCode BSSystemFile_GetSize(unsigned __int64& auiSize);
-    static ErrorCode GetFileSize(const char* apcPath, unsigned __int64& auiSize);
+    ErrorCode BSSystemFile_GetSize(uint64_t& auiSize);
+    static ErrorCode GetFileSize(const char* apcPath, uint64_t& auiSize);
 };
 
 // Opens the file at apcPath for reading, queries its size into auiSize, and returns the error code; sets auiSize to 0 if opening fails.
 // @fnv 0x0065c1f0
-FileSizeInfo::ErrorCode FileSizeInfo::GetFileSize(const char* apcPath, unsigned __int64& auiSize)
+FileSizeInfo::ErrorCode FileSizeInfo::GetFileSize(const char* apcPath, uint64_t& auiSize)
 {
     FileSizeInfo::ErrorCode eError;
     FileSizeInfo File(apcPath, AM_READ, OM_NONE, false);

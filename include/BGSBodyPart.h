@@ -9,7 +9,8 @@ class TESFile;
 class TESForm;
 class QueuedFile;
 class BGSImpactDataSet;
-enum IO_TASK_PRIORITY;
+// Codex: match the fixed-width enum definition used by IO_TASK_PRIORITY.h.
+enum IO_TASK_PRIORITY : int;
 
 // pdb: class BGSBodyPart, size 0xb0, 8 members
 class BGSBodyPart

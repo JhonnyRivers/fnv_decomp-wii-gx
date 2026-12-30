@@ -20,6 +20,10 @@ public:
     NiPoint3 m_kCenter;
     NiPoint3 m_kAxis; // src: XBOX_RETAIL_PDB +0x10 (old: m_kAxisDirection)
     float m_fExtent; // src: XBOX_RETAIL_PDB +0x1c (old: m_fHalfLength)
+#if defined(GEKKO)
+    // Codex: preserve the raw segment overlay as bytes to avoid a non-trivial union.
+    char _pad[0x18];
+#else
     union
     {
         char _pad[0x18];
@@ -29,5 +33,6 @@ public:
             NiPoint3 m_kSegDir;
         };
     };
+#endif
     float m_fBoundRadius;
 };

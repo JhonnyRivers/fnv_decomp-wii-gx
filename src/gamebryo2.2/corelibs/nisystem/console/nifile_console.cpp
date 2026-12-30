@@ -92,7 +92,9 @@ extern int DAT_010a2490;
 extern const char kModeReadBinary[];
 extern const char kModeWriteBinary[];
 
+#if !defined(GEKKO)
 typedef struct _iobuf FILE;
+#endif
 
 extern "C" int __cdecl FUN_00ec9a5e(FILE** ppFile, const char* name, const char* mode);
 void* __cdecl _NiMalloc_00aa1070(unsigned int size);
@@ -245,11 +247,19 @@ unsigned int AA1F10BinaryStream::ReadLine(char* pcLineBuffer, unsigned int uiMax
 }
 
 #include <windows.h>
+#if defined(GEKKO)
+#include <sys/stat.h>
+#endif
 // @fnv 0x00aa1650
 // src: COMMUNITY 0x00aa1650
 unsigned char __cdecl _CreateDirectoryA(char* path)
 {
+#if defined(GEKKO)
+    // Codex: libfat/newlib mkdir provides the single-directory Wii equivalent.
+    return mkdir(path, 0777) == 0;
+#else
     return CreateDirectoryA(path, 0) != 0;
+#endif
 }
 
 int __cdecl _fclose(void*);

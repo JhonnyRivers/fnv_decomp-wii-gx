@@ -45,20 +45,26 @@ public:
     __forceinline const __m128& getRow3() const { return m_vTranslation; }
     __forceinline void setRow3(__m128 value) { m_vTranslation = value; }
 
+#if !defined(GEKKO)
     __declspec(property(get = getRow0, put = setRow0)) __m128 m_row0;
     __declspec(property(get = getRow1, put = setRow1)) __m128 m_row1;
     __declspec(property(get = getRow2, put = setRow2)) __m128 m_row2;
     __declspec(property(get = getRow3, put = setRow3)) __m128 m_row3;
     __declspec(property(get = getRow3, put = setRow3)) __m128 m_kColumn3;
+#endif
 
     __forceinline hkRotation& getRotationMember() { return reinterpret_cast<hkRotation&>(m_kColumn0); }
     __forceinline const hkRotation& getRotationMember() const { return reinterpret_cast<const hkRotation&>(m_kColumn0); }
+#if !defined(GEKKO)
     __declspec(property(get = getRotationMember)) hkRotation m_rotation;
+#endif
 
     __forceinline hkVector4& getPositionMember() { return reinterpret_cast<hkVector4&>(m_vTranslation); }
     __forceinline const hkVector4& getPositionMember() const { return reinterpret_cast<const hkVector4&>(m_vTranslation); }
     __forceinline void setPositionMember(const hkVector4& value) { m_vTranslation = reinterpret_cast<const __m128&>(value); }
+#if !defined(GEKKO)
     __declspec(property(get = getPositionMember, put = setPositionMember)) hkVector4 position;
+#endif
     hkTransform();
     hkTransform(const hkQuaternion& q, const hkVector4& t); // exe: 0x0062aae0
     hkTransform(const hkTransform& transform);

@@ -19,17 +19,29 @@ bool MiddleHighProcess::BeginIdleAnimation() const
 // @fnv 0x00649bc0
 bool BSFaceGenAnimationData::GetDead()
 {
+#if defined(GEKKO)
+    return DeadFlag();
+#else
     return dead;
+#endif
 }
 // @fnv 0x008d87e0
 bool BSFaceGenAnimationData::GetChanged()
 {
+#if defined(GEKKO)
+    return P18cFlag();
+#else
     return p18c;
+#endif
 }
 // @fnv 0x00649ba0
 void BSFaceGenAnimationData::SetModified(bool value)
 {
+#if defined(GEKKO)
+    P18cFlag() = value;
+#else
     p18c = value;
+#endif
 }
 // @fnv 0x006499e0
 // pdb: BSFaceGenAnimationData::GetExpressionValue | BSFaceGenAnimationData.obj | debug, object-file run extension, low

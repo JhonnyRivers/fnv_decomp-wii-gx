@@ -1,6 +1,6 @@
 #pragma once
 
-enum BS_FACEGEN_MORPH_TYPE;
+#include "BS_FACEGEN_MORPH_TYPE.h"
 
 // pdb: class BSFaceGenKeyframe, size 0xc, 2 members
 class BSFaceGenKeyframe

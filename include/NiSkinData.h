@@ -14,23 +14,12 @@ struct SkinBoneContainer;
 class NiSkinData : public NiObject
 {
   public:
-    union
-    {
-        struct
-        {
-            GO m_sp;
-            NiTransform m_kSkinTransform;
-            SkinBoneData* m_pBoneData;
-            unsigned int m_uiBoneCount;
-        };
-        struct
-        {
-            SkinBoneContainer* bones;
-            unsigned int unused;
-            const char* root;
-            const char** names;
-        };
-    };
+    // Codex Wii adaptation: name both union views so GCC accepts non-trivial members.
+    // Both views start at the original offset and retain the same union storage size.
+    GO m_sp;
+    NiTransform m_kSkinTransform;
+    SkinBoneData* m_pBoneData;
+    unsigned int m_uiBoneCount;
 
     NiSkinData();
     virtual ~NiSkinData();

@@ -1,3 +1,6 @@
+#include <stdint.h>
+#include <stdio.h>
+
 struct Dummy_00afbbf0;
 int __cdecl ArchiveFile_ReadNoSwap(Dummy_00afbbf0*, int, int);
 void __cdecl CallVirtualMethodAtOffset48(void*, int, int);
@@ -1040,15 +1043,15 @@ void FUN_00afcde0_shell::InitArray(unsigned int aiReserveSize, unsigned int aiIn
 
 struct FUN_00afce90_S
 {
-    unsigned __int64 value;
-    int BSHash_Compare(const unsigned __int64& other);
+    uint64_t value;
+    int BSHash_Compare(const uint64_t& other);
 };
 // Compares value with other and returns -1 if less, 1 if greater, or 0 if equal.
 // @fnv 0x00afce90
 // src: COMMUNITY 0x00afce90
 // pdb: BSHash::Compare | Archive.obj | debug, object-file run extension, low
 // pdb params: apHash
-int FUN_00afce90_S::BSHash_Compare(const unsigned __int64& aullValue)
+int FUN_00afce90_S::BSHash_Compare(const uint64_t& aullValue)
 {
     if (value < aullValue)
         return -1;
@@ -2412,6 +2415,7 @@ extern MemMgrStand g_arcMemMgr;
 extern int DAT_011ace04;
 extern int DAT_010a2480;
 
+#if !defined(GEKKO)
 inline void* operator new[](unsigned int auiSize)
 {
     return g_arcMemMgr.Allocate(auiSize);
@@ -2420,6 +2424,10 @@ inline void operator delete[](void* apMem)
 {
     g_arcMemMgr.Deallocate(apMem);
 }
+#else
+// GCC forbids replacement allocation functions inside a namespace; GEKKO uses
+// the global libogc allocator for these local array temporaries.
+#endif
 
 inline unsigned int ArcLoadChars(NiBinaryStream& arStream, char* apBuffer, unsigned int auiCount)
 {
@@ -2890,7 +2898,7 @@ void __cdecl ArchiveManager_AddToFileList(LNode* apFileNameList, const char* apS
 
 struct SortKey
 {
-    unsigned __int64 value;
+    uint64_t value;
 };
 __forceinline int CompareSortKeys(SortKey* current, SortKey* other)
 {
@@ -3134,9 +3142,9 @@ struct ArchiveSearch : Archive
 };
 inline int FileNameHash::Compare(FileNameHash* rhs)
 {
-    if (*(unsigned __int64*)this < *(unsigned __int64*)rhs)
+    if (*(uint64_t*)this < *(uint64_t*)rhs)
         return -1;
-    else if (*(unsigned __int64*)this > *(unsigned __int64*)rhs)
+    else if (*(uint64_t*)this > *(uint64_t*)rhs)
         return 1;
     return 0;
 }
@@ -3407,7 +3415,7 @@ struct EntryAD
 };
 struct Hash64
 {
-    unsigned __int64 v;
+    uint64_t v;
 };
 inline int HashCompareAD(const Hash64& a, const Hash64& b)
 {
@@ -3504,7 +3512,7 @@ int ArchiveMatchedEntries::ClearMatchedEntries()
                     for (j = 0; j < List1Ptr()->GetCount(); j++)
                     {
                         FUN_00afce90_S* item = List1Ptr()->GetItemAt(j);
-                        if (item->BSHash_Compare(*(unsigned __int64*)entry) == 0)
+                        if (item->BSHash_Compare(*(uint64_t*)entry) == 0)
                         {
                             found = true;
                             break;
@@ -4076,7 +4084,7 @@ inline unsigned long TextLength(const char* text)
 // pdb locals: pstring, itime, pPluginsTxtPath, pPlugArchivePath, ballMasterArchivesFound, pstringAlloc, pfilename, istringSize, pPlugName, pPlugins, i, icurrent, j, temp, pext, sparchive
 bool __cdecl ArchiveManager_OpenMasterArchives()
 {
-    _iobuf* flags;
+    FILE* flags;
     char extra[260];
     unsigned int kSound;
     char* time;
@@ -4114,8 +4122,7 @@ bool __cdecl ArchiveManager_OpenMasterArchives()
                         zz2 = AllocationResult((char*)DAT_011f6238.Allocate(kSound));
                         CopyPath(zz2, kSound, DAT_011f815c);
                         sprintf_s(pResponse, 260, "%sPlugins.txt", DAT_010a433a + 1);
-                        flags = 0;
-                        fopen_s(&flags, pResponse, "r");
+                        flags = fopen(pResponse, "r");
                         if (flags)
                         {
                             while (!feof(flags))
@@ -4141,10 +4148,11 @@ bool __cdecl ArchiveManager_OpenMasterArchives()
                                     }
                                 }
                             }
+                            fclose(flags);
                         }
                         pItem = zz2;
                         time = zz2;
-                        strtok_s(time, ",", &zz2);
+                        strtok_r(time, ",", &zz2);
                         while (*time)
                         {
                             while (*time == ' ' || *time == '\t' || *time == '\n')
@@ -4169,7 +4177,7 @@ bool __cdecl ArchiveManager_OpenMasterArchives()
                             else
                                 pForm = false;
                             time = zz2;
-                            strtok_s(time, DAT_010a43a8, &zz2);
+                            strtok_r(time, DAT_010a43a8, &zz2);
                         }
                         ArchiveFree((void*)pItem);
                         zz = GetTickCount() - zz;
@@ -4596,10 +4604,12 @@ bool __cdecl ArchiveManager_GetFileNameForFileEntry(unsigned int aeArchiveTypeIn
 
 namespace fnv_00af7060 {
 extern MemoryManager _g_memoryManager;
+#if !defined(GEKKO)
 inline void* __cdecl operator new[](unsigned int n)
 {
     return _g_memoryManager.Allocate(n);
 }
+#endif
 extern "C" size_t __cdecl strlen(const char*);
 extern "C" int __cdecl strcpy_s(char*, size_t, const char*);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -4608,9 +4618,9 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct HashKey
 {
     unsigned int low, high;
-    const unsigned __int64& Value() const
+    const uint64_t& Value() const
     {
-        return *(const unsigned __int64*)this;
+        return *(const uint64_t*)this;
     }
     int Compare(const HashKey* rhs) const
     {
@@ -4644,7 +4654,9 @@ inline void AppendPath(char* dest, unsigned int size, const char* src)
 {
     strcat_s(dest, size, src);
 }
+#if !defined(GEKKO)
 void* __cdecl operator new(unsigned int);
+#endif
 // ArchivePathList: unit-local list node of path strings (item +0, next +4; BSSimpleList<const char*> shape), not the
 // shared PathNode (NavMesh* at +0): 0x00af7060 walks it; its insert is 0x005ae3d0
 struct ArchivePathList
@@ -4787,7 +4799,7 @@ struct FileStat077
     unsigned int dev;
     unsigned short inode, mode, links, uid, gid, alignment;
     unsigned int rdev, size;
-    unsigned __int64 atime, mtime, ctime;
+    uint64_t atime, mtime, ctime;
 };
 int __cdecl FUN_00ec923c(const char*, FileStat077*);
 void __cdecl ProcessFilesByType(ArchiveEntry*, ArchiveEntry*, unsigned int);
@@ -5698,14 +5710,13 @@ bool ArchiveManager_GetFileNameForSmallestFileInDirectory(const char* apDirector
 }
 }  // namespace fnv_00af7800
 
-__if_not_exists(MemMgrStand)
+#if defined(GEKKO)
+struct MemMgrStand
 {
-    struct MemMgrStand
-    {
-        void* Allocate(unsigned int auiSize);
-        void Deallocate(void* apMem);
-    };
-}
+    void* Allocate(unsigned int auiSize);
+    void Deallocate(void* apMem);
+};
+#endif
 extern MemMgrStand g_arcMemMgr;
 struct ArchiveArray;
 inline void* operator new(unsigned int, void* memory)
@@ -5721,11 +5732,19 @@ struct FUN_00afd390
     FUN_00afd390(const char*, int);
     inline void* operator new(unsigned int size)
     {
+#if defined(GEKKO)
+        return g_memoryManager.Allocate(size);
+#else
         return g_arcMemMgr.Allocate(size);
+#endif
     }
     inline void operator delete(void* memory)
     {
+#if defined(GEKKO)
+        g_memoryManager.Deallocate(memory);
+#else
         g_arcMemMgr.Deallocate(memory);
+#endif
     }
 };
 struct FUN_00afcce0

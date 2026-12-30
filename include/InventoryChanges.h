@@ -1,5 +1,7 @@
 #pragma once
 
+#include "BIPED_OBJECT.h"
+
 class Actor;
 class ArrSI;
 class BGSListForm;
@@ -27,7 +29,6 @@ class TESObjectREFR;
 class TESObjectWEAP;
 struct WalkTemp;
 template <class T> class BSSimpleList;
-enum BIPED_OBJECT;
 
 // pdb: class InventoryChanges, size 0x14, 5 members
 struct InventoryChanges

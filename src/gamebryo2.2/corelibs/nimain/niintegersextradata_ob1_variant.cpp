@@ -412,9 +412,10 @@ struct NiIntStreamEntryC
         m_ucFlag = 0;
     }
 
-    bool operator!=(NiIntStreamEntryC& kOther)
+    bool operator!=(const NiIntStreamEntryC& kOther)
     {
-        return !((FUN_00c54cc0_cls*)this)->HasEqualFields((FUN_00c54cc0_cls*)&kOther);
+        return !((FUN_00c54cc0_cls*)this)->HasEqualFields(
+            (FUN_00c54cc0_cls*)const_cast<NiIntStreamEntryC*>(&kOther));
     }
     static void* operator new[](unsigned int stSize)
     {

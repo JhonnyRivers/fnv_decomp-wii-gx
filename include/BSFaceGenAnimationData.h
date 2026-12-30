@@ -5,12 +5,12 @@
 #include "NiTPointerList.h"
 #include "NiPoint3.h"
 #include "RecursiveSpinLock.h"
+#include "BS_FACEGEN_MORPH_TYPE.h"
+#include "BS_FACEGEN_CUSTOM_MORPH.h"
 
 class NiQuaternion;
-enum BS_FACEGEN_MORPH_TYPE;
-enum BS_FACEGEN_EXPRESSION;
-enum BS_FACEGEN_PHONEME;
-enum BS_FACEGEN_CUSTOM_MORPH;
+enum BS_FACEGEN_EXPRESSION : int;
+enum BS_FACEGEN_PHONEME : int;
 struct BS_FACEGEN_MODIFIER;
 
 // pdb: class BSFaceGenAnimationData, size 0x1a0 (here 0x1c0), bases: NiExtraData, 51 members
@@ -126,6 +126,31 @@ class BSFaceGenAnimationData : public NiExtraData
     };
 
     BSFaceGenKeyframeMultiple* target;
+#if defined(GEKKO)
+    // Codex Wii adaptation: expose the active runtime arm directly. The legacy
+    // bool-byte overlay is addressed by byte offset below, avoiding a non-trivial
+    // anonymous aggregate while retaining the documented storage positions.
+    BSFaceGenKeyframeMultiple kf10;
+    BSFaceGenKeyframeMultiple kf24;
+    BSFaceGenKeyframeMultiple kf38;
+    BSFaceGenKeyframeMultiple kf4c;
+    BSFaceGenKeyframeMultiple kf60;
+    BSFaceGenKeyframeMultiple kf74;
+    NiTPointerList<BSFaceGenKeyframe*> obj88;
+    BSFaceGenKeyframeMultiple kf94;
+    BSFaceGenKeyframeMultiple kfa8;
+    NiTPointerList<BSFaceGenKeyframe*> objbc;
+    BSFaceGenKeyframeMultiple kfc8;
+    BSFaceGenKeyframeMultiple kfdc;
+    NiTPointerList<BSFaceGenKeyframe*> objf0;
+    BSFaceGenKeyframeMultiple kffc;
+    BSFaceGenKeyframeMultiple kf110;
+    AnimationState unk124;
+    bool& ChangedFlag() { return *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x189); }
+    bool& DirtyFlag() { return *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x18b); }
+    bool& DeadFlag() { return *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x18e); }
+    bool& P18cFlag() { return *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x18c); }
+#else
     union
     {
         struct
@@ -158,5 +183,6 @@ class BSFaceGenAnimationData : public NiExtraData
             AnimationState unk124;
         };
     };
+#endif
     RecursiveSpinLock unk1a0;
 };

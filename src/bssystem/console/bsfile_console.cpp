@@ -179,6 +179,10 @@ BSFile::BSFile(const char* pPath, int mode, unsigned int bufferSize, bool abFlag
 }
 
 #include <windows.h>
+#if defined(GEKKO)
+#include <sys/stat.h>
+#include <time.h>
+#endif
 void* fnv_zlib_memset(void* dst, int c, int n);
 
 // Retained until BSFile declares SYSTEMTIME GetLastWriteTime().
@@ -219,6 +223,31 @@ SYSTEMTIME B003C0File::GetLastWriteTime()
         fnv_zlib_memset(&localTime2, 0, sizeof(localTime2));
         return localTime2;
     }
+#if defined(GEKKO)
+    // Codex: libogc/newlib exposes POSIX timestamps; map them into the Win32-shaped ABI.
+    struct stat fileInfo;
+    if (stat(GetFileName(), &fileInfo) != 0)
+    {
+        fnv_zlib_memset(&localTime2, 0, sizeof(localTime2));
+        return localTime2;
+    }
+    time_t writeTime = fileInfo.st_mtime;
+    struct tm utcTime4;
+    if (gmtime_r(&writeTime, &utcTime4) == 0)
+    {
+        fnv_zlib_memset(&localTime2, 0, sizeof(localTime2));
+        return localTime2;
+    }
+    localTime2.wYear = (WORD)(utcTime4.tm_year + 1900);
+    localTime2.wMonth = (WORD)(utcTime4.tm_mon + 1);
+    localTime2.wDay = (WORD)utcTime4.tm_mday;
+    localTime2.wDayOfWeek = (WORD)utcTime4.tm_wday;
+    localTime2.wHour = (WORD)utcTime4.tm_hour;
+    localTime2.wMinute = (WORD)utcTime4.tm_min;
+    localTime2.wSecond = (WORD)utcTime4.tm_sec;
+    localTime2.wMilliseconds = 0;
+    return localTime2;
+#else
     WIN32_FIND_DATAA findData;
     FILETIME writeTime;
     SYSTEMTIME utcTime4;
@@ -229,4 +258,5 @@ SYSTEMTIME B003C0File::GetLastWriteTime()
     FileTimeToSystemTime(&writeTime, &utcTime4);
     SystemTimeToTzSpecificLocalTime(0, &utcTime4, &localTime2);
     return localTime2;
+#endif
 }

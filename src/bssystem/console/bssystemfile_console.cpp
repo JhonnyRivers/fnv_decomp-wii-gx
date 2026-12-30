@@ -79,5 +79,10 @@ unsigned int __thiscall FileSizeInfo::BSSystemFile_GetSize(LARGE_INTEGER& auiSiz
 // pdb params: apcPath
 int BSSystemFile_DeleteFileA(const char* apcPath)
 {
+#if defined(GEKKO)
+    // Codex: libfat/newlib remove() is the Wii backend for Win32 DeleteFileA.
+    return remove(apcPath) == 0 ? 0 : 4;
+#else
     return DeleteFileA(apcPath) ? 0 : 4;
+#endif
 }

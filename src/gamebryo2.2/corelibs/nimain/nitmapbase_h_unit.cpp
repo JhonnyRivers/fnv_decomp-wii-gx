@@ -1,4 +1,7 @@
 // gamebryo2.2/corelibs/nimain/nitmapbase_h_unit.cpp: SharedAccumulatorState (1 function)
+#if defined(GEKKO)
+#include <windows.h> // Codex: make Wii critical-section compatibility types visible before use.
+#endif
 
 #include "nitmapbase.inl"
 
@@ -162,3 +165,5 @@ bool SharedAccumulatorState::BSShaderAccumulator_AddShared(NiObject* apObject)
     LeaveCriticalSection(reinterpret_cast<LPCRITICAL_SECTION>(&sharedLock));
     return !bFound;
 }
+#if defined(GEKKO)
+#endif

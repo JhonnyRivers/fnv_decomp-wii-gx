@@ -1,4 +1,7 @@
 #include "../../../../include/NiHalfSpaceBV.h"
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "../../../../include/NiBoundingVolume.h"
 #include "../../../../include/NiColor.h"
 #include "../../../../include/NiObject.h"
@@ -395,8 +398,10 @@ bool __cdecl NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect(float fTime, NiHalfSpac
     return e <= dist || d2 >= e;
 }
 
+#if !defined(GEKKO)
 #pragma warning(disable: 4483)
 extern void (__cdecl *const __identifier("??_7NiHalfSpaceBV@@6B@")[])();
+#endif
 
 // The shared initializer names the constructor entry point without introducing
 // destructor cleanup that the original constructor does not have.
@@ -406,8 +411,14 @@ extern void (__cdecl *const __identifier("??_7NiHalfSpaceBV@@6B@")[])();
 // pdb params: kABV
 NiBoundingVolume* NiHalfSpaceBV::NiHalfSpaceBV_00e9e680(const NiPoint3& kPoint, const NiPoint3& kNormal)
 {
+#if !defined(GEKKO)
     *reinterpret_cast<const void**>(this) = reinterpret_cast<const void*>(__identifier("??_7NiHalfSpaceBV@@6B@"));
+#endif
+#if defined(GEKKO)
+    new (&m_kHalfSpacePlane) NiPlane();
+#else
     m_kHalfSpacePlane.NiPlane::NiPlane();
+#endif
     m_kCenter = kPoint;
     NiPlane m_kFogPlane;
     *reinterpret_cast<NiPoint3*>(&m_kFogPlane) = kNormal;
@@ -427,8 +438,14 @@ NiBoundingVolume* NiHalfSpaceBV::Clone_00e9e730()
     if (clone)
     {
         // Explicit constructor calls are supported by the original MSVC compiler.
+#if !defined(GEKKO)
         *reinterpret_cast<const void**>(clone) = reinterpret_cast<const void*>(__identifier("??_7NiHalfSpaceBV@@6B@"));
+#endif
+#if defined(GEKKO)
+        new (&clone->m_kHalfSpacePlane) NiPlane();
+#else
         clone->m_kHalfSpacePlane.NiPlane::NiPlane();
+#endif
         clone->SetFromPlane(&m_kHalfSpacePlane);
         clone->m_kCenter = this->m_kCenter;
         return clone;

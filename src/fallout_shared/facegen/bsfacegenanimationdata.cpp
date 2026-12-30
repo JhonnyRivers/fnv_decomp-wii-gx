@@ -47,18 +47,18 @@ void BSFaceGenAnimationData::SetMorphFlags(bool abArg1, bool abArg2, bool abArg3
 // pdb params: abDead, abInstant
 void BSFaceGenAnimationData::SetStateFlags(bool abDead, bool b)
 {
-    if (abDead && !dead)
+    if (abDead && !DeadFlag())
     {
         vfn_b4(b ? 0.0f : 1.0f, true, true, true, true, true);
-        dead = abDead;
-        dirty = true;
+        DeadFlag() = abDead;
+        DirtyFlag() = true;
     }
-    else if (!abDead && dead)
+    else if (!abDead && DeadFlag())
     {
-        dead = abDead;
+        DeadFlag() = abDead;
         vfn_b4(b ? 0.0f : 1.0f, true, true, true, true, false);
-        dirty = true;
-        changed = true;
+        DirtyFlag() = true;
+        ChangedFlag() = true;
     }
 }
 // @fnv 0x0064ab40
@@ -68,7 +68,7 @@ void BSFaceGenAnimationData::SetStateFlags(bool abDead, bool b)
 void BSFaceGenAnimationData::AddModifierKeyframe(float* values, float time)
 {
     BSFaceGenKeyframeMultiple frame(BS_FACEGEN_MORPH_TYPE_BS_FG_MORPH_MODIFIER, 17);
-    if (dead || !values || time < 0.0)
+    if (DeadFlag() || !values || time < 0.0)
         return;
     frame.SetTime(time);
     for (unsigned i = 0; i < 17; i++)
@@ -81,7 +81,7 @@ void BSFaceGenAnimationData::AddModifierKeyframe(float* values, float time)
 // pdb locals: morph
 void BSFaceGenAnimationData::AddKeyframe(BS_FACEGEN_MORPH_TYPE type, float time, bool unused)
 {
-    if (dead)
+    if (DeadFlag())
         return;
     switch (type)
     {
@@ -112,7 +112,7 @@ void BSFaceGenAnimationData::AddKeyframe(BS_FACEGEN_MORPH_TYPE type, float time,
 void BSFaceGenAnimationData::InsertPhonemeKeyframe(float* values, float time)
 {
     BSFaceGenKeyframeMultiple frame(BS_FACEGEN_MORPH_TYPE_BS_FG_MORPH_PHONEME, 16);
-    if (dead || !values || time < 0.0)
+    if (DeadFlag() || !values || time < 0.0)
         return;
     unsigned i;
     for (i = 0; i < 16; i++)
@@ -918,7 +918,7 @@ extern unsigned int _data_011c16bc;
 // pdb locals: iexp
 void BSFaceGenAnimationData::SetExpressionKeyframes(float* apQuantities)
 {
-    if (dead || apQuantities == 0)
+    if (DeadFlag() || apQuantities == 0)
     {
         ClearTransitionTarget();
         return;
@@ -953,7 +953,7 @@ extern const double DAT_01012060;
 void BSFaceGenAnimationData::SetKeyframeQuantities(float* quantities, float time)
 {
     BSFaceGenKeyframeMultiple keyframe(BS_FACEGEN_MORPH_TYPE_BS_FG_MORPH_CUSTOM, 1);
-    if (dead || quantities == 0 || time < DAT_01012060)
+    if (DeadFlag() || quantities == 0 || time < DAT_01012060)
     {
         return;
     }

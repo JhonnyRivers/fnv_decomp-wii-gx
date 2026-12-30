@@ -10,6 +10,7 @@
 #include "../../../../include/NiUpdateData.h"
 #include "../../../../include/FormChangeMap.h"
 #include "../../../../include/BGSReconstructFormsInAllFilesMap.h"
+struct FNV64_ULARGE_INTEGER_Unused; // Codex: preserve the pointer-only 64-bit file-size placeholder.
 #define _ULARGE_INTEGER FNV64_ULARGE_INTEGER_Unused
 #include "../../../../include/TESFile.h"
 #undef _ULARGE_INTEGER

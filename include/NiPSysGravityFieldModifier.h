@@ -25,6 +25,10 @@ public:
     void ApplyGravityToParticles(float time, NiPSysData* data);
     void ApplyForceToParticles(float time, NiPSysData* data);
 
+#if defined(GEKKO)
+    // Codex: retain the active direction vector directly for GCC's C++ object rules.
+    NiPoint3 m_kDirection;
+#else
     union
     {
         struct
@@ -37,6 +41,7 @@ public:
         struct { NiPoint3 m_kDirection; };
         struct { NiPoint3 m_kLightVector; };
     };
+#endif
     union
     {
         struct

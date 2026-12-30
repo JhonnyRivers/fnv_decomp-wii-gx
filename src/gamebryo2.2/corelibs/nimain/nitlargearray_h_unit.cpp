@@ -3,9 +3,16 @@
 // include/TESFile.h (through TESTopicInfo.h) needs the Windows types.
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#if defined(GEKKO)
+#include "../../../../include/fnv_interlocked_compat.h"
+#endif
 #include "../../../../include/BGSAcousticSpace.h"
 #include "../../../../include/NiFormArray.h"
 #include "../../../../include/NiTLargeArray.h"
+
+// Declare the specialization before this translation unit can instantiate SetSize.
+template <>
+void NiTLargeArray<TESForm*, NiTMallocInterface<TESForm*> >::SetSize(unsigned int size);
 
 #include "nitlargearray.inl"
 

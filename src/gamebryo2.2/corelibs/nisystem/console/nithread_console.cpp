@@ -17,6 +17,11 @@ struct THREADNAME_INFO
 // pdb locals: Thread
 void __cdecl SetDebuggerThreadName(unsigned long hThread, const char* nPriority)
 {
+#if defined(GEKKO)
+    // Codex: Wii has no MSVC debugger thread-name exception convention.
+    (void)hThread;
+    (void)nPriority;
+#else
     THREADNAME_INFO info;
     info.dwType = 0x1000;
     info.szName = nPriority;
@@ -28,4 +33,5 @@ void __cdecl SetDebuggerThreadName(unsigned long hThread, const char* nPriority)
     }
     __except (-1)
     {}
+#endif
 }

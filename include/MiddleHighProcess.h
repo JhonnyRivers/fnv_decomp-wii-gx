@@ -6,6 +6,7 @@
 #include "MagicTarget.h"
 #include "NiAVObject.h"
 #include "FurnitureMark.h"
+#include "KNOCK_STATE_ENUM.h"
 
 class ActiveEffect;
 class Actor;
@@ -40,8 +41,7 @@ class TESPackage;
 class ActorCombatGroup;
 class bhkCharacterController;
 
-enum KNOCK_STATE_ENUM;
-enum RESET_3D_FLAGS;
+enum RESET_3D_FLAGS : int;
 
 #pragma pack(push, 4)
 // pdb: class MiddleHighProcess, size 0x25c, bases: MiddleLowProcess, 93 members

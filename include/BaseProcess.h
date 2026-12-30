@@ -3,12 +3,13 @@
 #include <stddef.h>
 #include "ActorPackageContext.h"
 #include "NiPoint3.h"
+#include "ActorValue.h"
 
 class ActiveEffect;
 class AnimIdle;
 class ArrowProjectile;
 class Actor;
-enum RESET_3D_FLAGS;
+enum RESET_3D_FLAGS : int;
 class BooleanFloatQuery;
 class Animation;
 class BGSBodyPartData;
@@ -65,11 +66,6 @@ class PlayerCharacter;
 
 template <class T> class BSSimpleList;
 template <class T> class NiPointer;
-
-namespace ActorValue
-{
-    enum Index;
-}
 
 struct _AnimationAction
 {

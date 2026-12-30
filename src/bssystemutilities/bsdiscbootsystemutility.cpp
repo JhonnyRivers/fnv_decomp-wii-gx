@@ -30,11 +30,16 @@ extern "C" void BSDiscBootSystemUtility_ResetVtable();
 // pdb: BSDiscBootSystemUtility::`scalar deleting destructor' | BSDiscBootSystemUtility.obj | debug, object-file run extension, low
 void* BSDiscBootSystemUtility::vf00(unsigned int flags)
 {
+#if defined(GEKKO)
+    // Codex Wii adaptation: replace the MSVC x86 ECX setup with an explicit ABI argument.
+    reinterpret_cast<void (*)(BSDiscBootSystemUtility*)>(BSDiscBootSystemUtility_ResetVtable)(this);
+#else
     __asm
     {
         mov ecx, this
         call BSDiscBootSystemUtility_ResetVtable
     }
+#endif
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

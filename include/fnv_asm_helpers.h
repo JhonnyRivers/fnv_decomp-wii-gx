@@ -9,6 +9,20 @@
 // forbidden. In units compiled with inlining enabled (/Ob1, /O2) the compiler inlines them like the originals.
 #pragma once
 
+#if defined(GEKKO)
+#include <math.h>
+/* Codex Wii fallback: use libm where x87 is unavailable. */
+__forceinline void fnv_SinCos(float fRadians, float& fSin, float& fCos)
+{
+    fSin = sinf(fRadians);
+    fCos = cosf(fRadians);
+}
+
+__forceinline int fnv_FloatToInt(float fValue)
+{
+    return (int)lrintf(fValue);
+}
+#else
 __forceinline void fnv_SinCos(float fRadians, float& fSin, float& fCos)
 {
     float s, c;
@@ -31,6 +45,7 @@ __forceinline int fnv_FloatToInt(float fValue)
     }
     return iValue;
 }
+#endif
 
 // Fixed operations reconstructed from the PC executable. Candidate source calls these helpers;
 // arbitrary inline assembly in submissions remains forbidden. Transform labels allow one use per function.
