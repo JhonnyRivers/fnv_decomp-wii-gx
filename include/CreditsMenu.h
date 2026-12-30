@@ -70,14 +70,27 @@ public:
         Tile* m_pSecondTile;
         Tile* background;
     };
+#if defined(GEKKO)
+    // Codex: keep the owning NiNode pointer as the live field; the CreditNode view is a byte-compatible alias.
+    NiNodePtr m_pController;
+#else
     union
     {
-        struct
-        {
-            NiNodePtr m_pController;
-        };
+        struct { NiNodePtr m_pController; };
         CreditNodePtr root;
     };
+#endif
+#if defined(GEKKO)
+    union { unsigned int cursor; unsigned int index; unsigned int m34; unsigned int m_34; };
+    union { unsigned int length; unsigned int m38; int m_38; };
+    union { char* buffer; char* text; char* m3c; char* m_3c; };
+    int eFont;
+    union { int align; int iAlignment; };
+    union { int x; int iX; };
+    union { int y; int iY; };
+    CreditColor Color;
+    NiFixedStringArray kLines;
+#else
     union
     {
         unsigned int cursor;
@@ -132,6 +145,7 @@ public:
             };
         };
     };
+#endif
     float fBackgroundSwapInterval; // src: XBOX_RETAIL_PDB +0x74 (old: fLineDelay)
     float fBackgroundSwapTimer; // src: XBOX_RETAIL_PDB +0x78 (old: m_fPackageValue)
     unsigned int uiBackgroundIndexCounter; // src: XBOX_RETAIL_PDB +0x7c (old: uiLineIndex)

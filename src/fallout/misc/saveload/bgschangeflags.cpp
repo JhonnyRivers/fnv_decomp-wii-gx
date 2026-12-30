@@ -313,14 +313,14 @@ const char* GetChangeFlagName(int flags, int aiFormType, bool enabled)
     case 49:
         switch (flags)
         {
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Note_Read : kStr_CHANGE_NOTE_READ;
         }
         break;
     case 57:
         switch (flags)
         {
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Seen_Data : kStr_CHANGE_CELL_SEENDATA;
         case 0x40000000:
             return enabled ? kStr_Detach_Time : kStr_CHANGE_CELL_DETACHTIME;
@@ -343,14 +343,14 @@ const char* GetChangeFlagName(int flags, int aiFormType, bool enabled)
             return enabled ? kStr_Faction_Flags : kStr_CHANGE_FACTION_FLAGS;
         case 4:
             return enabled ? kStr_Faction_Reactions : kStr_CHANGE_FACTION_REACTIONS;
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Faction_Crime_Counts : kStr_CHANGE_FACTION_CRIME_COUNTS;
         }
         break;
     case 73:
         switch (flags)
         {
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Never_Run_Flag : kStr_CHANGE_PACKAGE_NEVER_RUN;
         case 0x40000000:
             return enabled ? kStr_Waiting_Flag : kStr_CHANGE_PACKAGE_WAITING;
@@ -409,14 +409,14 @@ const char* GetChangeFlagName(int flags, int aiFormType, bool enabled)
         {
         case 2:
             return enabled ? kStr_Zone_Flags : kStr_CHANGE_ENCOUNTER_ZONE_FLAGS;
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Game_Data : kStr_CHANGE_ENCOUNTER_ZONE_GAME_DATA;
         }
         break;
     case 85:
         switch (flags)
         {
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Added_Form : kStr_CHANGE_FORM_LIST_ADDED_FORM;
         }
         break;
@@ -425,14 +425,14 @@ const char* GetChangeFlagName(int flags, int aiFormType, bool enabled)
     case 52:
         switch (flags)
         {
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Added_Object : kStr_CHANGE_LEVELED_LIST_ADDED_OBJECT;
         }
         break;
     case 78:
         switch (flags)
         {
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Remapped : kStr_CHANGE_WATER_REMAPPED;
         }
         break;

@@ -1,4 +1,5 @@
 #include "../../../../include/BaseProcess.h"
+#include <stdio.h>
 #include "../../../../include/MobileObject.h"
 #include "../../../../include/TESForm.h"
 #include "../../../../include/TESObjectREFR.h"
@@ -697,12 +698,21 @@ void DumpTextAndOpen(const char* baseName)
     GameStrcpy(path, 260, baseName);
     GameStrcat(path, 260, ".txt");
     if (FUN_00ecbf05(path, 0) != -1)
+    {
+#if defined(GEKKO)
+        // Codex: use the C runtime for file deletion on Wii.
+        remove(path);
+#else
         DeleteFileA(path);
+#endif
+    }
     writer.SetFile(new BSFile(path, 1, 0x4000, false));
     writer.WriteHeader();
     writer.WriteBody();
     writer.Close();
+#if !defined(GEKKO)
     ShellExecuteA(0, "open", path, 0, 0, 5);
+#endif
 }
 
 namespace fnv_00853e10 {

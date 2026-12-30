@@ -22,9 +22,10 @@ class TESBoundObject;
 class TESObjectREFR;
 class TileObj;
 
-enum Interface__CONTAINER_MENU_MODE;
-enum ContainerMenu__FILTER_MODE;
-enum MENU_SOUNDS;
+// Codex: explicit underlying types let GCC store the legacy menu enums in headers.
+enum Interface__CONTAINER_MENU_MODE : int;
+enum ContainerMenu__FILTER_MODE : int;
+enum MENU_SOUNDS : int;
 
 // pdb: class ContainerMenu, size 0x10c, bases: Menu, 15 members
 class ContainerMenu : public Menu

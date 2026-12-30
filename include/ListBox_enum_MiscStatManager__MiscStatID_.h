@@ -5,7 +5,7 @@
 
 class ListBoxItem_enum_MiscStatManager__MiscStatID_;
 class Tile;
-enum MiscStatManager__MiscStatID;
+#include "MiscStatManager__MiscStatID.h"
 
 class ListBox_enum_MiscStatManager__MiscStatID_ : public ListBoxBase
 {

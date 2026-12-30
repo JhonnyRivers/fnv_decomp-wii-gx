@@ -4,7 +4,8 @@
 
 class QueuedFile;
 
-enum IO_TASK_PRIORITY;
+// Codex: match the shared Wii enum's explicit underlying type.
+enum IO_TASK_PRIORITY : unsigned int;
 
 // pdb: class BGSPreloadable, size 0x4, bases: BaseFormComponent, 0 members
 class BGSPreloadable : public BaseFormComponent

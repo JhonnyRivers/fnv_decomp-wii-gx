@@ -1,6 +1,7 @@
 #pragma once
 
 #include "TESFullName.h"
+#include "DIALOGUE_EMOTION.h"
 
 class BGSVoiceType;
 class TESFile;
@@ -10,7 +11,6 @@ class TESQuest;
 class TESSound;
 class TESTopic;
 class TESTopicInfo;
-enum DIALOGUE_EMOTION;
 
 // The TRDT record of a response (0x18 bytes): emotion type and value, topic, flags, sound, use-emotion-animation.
 class DialogueResponseData

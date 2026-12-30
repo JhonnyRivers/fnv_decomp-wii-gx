@@ -5954,8 +5954,9 @@ int __stdcall WinMain_0086a850(unsigned int param_1, unsigned int param_2, unsig
                 ((Receiver86*)_DAT_011dea0c)->TESMain_InitRenderer();
                 DAT_011f4509 = 1;
                 NiXenonRenderer_GetRenderer()->NiXenonRenderer_LockRenderer();
-                NiXenonRenderer_GetRenderer()->NiDX9Renderer_AddLostDeviceNotificationFunc(&SUB_005d4a40, 0);
-                NiXenonRenderer_GetRenderer()->NiDX9Renderer_AddResetNotificationFunc(&UNK_00872570, 0);
+                // Codex: explicitly bridge callback addresses to the legacy void* renderer API under GCC.
+                NiXenonRenderer_GetRenderer()->NiDX9Renderer_AddLostDeviceNotificationFunc(reinterpret_cast<void*>(&SUB_005d4a40), 0);
+                NiXenonRenderer_GetRenderer()->NiDX9Renderer_AddResetNotificationFunc(reinterpret_cast<void*>(&UNK_00872570), 0);
                 Main_ShaderInit();
                 ((Receiver86*)_DAT_011dea0c)->TESMain_InitSceneGraph();
                 FUN_00702250(1);
@@ -6182,7 +6183,7 @@ int __stdcall WinMain_0086a850(unsigned int param_1, unsigned int param_2, unsig
                 ((Manager86*)FUN_00aff100())->Stop();
                 FUN_004de490()->SettingCollection_Setting_WriteSettingsToFile(FUN_004de490()->FUN_00717e50());
                 NiXenonRenderer_GetRenderer()->RemoveEntryFromBothLists(&UNK_00872570);
-                NiXenonRenderer_GetRenderer()->RemoveMatchingParallelEntries(&SUB_005d4a40);
+                NiXenonRenderer_GetRenderer()->RemoveMatchingParallelEntries(reinterpret_cast<void*>(&SUB_005d4a40));
                 NavMeshRender_Destroy();
                 BSTexturePalette_Kill();
                 Object_UpdateFields_00bc2960();
@@ -9460,7 +9461,8 @@ BSRenderedTexture* Host::TESMain_DrawWorld_InitRenderTexture(P1* apRenderer, BSR
             float fb;
             fb = (float)dMin(
                 (double)apRenderer->FUN_004dee70() * DAT_01082d20 / (double)((TexObj*)tex)->BSRenderedTexture_GetHeight(0), 1.0f);
-            Main_WorldRootCamera()->FUN_00712e60(&(NiColorA&)NiColorA(0.0f, fa, fb, 0.0f));
+            NiColorA cameraColor(0.0f, fa, fb, 0.0f);
+            Main_WorldRootCamera()->FUN_00712e60(&cameraColor);
         }
         BSRenderedTexture_StartOffscreen(7, tex->GetGroup());
     }

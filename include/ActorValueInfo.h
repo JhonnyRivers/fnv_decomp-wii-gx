@@ -10,7 +10,8 @@ class ActorValueOwner;
 namespace ActorValue
 {
     enum Index;
-    enum Section;
+    // Codex: explicit fixed underlying type makes this enum forward valid for GCC.
+    enum Section : int;
 }
 
 typedef float (*ActorValueDeriveCallback)(ActorValueOwner*, ActorValue::Index);

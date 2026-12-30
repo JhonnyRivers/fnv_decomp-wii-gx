@@ -376,6 +376,13 @@ S_00878f60_Renderer* Renderer_GetNIRenderer();
 // pdb locals: inewHeight, kprefs, sptexture, puntiledTexture, destinationSurfaceDesc, kPixFmt, pDXRenderer, pdataOut, pLocalSurf, destinationLockRect, ipitch, prenderedTextureCopy, offset, tempMemContext, d3dTextureSurfaceDesc, textureData, ptextureBufferData, ppixelData, dxPixelFormat, ptiledSurface, lockRect, sourceSurfaceDesc, sourceLockRect, pdataIn ...
 S_00878f60_PixelData* ScreenShot_TakeSaveGameScreenShot(int* aiWidth, int* aiHeight, const char* apScreenshotFileName)
 {
+#if defined(GEKKO)
+    // Codex: the current screenshot implementation depends on D3D9 readback; leave the unsupported path linkable.
+    (void)aiWidth;
+    (void)aiHeight;
+    (void)apScreenshotFileName;
+    return 0;
+#else
     S_00878f60_AutoMem theMemContext(0x11, true,
                                      "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Misc\\ScreenShot.cpp", 0x139);
     S_00878f60_Renderer* r = Renderer_GetNIRenderer();
@@ -494,4 +501,5 @@ S_00878f60_PixelData* ScreenShot_TakeSaveGameScreenShot(int* aiWidth, int* aiHei
         delete file;
     }
     return thePixelData;
+#endif
 }

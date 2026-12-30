@@ -32,7 +32,8 @@ bool __thiscall RepairServicesMenu::CompanionWheelMenu_IsWellFormedMenu()
 {
     for (int i = 0; i < 16; ++i)
     {
-        if (reinterpret_cast<int*>(layoutExtension)[i] == 0)
+        // Codex: use the Wii-visible active tile array instead of the removed layout overlay.
+        if (tiles[i] == 0)
             return false;
     }
     return true;

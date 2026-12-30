@@ -16,6 +16,7 @@ extern "C" Setting DAT_011de0a4;
 #include "bgssaveloadhistory_types_TaskQueueInterface.h"
 #include "bgssaveloadhistory_decls.h"
 #include <stdarg.h>
+#include <stdio.h>
 #include <new>
 
 // Calls FUN_009a4250 on the map stored at this object's first pointer with history and returns whether it succeeded.
@@ -61,13 +62,18 @@ void BGSSaveLoadHistory_Destroy(unsigned char flags)
 // pdb: BGSSaveLoadHistory::AddNoteVarArgs | BGSSaveLoadHistory.obj | debug, object-file gap fill, medium
 // pdb params: apNote, aVarList
 // pdb locals: ptempString, isize, pstring
-void SaveLoadChangeHistory::AddNoteWithArguments(const char* format, char* arguments)
+void SaveLoadChangeHistory::AddNoteWithArguments(const char* format, va_list arguments)
 {
     BGSSaveLoadHistoryNoteLocals locals;
     int length;
     if (!*reinterpret_cast<unsigned char*>(DAT_011de0a4.Bool()))
         return;
+#if defined(GEKKO)
+    // Codex: format against the platform va_list ABI directly on Wii.
+    length = vsnprintf(locals.buffer, sizeof(locals.buffer), format, arguments);
+#else
     length = BSvsprintf(locals.buffer, format, arguments);
+#endif
     if (length > 0)
     {
         locals.allocation = static_cast<char*>(::operator new(length + 1));

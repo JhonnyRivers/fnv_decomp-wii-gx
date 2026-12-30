@@ -51,6 +51,8 @@ template <> const NavMeshTriangleReference& BSSimpleArray<NavMeshTriangleReferen
 template <> BSSimpleArray<PathSmootherPOVPoint*>::~BSSimpleArray();
 template <> BSSimpleArray<PathSmootherPOVAvoidanceNode>::~BSSimpleArray();
 template <> BSSimpleArray<NavMeshEdgeSegment>::~BSSimpleArray();
+template <> BSSimpleArray<PathSmootherPOVSearch::NavMeshEdgeRecord>::~BSSimpleArray();
+template <> const PathSmootherPOVAvoidanceNode& BSSimpleArray<PathSmootherPOVAvoidanceNode>::GetLastEdge();
 
 
 

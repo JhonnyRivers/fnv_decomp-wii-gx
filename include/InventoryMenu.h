@@ -65,6 +65,16 @@ public:
     virtual void UpdateDialog();
     virtual int GetClass();
 
+#if defined(GEKKO)
+    // Codex: avoid GCC's rejection of non-trivial members in the anonymous layout union.
+    // These are the active runtime members; alternate views are accessed through offset-based casts in Wii code.
+    Tile* m_pTiles[23];
+    int m_iCurrentTab;
+    InventoryMenu__sPageState m_kPageStates[6];
+    ListBox_ItemChange___ m_kItemList;
+    HotkeyWheelDisplay m_kMenuData;
+    BSSimpleList<TESBoundObject*> m_kHotkeyObjects;
+#else
     union
     {
         struct
@@ -92,6 +102,7 @@ public:
             MenuList* active;                             // 0xF8
         };
     };
+#endif
 
     InventoryMenu();
     Tile* FUN_00726070();

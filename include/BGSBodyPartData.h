@@ -8,7 +8,8 @@ class BGSBodyPart;
 class BGSRagdoll;
 class TESFile;
 class QueuedFile;
-enum IO_TASK_PRIORITY;
+// Codex: match the shared Wii enum's explicit underlying type.
+enum IO_TASK_PRIORITY : unsigned int;
 
 // pdb: class BGSBodyPartData, size 0x74, bases: TESForm, TESModel, BGSPreloadable, 2 members
 class BGSBodyPartData : public TESForm, public TESModel, public BGSPreloadable

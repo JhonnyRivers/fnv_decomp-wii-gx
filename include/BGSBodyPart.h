@@ -10,7 +10,8 @@ class TESForm;
 class QueuedFile;
 class BGSImpactDataSet;
 // Codex: match the fixed-width enum definition used by IO_TASK_PRIORITY.h.
-enum IO_TASK_PRIORITY : int;
+// Codex: match the shared Wii enum's explicit underlying type.
+enum IO_TASK_PRIORITY : unsigned int;
 
 // pdb: class BGSBodyPart, size 0xb0, 8 members
 class BGSBodyPart

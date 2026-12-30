@@ -22,6 +22,35 @@ public:
         void PopulateInventoryList(RepairPlayer*, bool (__cdecl*)(Holder*), int, int, int, int);
     };
 
+#if defined(GEKKO)
+    // Codex: expose active fields directly to avoid an anonymous union containing RepairItemList.
+        union
+        {
+            Tile* tiles[16];
+            struct
+            {
+                Tile* unk28;
+                Tile* unk2C;
+                Tile* pTile30;
+                Tile* field34;
+                Tile* field38;
+                union { Tile* pTile3C; Tile* field3c; };
+                union { Tile* pTile40; Tile* field40; };
+                Tile* field44;
+                Tile* field48;
+                Tile* field4c;
+                union { Tile* pTile50; Tile* field50; };
+                union { Tile* pTile54; Tile* field54; };
+                Tile* field58;
+                union { Tile* pTile5C; Tile* field5c; };
+                Tile* unk60;
+                Tile* pTile64;
+            };
+        };
+        RepairItemList kRepairList;
+        union { int iTotalCost; int totalCost; };
+        union { int iRepairSkill; int iSkill; int iUnk9C; int displayedCost; };
+#else
     union
     {
         unsigned char layoutExtension[0x78];
@@ -55,6 +84,7 @@ public:
             union { int iRepairSkill; int iSkill; int iUnk9C; int displayedCost; };
         };
     };
+#endif
 
     RepairServicesMenu();
     virtual ~RepairServicesMenu();

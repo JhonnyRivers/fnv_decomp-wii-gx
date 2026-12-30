@@ -1,6 +1,7 @@
 #pragma once
 
-enum IO_TASK_PRIORITY
+// Codex: use an explicit unsigned representation consistently across legacy forward declarations.
+enum IO_TASK_PRIORITY : unsigned int
 {
     IO_TASK_PRIORITY_IO_TASK_PRIORITY_CRITICAL = 0,
     IO_TASK_PRIORITY_IO_TASK_PRIORITY_VERY_HIGH = 1,

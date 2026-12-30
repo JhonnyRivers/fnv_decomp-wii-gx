@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stdarg.h>
+
 #include "FormChangeMask.h"
 
 class Actor;
@@ -126,7 +128,8 @@ public:
     void UnloadForm(void*, int);
     void SetLoadingMovedRefs_00849c00(bool);
     void QueueSubBuffer(int, BGSLoadFormBuffer*, int);
-    void SaveGameWarningFunction(const char* apMessage, char* varArgs);
+    // Codex: preserve portable varargs when forwarding the save warning.
+    void SaveGameWarningFunction(const char* apMessage, va_list varArgs);
     void SetPlayerLocationInvalid_0084cc40(bool);
     unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
 };

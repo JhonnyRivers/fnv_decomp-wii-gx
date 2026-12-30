@@ -209,9 +209,12 @@ typedef union _LARGE_INTEGER {
 
 #ifndef FNV_WII_FILETIME_DEFINED
 #define FNV_WII_FILETIME_DEFINED
+#ifndef _WINDEF_
+#define _WINDEF_
+#endif
 typedef struct _FILETIME {
-    DWORD dwLowDateTime;
     DWORD dwHighDateTime;
+    DWORD dwLowDateTime;
 } FILETIME, *PFILETIME, *LPFILETIME;
 #endif
 

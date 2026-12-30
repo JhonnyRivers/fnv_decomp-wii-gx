@@ -376,10 +376,10 @@ bool TraitMenu::HandleKey(int aiButton, int afValue)
     switch (aiButton)
     {
     case 9:
-        if (list.GetHighlightedItem())
+        if (box.GetHighlightedItem())
         {
-            list.GetHighlightedItem()->Tile_PlayTileSound(0xfcb);
-            HandleSelection(10, list.GetHighlightedItem());
+            box.GetHighlightedItem()->Tile_PlayTileSound(0xfcb);
+            HandleSelection(10, box.GetHighlightedItem());
             handled = true;
         }
         break;
@@ -479,7 +479,7 @@ extern int DAT_011daf5c;
 // pdb locals: pcurrPerkEntry, uccurrPerkRank, pprevRankEntry, pcurrPerk, pprevRankEffectList, peffectList, peffectObj, perkEffect, pprevRankEffectObj
 void TraitMenu::UpdateEffectChanges(Tile* apTile)
 {
-    PerkRankList* item7 = list54.FindItemData(apTile);
+    PerkRankList* item7 = box.FindItemData(apTile);
     unsigned char rank4 = (unsigned char)apTile->GetFloat(DAT_011daf78);
     PerkEntry* cur = item7->GetRank(rank4);
     PerkEntry* prev6 = rank4 > 1 ? item7->GetRank(rank4 - 1) : 0;
@@ -612,9 +612,9 @@ void TraitMenu::UpdatePerkTile(int aiID, Tile* apTarget)
     switch (aiID)
     {
     case 10:
-        this->tile30->SetString(0xFCC, this->list54.GetItemForTile(apTarget)->TESIcon::GetTextureResourceName(), true);
+        this->tile30->SetString(0xFCC, this->box.GetItemForTile(apTarget)->TESIcon::GetTextureResourceName(), true);
         char buf[0x200];
-        this->list54.GetItemForTile(apTarget)->GetDescription(buf, 0x200);
+        this->box.GetItemForTile(apTarget)->GetDescription(buf, 0x200);
         this->tile34->SetString(0xFC4, buf, true);
         if (BSStringLength(this->tile30->GetString(0xFCC)) > 1)
         {
@@ -650,17 +650,17 @@ void TraitMenu::HandleTileAction(int aiID, Tile* apTarget)
     switch (aiID)
     {
     case 10:
-        if (kList.IsSelected(apTarget))
+        if (box.IsSelected(apTarget))
         {
-            kList.Deselect(apTarget);
+            box.Deselect(apTarget);
             RefreshTile(apTarget);
         }
         else if (apTarget->GetFloat(DAT_011daf70) == 255.0 && iNumSelected < iMaxSelected)
         {
-            kList.Select(apTarget);
+            box.Select(apTarget);
             RefreshTile(apTarget);
         }
-        iNumSelected = kList.GetSelectedCount();
+        iNumSelected = box.GetSelectedCount();
         GetTile()->Set(DAT_011daf64, iNumSelected);
         UpdatePerkList();
         break;
@@ -671,7 +671,7 @@ void TraitMenu::HandleTileAction(int aiID, Tile* apTarget)
         Interface_PlayMenuSound(1);
         iNumSelected = 0;
         GetTile()->Set(DAT_011daf64, iNumSelected);
-        kList.Traverse(Tile_ClearTraitAndUpdateEffectChanges, 0, 0x7fffffff);
+        box.Traverse(Tile_ClearTraitAndUpdateEffectChanges, 0, 0x7fffffff);
         UpdatePerkList();
         break;
     }

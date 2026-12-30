@@ -91,8 +91,8 @@ void BGSSaveFormBuffer::InitFormEntry(unsigned int aiFormID, unsigned int aiChan
 // pdb: BGSSaveFormBuffer::BGSSaveFormBuffer | BGSSaveFormBuffer.obj | retail, upstream name already matches, high
 BGSSaveFormBuffer::BGSSaveFormBuffer() : BGSSaveGameBuffer()
 {
-    // The shared POD header still needs the original FormLoadContext constructor.
-    reinterpret_cast<FormLoadContext*>(&Header)->FormLoadContext::FormLoadContext();
+    // Codex: construct the shared POD header in place using the original FormLoadContext constructor.
+    ::new (&Header) FormLoadContext();
     pForm = 0;
 }
 

@@ -114,6 +114,29 @@ public:
     bool HandleKey(int, int);
     bool HandleButton(int, float);
 
+#if defined(GEKKO)
+    // Codex: direct active layout avoids the union of non-trivial PerkListBox overlays in GCC.
+    union
+    {
+        Tile* m_pTiles[9];
+        struct
+        {
+            Tile* tile28;
+            Tile* tile2c;
+            Tile* tile30;
+            Tile* tile34;
+            Tile* tile38;
+            union { Tile* tile3c; Tile* tile3C; };
+            union { Tile* tile40; Tile* m_40; };
+            Tile* tile44;
+            union { Tile* tile48; Tile* scroll; };
+        };
+    };
+    union { int firstValue; int selected; int iNumSelected; };
+    union { int lastValue; int count; int iMaxSelected; };
+    PerkListBox box;
+    PerkList perks;
+#else
     union
     {
         unsigned char layoutExtension[0x64];
@@ -148,4 +171,5 @@ public:
             PerkList perks;
         };
     };
+#endif
 };

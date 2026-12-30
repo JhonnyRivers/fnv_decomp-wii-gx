@@ -9256,7 +9256,19 @@ bool __cdecl Pathing_CheckLineOfSight_006d74c0(PathingLocation& aStartLocation, 
             }
             unsigned short nextTriangle = triangleX;
             triangle6 = nextTriangle;
-            currentMesh5 = (NavMesh*)nextMesh5;
+            NavMesh* replacementMesh = nextMesh5.m_pObject;
+            NavMesh* previousMesh = currentMesh5.m_pObject;
+            if (replacementMesh)
+            {
+                NiRefObject* replacementReference = static_cast<NiRefObject*>(replacementMesh);
+                replacementReference->IncRefCount();
+            }
+            if (previousMesh)
+            {
+                NiRefObject* previousReference = static_cast<NiRefObject*>(previousMesh);
+                previousReference->DecRefCount();
+            }
+            currentMesh5.m_pObject = replacementMesh;
             Vec2 nextCrossing;
             edges3 = ((MeshOps*)(NavMesh*)nextMesh5)
                          ->FindTriangleEdge(triangleX, nextEdge4, crossing3, destination2, nextCrossing);
@@ -9268,8 +9280,9 @@ bool __cdecl Pathing_CheckLineOfSight_006d74c0(PathingLocation& aStartLocation, 
             {
                 apReturnIntersectionLocation->SetNavMeshInfo((void*)((MeshOps*)(NavMesh*)currentMesh5)->GetNavMeshInfo_0068efb0());
                 apReturnIntersectionLocation->SetTriangleIndex(triangle6);
-                apReturnIntersectionLocation->SetLocationSimple((void*)&NiPoint3(crossing3.x, crossing3.y,
-                                          ((MeshOps*)(NavMesh*)currentMesh5)->FUN_00558220(triangle6).z));
+                NiPoint3 intersectionPoint(crossing3.x, crossing3.y,
+                                           ((MeshOps*)(NavMesh*)currentMesh5)->FUN_00558220(triangle6).z);
+                apReturnIntersectionLocation->SetLocationSimple(&intersectionPoint);
             }
             return false;
         }

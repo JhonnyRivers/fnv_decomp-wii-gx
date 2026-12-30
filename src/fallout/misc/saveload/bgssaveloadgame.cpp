@@ -923,13 +923,13 @@ void BGSSaveLoadGame::DeleteForm(TESForm* apForm)
 
 struct SaveLoadChangeHistory
 {
-    void AddNoteWithArguments(char const*, char*);
+    void AddNoteWithArguments(char const*, va_list);
 };
 // @fnv 0x0084ab00
 // src: XBOX_PDB 0x0084ab00
 // pdb: BGSSaveLoadGame::SaveGameWarningFunction | BGSSaveLoadGame.obj | debug, upstream name already matches, high
 // pdb params: apText, aList
-void BGSSaveLoadGame::SaveGameWarningFunction(const char* apText, char* aList)
+void BGSSaveLoadGame::SaveGameWarningFunction(const char* apText, va_list aList)
 {
     ((SaveLoadChangeHistory*)pHistory)->AddNoteWithArguments(apText, aList);
 }
@@ -2219,7 +2219,9 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                         unsigned int position3 = CheckInitialData(apFile, current, (FormIDConverter*)oldState5);
                         current->FUN_00864580(((SaveFile*)apFile), position3);
                         form_ = (FormExtra*)current->GetForm();
-                        currentVal = reinterpret_cast<UnloadFlags&>(current->BGSLoadFormBuffer_GetOldChangeFlags());
+                        // Codex: materialize the return value before viewing its legacy overlay.
+                        FormChangeMask oldChangeFlags = current->BGSLoadFormBuffer_GetOldChangeFlags();
+                        currentVal = reinterpret_cast<UnloadFlags&>(oldChangeFlags);
                         bool overrideFlag3 = false;
                         if (form_)
                         {

@@ -5,6 +5,7 @@
 #include "../../../../include/MemoryManager.h"
 #include "../../../../include/SIZE_TYPE.h"
 #include <string.h>
+#include <stdarg.h>
 
 void LogWarning(const char* message, ...);
 
@@ -283,11 +284,20 @@ extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 // pdb params: apMessage, varArgs
 void __cdecl SaveGameWarning(const char* apMessage, ...)
 {
+#if defined(GEKKO)
+    // Codex: use the PowerPC va_list ABI instead of the MSVC stack walk.
+    va_list varArgs;
+    va_start(varArgs, apMessage);
+    if (g_BGSSaveLoadGame)
+        g_BGSSaveLoadGame->SaveGameWarningFunction(apMessage, varArgs);
+    va_end(varArgs);
+#else
     char* varArgs;
     varArgs = (char*)&apMessage + 4;
     if (g_BGSSaveLoadGame)
         g_BGSSaveLoadGame->SaveGameWarningFunction(apMessage, varArgs);
     varArgs = 0;
+#endif
 }
 
 // @fnv 0x00845d40

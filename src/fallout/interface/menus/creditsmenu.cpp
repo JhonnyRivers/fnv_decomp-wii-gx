@@ -1328,6 +1328,12 @@ void FUN_00b57e30(CreditSceneNode*, int, int);
 // pdb locals: pfont, UpdateData, elang, string, LangSpecificFile, DefaultCreditsFile, pFileToUse, palpha, bUseWackyCredits, cfilename, fimageAlpha, iimageHeight, pimage, iimageWidth, strBuffer, iwidth, pobj
 void CreditsMenu::InitCreditsRoot()
 {
+#if defined(GEKKO)
+    // Codex: reinterpret the shared root/background views without non-trivial anonymous union members.
+    CreditNodePtr& root = reinterpret_cast<CreditNodePtr&>(m_pController);
+    CreditBackgrounds& backgrounds = reinterpret_cast<CreditBackgrounds&>(kLines);
+    int& height = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x70);
+#endif
     CreditInput* input9 = DAT_011dea0c->Main_GetControls();
     BGSPerk* perk3 = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(0xed568));
     bool wacky = input9->Controls_GetKeyboardButton(0x1d, 0) || input9->Controls_GetKeyboardButton(0x9d, 0) || DAT_011dea3c->HasPerk(perk3, 0);
@@ -1538,7 +1544,7 @@ bool __cdecl CreditsMenu_Create()
         if (pCreditsMenu->kLines.GetSize())
         {
             pCreditsMenu->fBackgroundSwapInterval =
-                ((double)pCreditsMenu->m_uiPlaybackFlags - pCreditsMenu->m_pController->GetLocalTranslate().z) /
+                ((double)*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pCreditsMenu) + 0x70) - pCreditsMenu->m_pController->GetLocalTranslate().z) /
                 *g_creditsScrollSpeed.Float() / (double)pCreditsMenu->kLines.GetSize();
             pCreditsMenu->fBackgroundSwapTimer = pCreditsMenu->fBackgroundSwapInterval;
             pCreditsMenu->m_pCurrentLineTile->Set(0xfcc, pCreditsMenu->kLines.GetAt(pCreditsMenu->uiBackgroundIndexCounter++), true);

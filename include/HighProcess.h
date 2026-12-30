@@ -36,8 +36,9 @@ class TESPackage;
 class TESTopic;
 class TESTopicInfo;
 
-enum ACTOR_AGGRESSION;
-enum ACTOR_SOUND_HANDLE;
+// Codex: make GCC enum forwards match their shared definitions.
+enum ACTOR_AGGRESSION : int;
+enum ACTOR_SOUND_HANDLE : int;
 
 #pragma pack(push, 4)
 // pdb: class HighProcess, size 0x46c, bases: MiddleHighProcess, 121 members

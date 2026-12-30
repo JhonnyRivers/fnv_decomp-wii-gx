@@ -7454,17 +7454,26 @@ bool PathX::PathBuilder_RunPathSmoother(LocX* aStartLocation, LocX* aGoalLocatio
             kArr_ilg.BSSimpleArray_NavMeshTriHandle_1024_Add(EdgeX(aNodes->GetIndexedValue_006b3160(i)->pkNode, aNodes->GetIndexedValue_006b3160(i)->usIdx));
         }
         SearchA kSearchA_xmkn;
-        return kSearchA_xmkn.NavMeshPOVSearch_BuildPath(aStartLocation, aGoalLocation, &kArr_ilg, m0, m4);
+        LocX* startLocation = aStartLocation;
+        LocX* goalLocation = aGoalLocation;
+        ArrX* triangleList = &kArr_ilg;
+        PathingRequest* request = m0;
+        int solution = m4;
+        return kSearchA_xmkn.NavMeshPOVSearch_BuildPath(startLocation, goalLocation, triangleList, request, solution);
     }
     else if (*DAT_011d7434.FUN_00408d60())
     {
         SearchB kSearchB;
-        return kSearchB.PathSmoother_SmoothPath(m0, aNodes, aLinks, &aStartLocation->FUN_005c3420(), &aGoalLocation->FUN_005c3420(), m4, aBadNodes, 1);
+        PosX startPosition = aStartLocation->FUN_005c3420();
+        PosX goalPosition = aGoalLocation->FUN_005c3420();
+        return kSearchB.PathSmoother_SmoothPath(m0, aNodes, aLinks, &startPosition, &goalPosition, m4, aBadNodes, 1);
     }
     else
     {
         SearchC kSearchC;
-        return kSearchC.SmoothPath(m0, aNodes, aLinks, &aStartLocation->FUN_005c3420(), &aGoalLocation->FUN_005c3420(), m4, aBadNodes, m14);
+        PosX startPosition = aStartLocation->FUN_005c3420();
+        PosX goalPosition = aGoalLocation->FUN_005c3420();
+        return kSearchC.SmoothPath(m0, aNodes, aLinks, &startPosition, &goalPosition, m4, aBadNodes, m14);
     }
 }
 }  // namespace fnv_006cd8a0
@@ -7568,8 +7577,8 @@ bool PathBuilder_Child::PathBuilder_BuildDetailedPath(Actor* pActor, unsigned in
             return true;
         }
 
-        this->m_pOutputSolution->unk18 = iStart;
-        this->m_pOutputSolution->unk1c = iEnd;
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this->m_pOutputSolution) + 0x18) = iStart;
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this->m_pOutputSolution) + 0x1c) = iEnd;
     }
     {
 
@@ -7589,7 +7598,8 @@ bool PathBuilder_Child::PathBuilder_BuildDetailedPath(Actor* pActor, unsigned in
             {
                 PathingLocation kStart(node0->FUN_00717e50());
                 PathingLocation kNext(node1->FUN_00717e50());
-                if (((NiPoint3Ext&)(kNext.FUN_005c3420() - kStart.FUN_005c3420())).FUN_004a7290() > 4096.0)
+                NiPoint3 headingDelta = kNext.FUN_005c3420() - kStart.FUN_005c3420();
+                if (reinterpret_cast<NiPoint3Ext&>(headingDelta).FUN_004a7290() > 4096.0)
                 {
                     // The callee fills this color; do not invoke the NiColor constructor.
                     float col[sizeof(NiColor) / sizeof(float)];
@@ -7614,7 +7624,8 @@ bool PathBuilder_Child::PathBuilder_BuildDetailedPath(Actor* pActor, unsigned in
             {
                 PathingLocation locLast(nodeLast->FUN_00717e50());
                 PathingLocation locPrev(nodePrev->FUN_00717e50());
-                if (((NiPoint3Ext&)(locLast.FUN_005c3420() - locPrev.FUN_005c3420())).FUN_004a7290() > 4096.0)
+                NiPoint3 tailDelta = locLast.FUN_005c3420() - locPrev.FUN_005c3420();
+                if (reinterpret_cast<NiPoint3Ext&>(tailDelta).FUN_004a7290() > 4096.0)
                 {
                     float kEndColor[sizeof(NiColor) / sizeof(float)];
                     {

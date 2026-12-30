@@ -12,6 +12,32 @@ class InventoryStackRecord;
 class BarterMenu : public Menu
 {
 public:
+#if defined(GEKKO)
+    // Codex: lay out active barter state directly; GCC rejects the legacy anonymous overlay around non-trivial lists.
+        union
+        {
+            Tile* m_apTiles[22];
+            Tile* m_pTiles[22];
+            Tile* tiles[22];
+        };
+        union { TESObjectREFR* m_pkMerchant; TESObjectREFR* m_merchant; };
+        union { float m_fBarterTotal; float m_barterTotal; float unk84; };
+        int unk88;
+        union { int m_iMerchantCaps; int m_i8C; int unk8C; };
+        union { int m_i90; int unk90; };
+        union { float m_f94; float unk94; };
+        union { float m_f98; float unk98; };
+        union { int m_iMerchantFilter; int m_i9C; };
+        union { int m_iPlayerFilter; int m_iA0; };
+        union { int m_iA4; void* unkA4; };
+        ListBox_ItemChange___ m_kMerchantList;
+        ListBox_ItemChange___ m_kPlayerList;
+        union { ListBox_ItemChange___* m_pkActiveList; ListBox_ItemChange___* unk108; };
+        BSSimpleList<InventoryStackRecord*> m_kMerchantItems;
+        BSSimpleList<InventoryStackRecord*> m_kPlayerItems;
+        union { bool m_b11C; unsigned char unk11C; };
+        unsigned char unk11D[3];
+#else
     union
     {
         unsigned char layoutExtension[0xF8];
@@ -42,6 +68,7 @@ public:
             unsigned char unk11D[3];
         };
     };
+#endif
 
     BarterMenu();
     virtual ~BarterMenu();

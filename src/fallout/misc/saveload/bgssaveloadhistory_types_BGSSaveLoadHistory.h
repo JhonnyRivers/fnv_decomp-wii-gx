@@ -3,6 +3,7 @@
 #define FNV_BGSSAVELOADHISTORY_H
 
 #include <stddef.h>
+#include <stdarg.h>
 #include "../../../../include/BSSimpleArray.h"
 class SaveLoadChangeHistory;
 class SaveLoadFile;
@@ -15,7 +16,7 @@ class SaveLoadChangeHistory
     void Init();
     bool MatchesHistory(SaveLoadChangeHistory* history);
     void AddNote(const char* format, ...);
-    void AddNoteWithArguments(const char* format, char* arguments);
+    void AddNoteWithArguments(const char* format, va_list arguments);
     // SaveLoadChangeHistory
     // void __cdecl SaveLoadChangeHistory::*()
     // void __cdecl SaveLoadChangeHistory::*()
