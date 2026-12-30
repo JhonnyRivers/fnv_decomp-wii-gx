@@ -35,6 +35,9 @@ public:
 
     NiSphere m_pSphere;
     // VC9 cannot put a plane with a user-defined constructor in an anonymous union.
+    // Codex: MSVC property has no storage. GCC callers use GetModelPlane().
+#ifdef _MSC_VER
     __declspec(property(get=GetModelPlane)) NiPlane m_kModelPlane;
+#endif
     NiPlane m_kWorldPlane;
 };

@@ -40,7 +40,8 @@ Legenda obrigatória:
   - Sondagem adicional com `tools/wii_probe_module.ps1` compilou `bssystem` 20/23, `bssystemutilities` 12/13, `bsmain` 3/10, `nimain` 152/202 e `nisystem` 19/25. Resultados por unidade em `build/wii/module-probe/`.
   - M1 permanece bloqueada por APIs Windows, propriedades MSVC, SSE e outras diferenças de C++. As sondagens geram objetos independentes. O motor completo ainda não foi compilado ou ligado.
   - Build do bootstrap `make -B -f Makefile.wii` → exit 0. Dolphin expanded → `COMPAT_OK`, `HEADER_OK`, `OS_OK`, `FRAMES_10_OK`.
-- `[!]` **M2 — Camada PAL Base (`PAL_OS`, `PAL_Memory`, `PAL_FS`)** (`@opencode/*`, branch `feat/m2-pal-base`, worktree `.worktrees/m2-pal-base`, 2026-12-29)
+  - Rodada Codex de 2026-12-30: adaptados atributos MSVC, construção por placement new, templates e includes de Gamebryo. `tools/wii_probe_module.ps1 -Module src/gamebryo2.2/corelibs/nimain` compilou 177/202 unidades. A ligação do motor completo continua pendente.
+- `[~]` **M2 — Camada PAL Base (`PAL_OS`, `PAL_Memory`, `PAL_FS`)** (`@codex`, branch `main`, 2026-12-30)
   - Escopo: `PAL_OS` sobre Tuxedo (`libogc` 3.x), `PAL_Memory` estilo NVHR separando MEM1/MEM2 com telemetria e modo debug expandido, `PAL_FS` POSIX/`libfat`/`libdvm` para HDD USB 2.0 (IOS58).
   - Critério de DONE: teste automatizado lê/faz parse de `.esm`/`.bsa` de teste no Dolphin e imprime métricas de memória sem leaks/crashes.
   - Concluído em branch: `ADR-0004-pal-memory-and-fs.md`, `pal_os.h`, `pal_os.c` (`rc=0`, 15 símbolos `pal_*` verificados via `nm`), `pal_memory.h`, `pal_fs.h`.
@@ -49,23 +50,39 @@ Legenda obrigatória:
   - Integração parcial em `main` por `@codex` (2026-12-30) concluída. PAL_OS e detecção de cabeçalhos TES4/BSA integrados; testes usam bytes sintéticos.
   - Evidência: `make -B -f Makefile.wii` → exit 0. Dolphin expanded e retail, 8 s → `[M2] HEADER_OK`, `[M2] OS_OK`, `[M0] FRAMES_10_OK`.
   - Pendente: implementar `pal_memory.c` e restante de `pal_fs.c`, testar arquivos em dispositivo e métricas de memória sem vazamentos. A validação de arquivos reais e arenas ainda não ocorreu.
+  - Avanço Codex em 2026-12-30: arenas com alinhamento, coalescência e métricas; leitura FAT USB, montagem SD opcional para desenvolvimento e leitor de registros TES4/GRUP com limites.
+  - Evidência: `[M2] MEMORY_OK`, `[M2] FILESYSTEM_OK` no Dolphin. Imagem FAT16 sintética → `[M2] DEV_SD_FIXTURE_OK` em `build/wii/records-sd.log`. Ainda falta testar dados reais fornecidos pelo jogador e integrar os registros ao motor.
+  - Codex integrou leitura indexada de BSA v104, descompressão zlib de BSA e registros TES4 e resolução inicial de referências estáticas por célula. A imagem FAT16 sintética registrou `BSA_FIXTURE_OK` e `STATIC_REFERENCE_FIXTURE_OK` em `build/wii/world-cell-gx.log`.
 - `[!]` **M3 — `PAL_Math` (Otimizada para Broadway)** (`@opencode/*`, branch `feat/m3-pal-math`, worktree `.worktrees/m3-pal-math`, 2026-12-29)
   - Escopo: API base em C `-O3`; Paired Singles para matrizes 4×4 (2.29x), FP em lote (1.64x) e Vec4 FMA (1.21x); Assembly seletivo para transformações 3D em lote (1.15x).
   - Critério de DONE: testes unitários no Dolphin confirmam equivalência numérica e benchmark reproduz ganhos sobre C `-O2`.
   - Concluído em branch: `pal_math.h` (`rc=0`).
   - Bloqueio/Pendente: faltam `pal_math_c.c`, `pal_math_ps.c`, `pal_math_asm.S` e `test_pal_math.c`. Pausado por `FreeUsageLimitError` (OpenCode ~69 min) e `429/502` em `freellmapi`.
 
-- `[ ]` **M4 — Renderizador Mínimo `NiDX9` → GX/TEV (480p, 4:3 e 16:9)**
+- `[~]` **M4 — Renderizador Mínimo `NiDX9` → GX/TEV (480p, 4:3 e 16:9)** (`@codex`, branch `main`, 2026-12-30)
   - Escopo: backend GX nativo; remoção de shaders HLSL e bump/glow/cubemaps (`_n.dds`, `_g.dds`); TEV 1–4 estágios (difusa + iluminação por vértice + névoa); 480p, 4:3 e 16:9 via `CONF_GetAspectRatio()`.
   - Critério de DONE: renderizar geometria real do jogo (menu ou interior inicial) no Dolphin sem hangs de GX/FIFO, com captura de frame validada.
+  - Codex integrou backend GX com triângulos indexados, textura, cor por vértice e névoa, além de ponte para `NiTriShapeData`.
+  - Evidência: `tools/test_dolphin_gx.ps1` em expanded e retail → `GX_EFB_PIXELS_OK` com geometria sintética `NiPoint3`. Logs em `build/wii/gx-expanded.log` e `gx-retail.log`.
+  - Codex adicionou leitura de índice NIF e de geometria estática, além de travessia de `NiNode`/`BSFadeNode` e `NiTriShape` com transformações hierárquicas. A cena sintética em FAT16 passou no Dolphin expanded com `NIF_INDEX_FIXTURE_OK` e `GX_EFB_PIXELS_OK` em `build/wii/scene-graph-gx.log`.
+  - Pendente: carregar e renderizar geometria real do jogo, integrar a cena e validar 4:3 e 16:9 com captura.
+  - Codex adicionou leitura de NiTriStrips e conversão de texturas DDS DXT1/3/5 para formatos GX. A validação de múltiplas referências ainda requer confirmação de pixels e frames no Dolphin.
 
-- `[ ]` **M5 — Subsistema de Áudio e Controles Completos da Wii**
+- `[~]` **M5 — Subsistema de Áudio e Controles Completos da Wii** (`@codex`, branch `main`, 2026-12-30)
   - Escopo: `PAL_Audio` sobre `aesndlib` (DSP-ADPCM, até 32 vozes); `PAL_Input` com hot-plug para Wii Remote + Nunchuk (IR), MotionPlus, Classic Controller / Pro, GameCube (`PAD`) e Wii Remote horizontal.
   - Critério de DONE: smoke test no Dolphin valida troca de input e reprodução de áudio sem stalls.
+  - Preparação inicial por Codex (2026-12-30): interfaces `pal_audio.h` e `pal_input.h` criadas; validação sintática C PowerPC passou. Implementações e smoke test pendentes.
+  - Avanço por Codex: backend WPAD/PAD com estados de conexão, bordas de botões, IR, analógicos e leituras MotionPlus; backend AESND para PCM mono/estéreo com até 32 vozes e liberação após conclusão.
+  - Codex adicionou decodificação mono DSP-ADPCM para PCM, com validação de cabeçalho, limites, preditores e histórico. O smoke test reproduz um tom sintético decodificado.
+  - Evidência adicional: build PowerPC exit 0; Dolphin expanded e retail registraram `DSP_ADPCM_OK`, `AUDIO_PCM_COMPLETE` e `INPUT_OK`. A verificação adicional de histórico passou em expanded.
+  - `tools/test_dolphin_m5.ps1 -Profile expanded|retail` executado para ambos os perfis com exit 0. Logs em `build/wii/m5-adpcm-expanded.log` e `m5-adpcm-retail.log`.
+  - Evidência: `make -B -f Makefile.wii` → exit 0. Dolphin `retail` e `expanded`, 8 s → `[M5] INPUT_OK`, `[M5] AUDIO_PCM_COMPLETE`, `[M0] FRAMES_10_OK`. Logs em `build/wii/m5-retail.log` e `build/wii/m5-expanded.log`.
+  - Pendente: validar troca e desconexão de controles reais ou emulados, playback sustentado e suporte a DSP-ADPCM. O teste de bordas usa amostras sintéticas. Handoff em `docs/handoffs/2026-12-30-m5-backends.md`.
 
-- `[ ]` **M6 — Primeiro Boot Jogável Completo no Dolphin (Memória Expandida)**
+- `[~]` **M6 — Primeiro Boot Jogável Completo no Dolphin (Memória Expandida)** (`@codex`, branch `main`, 2026-12-30)
   - Escopo: integrar M1–M5, stubbar SpeedTree dinâmico e vídeos Bink (skip/THP), estabilizar Havok 7.1.0 sem SSE.
   - Critério de DONE: entrar no menu, carregar save/novo jogo (interior de Goodsprings) e caminhar/interagir no Dolphin.
+  - Codex integrou descoberta de referências estáticas, montagem de cena e câmera livre controlada por input. A fixture sintética de duas referências passou `STATIC_REFERENCE_FIXTURE_OK` e `CAMERA_OK` em `build/wii/world-cell-gx.log`. Menu, carregamento de jogo, colisão, gameplay e validação com dados reais continuam pendentes.
 
 ---
 

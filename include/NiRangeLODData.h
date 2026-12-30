@@ -37,7 +37,10 @@ class NiRangeLODData : public NiLODData
     {
         GetWorldCenter() = center;
     }
+    // Codex: retain the zero-storage MSVC property on MSVC only.
+#ifdef _MSC_VER
     __declspec(property(get=GetWorldCenter, put=SetWorldCenter)) NiPoint3 m_kWorldCenter;
+#endif
 
     NiRangeLODData() throw();
     virtual ~NiRangeLODData();

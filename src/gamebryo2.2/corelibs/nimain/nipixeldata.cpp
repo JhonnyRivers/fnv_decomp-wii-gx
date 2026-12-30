@@ -495,7 +495,12 @@ bool NiPixelData::IsEqual(NiObject* pkObject) const
     return true;
 }
 
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h" // Codex: native atomic reference counts
+typedef long LONG;
+#else
 #include <windows.h>
+#endif
 inline void NiPalette::IncRefCount()
 {
     InterlockedIncrement((LONG*)&m_uiRefCount);

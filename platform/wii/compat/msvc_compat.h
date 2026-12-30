@@ -28,6 +28,10 @@
 #endif
 
 /* MSVC-specific qualifiers/keywords. */
+#ifndef __assume
+/* Optimization hint; no evaluation on GCC. Codex, 2026-12-30. */
+#define __assume(expression) ((void)0)
+#endif
 #ifndef __forceinline
 #define __forceinline inline __attribute__((always_inline))
 #endif

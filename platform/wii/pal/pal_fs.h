@@ -38,12 +38,16 @@ typedef struct {
 } PalBethesdaHeaderInfo;
 
 int pal_fs_init(const char* root_override);
+/* Optional Dolphin development mount. The normal device remains USB. */
+int pal_fs_mount_dev_sd(void);
 void pal_fs_shutdown(void);
 int pal_fs_is_mounted(void);
 const char* pal_fs_get_root(void);
 void pal_fs_set_case_insensitive_hint(int enabled);
 
 PalFile* pal_fs_open(const char* rel_path, const char* mode);
+/* Read-only borrowed memory. The caller keeps the buffer alive until close. */
+PalFile* pal_fs_open_memory(const void* data, size_t size);
 void pal_fs_close(PalFile* f);
 size_t pal_fs_read(PalFile* f, void* dst, size_t bytes);
 int pal_fs_seek(PalFile* f, int64_t offset, PalSeekOrigin origin);
@@ -56,6 +60,7 @@ int pal_fs_read_file_aligned(const char* rel_path, PalArena arena,
 
 int pal_fs_probe_bethesda_header(const void* buf, size_t len,
                                  PalBethesdaHeaderInfo* out_info);
+int pal_fs_probe_file(const char* relative, PalBethesdaHeaderInfo* out_info);
 
 #ifdef __cplusplus
 }

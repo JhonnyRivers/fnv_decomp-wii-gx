@@ -11,6 +11,7 @@
 #include "../../../../include/NiObject.h"
 #include "../../../../include/NiProperty.h"
 #include "../../../../include/NiShadeProperty.h"
+#include <new>
 
 extern int DAT_0109e274;
 
@@ -22,7 +23,7 @@ NiObject* NiShadeProperty::CreateObject()
     NiShadeProperty* node = static_cast<NiShadeProperty*>(NiProperty::operator new(0x20));
     if (node)
     {
-        node->NiProperty::NiProperty();
+        ::new (static_cast<void*>(node)) NiProperty(); // Codex: initialize the base in place
         node->m_uFlags = 1;
         *(void**)node = &DAT_0109e274;
         node->iShaderPropertyType = -1;
@@ -31,10 +32,6 @@ NiObject* NiShadeProperty::CreateObject()
     return 0;
 }
 
-inline void* __cdecl operator new(unsigned int, void* p)
-{
-    return p;
-}
 // @fnv 0x00a81480
 // src: XBOX_PDB 0x00a81480
 // pdb: NiShadeProperty::CreateClone | NiShadeProperty.obj | retail, object-file run extension, low
@@ -163,7 +160,7 @@ void __cdecl NiShadeProperty__SDMInit()
     if (allocation != 0)
     {
         replacement = static_cast<NiShadeProperty*>(allocation);
-        replacement->NiProperty::NiProperty();
+        ::new (static_cast<void*>(replacement)) NiProperty();
         *(void**)replacement = &DAT_0109e274;
         replacement->iShaderPropertyType = -1;
         replacement->m_uFlags = 1;

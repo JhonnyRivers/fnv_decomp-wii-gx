@@ -7,7 +7,11 @@
 #include "../../../../include/NiPointer.h"
 #undef FNV64_NIPOINTER_INLINE_BODIES
 #include "../../../../include/NiRefObject.h"
+#if defined(GEKKO)
+#include "fnv_interlocked_compat.h" // Codex: native atomic reference counts
+#else
 #include <windows.h>
+#endif
 
 inline NiRefObject::NiRefObject()
 {

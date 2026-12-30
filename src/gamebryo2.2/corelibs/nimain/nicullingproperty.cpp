@@ -12,6 +12,7 @@
 #include "../../../../include/NiCullingProperty.h"
 #include "../../../../include/NiProperty.h"
 #include "../../../../include/NiStream.h"
+#include <new>
 
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_011f5d20;
@@ -60,7 +61,7 @@ NiCullingProperty* NiCullingProperty::CreateClone_00a8f530(CloningProcess& kClon
     NiCullingProperty* p = static_cast<NiCullingProperty*>(BSFadeNode::operator new(0x1c));
     if (p)
     {
-        p->NiProperty::NiProperty();
+        ::new (static_cast<void*>(p)) NiProperty(); // Codex: initialize the base in place
         p->m_uFlags &= 0xfffe;
         *(void**)p = &DAT_0109f68c;
     }
@@ -271,10 +272,6 @@ void __fastcall NiCullingProperty_GetViewerStrings(NiCullingProperty* property, 
 }
 
 extern int DAT_0109f68c;
-inline void* __cdecl operator new(unsigned int, void* p)
-{
-    return p;
-}
 // Allocates a NiProperty, clears the low bit of the 0x18 field, sets the vtable to DAT_0109f68c, and returns it.
 // @fnv 0x00a8f580
 NiProperty* __cdecl CreateProperty()

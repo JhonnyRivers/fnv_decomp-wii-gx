@@ -45,8 +45,10 @@ class NiScreenLODData : public NiLODData
         GetBound().m_kCenter = bound.m_kCenter;
         GetBound().m_fRadius = bound.m_fRadius;
     }
+#ifdef _MSC_VER
     __declspec(property(get=GetBound, put=SetBound)) NiBound m_kBound;
     __declspec(property(get=GetBound, put=SetBound)) NiBound m_08;
+#endif
 
     NiBound& GetWorldBound()
     {
@@ -61,7 +63,9 @@ class NiScreenLODData : public NiLODData
         m_kWorldBound.m_kCenter = bound.m_kCenter;
         m_kWorldBound.m_fRadius = bound.m_fRadius;
     }
+#ifdef _MSC_VER
     __declspec(property(get=GetWorldBound, put=SetWorldBound)) NiBound m_18;
+#endif
 
     void UpdateScreenBound(NiBound& bound);
     void UpdateScreenBound(NiLODNode*);

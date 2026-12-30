@@ -37,6 +37,8 @@ void __cdecl ReleaseObjectArray(void* memory);
 typedef NiTSet<NiPointer<NiMaterialResource>,
                NiTNewInterface<NiPointer<NiMaterialResource> > >
     NiMaterialResourceSet;
+// Codex: declare the specialization before Add instantiates it.
+template <> void NiMaterialResourceSet::Realloc(unsigned int);
 
 template <>
 // @fnv 0x00e8ea60

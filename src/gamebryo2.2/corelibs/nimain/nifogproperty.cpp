@@ -12,6 +12,7 @@
 #include "../../../../include/NiStream.h"
 #include "../../../../include/NiPlane.h"
 #include "../../../../include/NiProperty.h"
+#include <new>
 
 extern NiFogProperty* DAT_011f5f3c;
 #if !defined(GEKKO)
@@ -116,10 +117,6 @@ struct PropertyCloneRoutines
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 void __stdcall CreateVertexBufferSet(void*, int);
 
-void* __cdecl operator new(unsigned int, void* p)
-{
-    return p;
-}
 
 // @fnv 0x00a99f60
 void* FogPropertyRoutines::Clone(int arg)
@@ -157,9 +154,9 @@ void* __cdecl Object_DispatchCommandFour(unsigned int bytes);
 extern void* NiFogPropertyVTable[];
 __forceinline void ConstructFogPropertyInPlace(NiFogProperty* property)
 {
-    property->NiProperty::NiProperty();
+    ::new (static_cast<void*>(property)) NiProperty(); // Codex: initialize the base in place
     *reinterpret_cast<void**>(property) = NiFogPropertyVTable;
-    property->m_kColor.NiColor::NiColor(0.0f, 0.0f, 0.0f);
+    ::new (static_cast<void*>(&property->m_kColor)) NiColor(0.0f, 0.0f, 0.0f);
     property->m_uFlags = 0;
     property->m_fDepth = 1.0f;
     property->m_kColor = DAT_011f4998;

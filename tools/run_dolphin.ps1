@@ -8,6 +8,8 @@ param(
     [string]$LogOut = "build/wii/osreport.log",
     [int]$GdbPort = 0,
     [switch]$WithAudio,
+    [switch]$DevSd,
+    [string]$SdImage = "",
     [switch]$Gui,
     [string]$DolphinBin = ""
 )
@@ -52,12 +54,19 @@ $GdbLine = if ($GdbPort -gt 0) { "GDBPort = $GdbPort" } else { "" }
 # Dolphin 2612 requires Interpreter/debug mode for reliable GDB breakpoint hits
 $GdbCoreFlags = if ($GdbPort -gt 0) { "`r`nEnableDebugging = True`r`nCPUCore = 0" } else { "" }
 $DspBackend = if ($WithAudio) { "" } else { "Backend = No Audio Output" }
+$DevSdLine = if ($DevSd) { "WiiSDCard = True" } else { "" }
+$SdImageLine = if ($SdImage) {
+    if (-not (Test-Path -LiteralPath $SdImage -PathType Leaf)) { throw "SD image not found: $SdImage" }
+    "WiiSDCardPath = $((Resolve-Path -LiteralPath $SdImage).Path)"
+} else { "" }
 
 @"
 [General]
 $GdbLine
+$SdImageLine
 [Core]
 $MemSection$GdbCoreFlags
+$DevSdLine
 [DSP]
 $DspBackend
 [Interface]

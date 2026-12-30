@@ -60,7 +60,9 @@ public:
     {
         return reinterpret_cast<const char*>(&m_box);
     }
+#ifdef _MSC_VER
     __declspec(property(get=GetBoundsData)) char* pad1;
+#endif
 
     NiOBBNode();
     static void* operator new(size_t size);

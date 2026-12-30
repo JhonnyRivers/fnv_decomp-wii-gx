@@ -17,7 +17,9 @@ public:
 
     Ref& GetNode() { return reinterpret_cast<Ref&>(b); }
     const Ref& GetNode() const { return reinterpret_cast<const Ref&>(b); }
+#ifdef _MSC_VER
     __declspec(property(get = GetNode)) Ref& node;
+#endif
 
     Pair() throw();
     Pair(int aa, int bb);

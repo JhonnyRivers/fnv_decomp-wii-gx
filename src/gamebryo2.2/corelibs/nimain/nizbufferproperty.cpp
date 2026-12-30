@@ -59,40 +59,14 @@ struct FUN_00a5f480_cls
 bool FUN_00a5f480_cls::IsEquivalent(void* other)
 {
     if (!reinterpret_cast<FUN_00a62140_shell*>(this)->NiSequenceStreamHelper_IsEqual(other))
-    {
-        goto fail;
-    }
+        return false;
 
-    unsigned char* selfFlags = reinterpret_cast<unsigned char*>(this) + 0x18;
-    unsigned char* rhsFlags = reinterpret_cast<unsigned char*>(other) + 0x18;
-
-    if (((*rhsFlags ^ *selfFlags) & 1) != 0)
-    {
-        goto fail;
-    }
-
-    unsigned short rhsWord = *reinterpret_cast<unsigned short*>(rhsFlags);
-    unsigned short selfWord = *reinterpret_cast<unsigned short*>(selfFlags);
-    unsigned char selfShift = (unsigned char)selfWord >> 1;
-    unsigned char rhsShift = (unsigned char)(rhsWord >> 1);
-    if (((rhsShift ^ selfShift) & 1) != 0)
-    {
-        goto fail;
-    }
-
-    unsigned char diffLo = (unsigned char)(rhsWord ^ selfWord);
-    if ((diffLo & 0x3c) == 0)
-    {
-        return true;
-    }
-    if (1)
-    {
-        goto fail;
-    }
-    return true;
-
-fail:
-    return false;
+    // Codex: compare the native flag word without assuming byte order.
+    const unsigned short selfFlags = *reinterpret_cast<const unsigned short*>(
+        reinterpret_cast<const unsigned char*>(this) + 0x18);
+    const unsigned short rhsFlags = *reinterpret_cast<const unsigned short*>(
+        reinterpret_cast<const unsigned char*>(other) + 0x18);
+    return ((selfFlags ^ rhsFlags) & 0x3f) == 0;
 }
 
 class A5F510Property

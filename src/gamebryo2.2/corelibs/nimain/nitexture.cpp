@@ -9,6 +9,7 @@
 
 #include "../../../../include/NiExtraData.h"
 #include "../../../../include/NiTexture.h"
+#include <new>
 
 extern "C" void(__stdcall* fnv_EnterCriticalSection)(void*);
 extern "C" void(__stdcall* fnv_LeaveCriticalSection)(void*);
@@ -65,7 +66,7 @@ void* __cdecl NiSequenceStreamHelper_CreateObject()
     NiProperty* p = (NiProperty*)NiRefObject::operator new(0x18);
     if (p)
     {
-        p->NiProperty::NiProperty();
+        ::new (static_cast<void*>(p)) NiProperty(); // Codex: initialize the base in place
         *(int**)p = &DAT_010983bc;
         return p;
     }

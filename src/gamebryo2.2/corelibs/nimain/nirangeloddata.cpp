@@ -39,7 +39,7 @@ extern "C" void* __cdecl _memmove(void* dst, const void* src, unsigned int size)
 void NiRangeLODData::CopyTo(NiRangeLODData* pkDest, CloningProcess* kCloning)
 {
     pkDest->m_kCenter = this->m_kCenter;
-    pkDest->m_kWorldCenter = this->m_kWorldCenter;
+    pkDest->SetWorldCenter(this->GetWorldCenter()); // Codex: portable property access
     pkDest->SetRangeCount(this->m_uiRangeCount);
     _memmove(pkDest->m_pRanges, this->m_pRanges, this->m_uiRangeCount << 4);
 }

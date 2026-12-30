@@ -3,6 +3,7 @@
 #include "../../../../include/NiProperty.h"
 #include "../../../../include/NiVertexColorProperty.h"
 #include "../../../../include/StrArr.h"
+#include <new>
 
 // src/gamebryo2.2/corelibs/nimain/nivertexcolorproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nivertexcolorproperty.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -21,7 +22,7 @@ NiProperty* NiVertexColorProperty_CreateObject()
     NiVertexColorProperty* p = static_cast<NiVertexColorProperty*>(BSFadeNode::operator new(0x1c));
     if (p)
     {
-        p->NiProperty::NiProperty();
+        ::new (static_cast<void*>(p)) NiProperty(); // Codex: initialize the base in place
         p->m_uiObjectFlags = 8;
         *reinterpret_cast<int*>(p) = reinterpret_cast<int>(&DAT_0109b72c);
         return p;
@@ -105,7 +106,7 @@ void* __fastcall CloneVertexColorProperty(NiVertexColorProperty* self, void*, un
         NiVertexColorProperty* p = static_cast<NiVertexColorProperty*>(Object_DispatchCommandFour(0x1c));
         if (p)
         {
-            p->NiProperty::NiProperty();
+            ::new (static_cast<void*>(p)) NiProperty();
             *reinterpret_cast<int*>(p) = reinterpret_cast<int>(&DAT_0109b72c);
             p->m_uiObjectFlags = 8;
         }

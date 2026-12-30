@@ -1,5 +1,6 @@
 // gamebryo2.2/corelibs/nimain/nilines.cpp: NiLines (8 functions)
 
+#include <new>
 #include "../../../../include/BSResizableTriShape.h"
 #include "../../../../include/NiRenderer.h"
 #include "../../../../include/NiLines.h"
@@ -112,7 +113,7 @@ NiLines* __fastcall NiLines_CreateClone(NiLines* self, int, CloningProcess& proc
     NiLines* result = static_cast<NiLines*>(NiAllocBlock(sizeof(NiLines)));
     if (result)
     {
-        result->NiGeometry::NiGeometry();
+        ::new (static_cast<void*>(result)) NiGeometry(); // Codex: initialize the base in place
         *reinterpret_cast<const void***>(result) = DAT_0109d55c;
     }
     else

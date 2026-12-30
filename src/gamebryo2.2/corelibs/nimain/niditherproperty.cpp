@@ -6,6 +6,7 @@
 #include "../../../../include/NiCullingProperty.h"
 #include "../../../../include/NiProperty.h"
 #include "../../../../include/StrArr.h"
+#include <new>
 
 extern void* NiDitherProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f48 (old: g_011f5f48)
 
@@ -35,7 +36,7 @@ void* __cdecl NiDitherProperty_CreateObject()
     if (p)
     {
         NiProperty* property = static_cast<NiProperty*>(p);
-        property->NiProperty::NiProperty();
+        ::new (static_cast<void*>(property)) NiProperty(); // Codex: initialize the base in place
         *(short*)((char*)p + 0x18) = 0;
         *(void**)((char*)p + 0) = &DAT_010a0f6c;
         return p;
@@ -54,7 +55,7 @@ NiCullingProperty* NiCullingProperty::NiDitherProperty_CreateClone(CloningProces
     NiCullingProperty* copy = (NiCullingProperty*)BSFadeNode::operator new(0x1c);
     if (copy)
     {
-        copy->NiProperty::NiProperty();
+        ::new (static_cast<void*>(copy)) NiProperty();
         *(void**)copy = &DAT_010a0f6c;
         copy->m_uFlags = 0;
     }

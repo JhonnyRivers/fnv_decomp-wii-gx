@@ -27,18 +27,46 @@ OUTPUT      := $(OUT_DIR)/$(TARGET_NAME)
 # M0 sources (future modules append cleanly here)
 #---------------------------------------------------------------------------------
 CPP_SOURCES := \
+	platform/wii/gx/ni_tri_shape_gx.cpp \
 	platform/wii/boot/main_wii.cpp \
 	platform/wii/compat/test_compat.cpp
 
 C_SOURCES   := \
+	platform/wii/gx/dds_cmpr.c \
+	platform/wii/gx/world_camera.c \
+	platform/wii/pal/pal_world_static.c \
+	platform/wii/pal/pal_bsa.c \
+	third_party/zlib-1.2.1/adler32.c \
+	third_party/zlib-1.2.1/crc32.c \
+	third_party/zlib-1.2.1/inffast.c \
+	third_party/zlib-1.2.1/inflate.c \
+	third_party/zlib-1.2.1/inftrees.c \
+	third_party/zlib-1.2.1/zutil.c \
+	third_party/zlib-1.2.1/uncompr.c \
+	platform/wii/audio/pal_dsp_adpcm.c \
+	platform/wii/gx/nif_mesh.c \
+	platform/wii/gx/nif_scene.c \
+	platform/wii/pal/pal_nif_index.c \
+	platform/wii/pal/pal_records.c \
+	platform/wii/pal/test_pal_fs.c \
+	platform/wii/gx/pal_gx.c \
+	platform/wii/pal/pal_memory.c \
+	platform/wii/pal/test_pal_memory.c \
+	platform/wii/pal/pal_fs.c \
+	platform/wii/audio/pal_audio.c \
+	platform/wii/input/pal_input.c \
 	platform/wii/pal/pal_fs_header.c \
 	platform/wii/pal/test_pal_fs_header.c \
 	platform/wii/pal/pal_os.c \
-	platform/wii/pal/test_pal_os.c
+	platform/wii/pal/test_pal_os.c \
+	platform/wii/pal/pal_math_c.c \
+	platform/wii/pal/test_pal_math_ref.c \
+	platform/wii/pal/pal_math_ps.c
 
 S_SOURCES   :=
 
 INCLUDES    := \
+	-isystem $(CURDIR)/include \
 	-I$(CURDIR)/platform/wii \
 	-I$(LIBOGC_INC)
 
@@ -48,17 +76,20 @@ INCLUDES    := \
 OPT_FLAGS   := -O2
 COMMON_FLAGS := -g $(OPT_FLAGS) -Wall -Wextra -ffunction-sections -fdata-sections $(MACHDEP) $(INCLUDES)
 
-CFLAGS      := $(COMMON_FLAGS)
-CXXFLAGS    := $(COMMON_FLAGS) -std=gnu++17 -fno-exceptions -frtti
+CFLAGS      = $(COMMON_FLAGS)
+CXXFLAGS    = $(COMMON_FLAGS) -std=gnu++17 -fno-exceptions -frtti
 ASFLAGS     := -g $(MACHDEP) $(INCLUDES)
 
 ifeq ($(AUTOTEST_EXIT),1)
 COMMON_FLAGS += -DFNV_WII_AUTOTEST_EXIT=1
 endif
+ifeq ($(DEV_SD),1)
+COMMON_FLAGS += -DFNV_WII_DEV_SD=1
+endif
 
 LDFLAGS     := -g $(MACHDEP) -Wl,--gc-sections -Wl,-Map,$(OUTPUT).map
 LIBPATHS    := -L$(LIBOGC_LIB)
-LIBS        := -lwiiuse -lbte -logc -lm
+LIBS        := -lfat -laesnd -lwiiuse -lbte -logc -lm
 
 #---------------------------------------------------------------------------------
 # Object list
@@ -69,6 +100,9 @@ OBJS := \
 	$(patsubst %.S,$(OBJ_DIR)/%.o,$(S_SOURCES))
 
 DEPS := $(OBJS:.o=.d)
+
+# The vendored zlib uses K&R definitions and intentional switch fallthrough.
+$(OBJ_DIR)/third_party/zlib-1.2.1/%.o: CFLAGS += -Wno-old-style-definition -Wno-implicit-fallthrough
 
 #---------------------------------------------------------------------------------
 # Targets

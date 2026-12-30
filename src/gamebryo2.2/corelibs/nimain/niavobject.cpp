@@ -1539,7 +1539,9 @@ void __fastcall LoadAVObject(NiAVObject* object, void*, NiStream& stream)
 }
 
 namespace fnv_00a89960 {
+#if !defined(GEKKO)
 #include <windows.h>
+#endif
 
 struct WorkerProperty
 {

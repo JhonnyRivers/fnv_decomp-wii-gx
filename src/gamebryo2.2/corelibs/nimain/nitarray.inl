@@ -24,6 +24,9 @@ class ActorCombatGroup;
 #include "../../../../include/NiTArray.h"
 
 typedef NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > > NiTArray_NiPointer_NiAVObject;
+// Codex: declare specializations before Add can instantiate them on GCC.
+template<> unsigned int NiTArray_NiPointer_NiAVObject::SetAtGrow(unsigned int, const NiPointer<NiAVObject>&);
+template<> void NiTArray_NiPointer_NiAVObject::SetAt(unsigned int, const NiPointer<NiAVObject>&);
 template<> void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::SetSize(unsigned int uiNewSize);
 template<> void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::SetAt(unsigned int uiIndex, const NiPointer<NiAVObject>& element);
 

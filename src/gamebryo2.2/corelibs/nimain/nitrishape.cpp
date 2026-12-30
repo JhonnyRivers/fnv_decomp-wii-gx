@@ -1,3 +1,4 @@
+#include <new>
 // gamebryo2.2/corelibs/nimain/nitrishape.cpp: NiTriShape (17 functions)
 
 #include "../../../../include/NiTriShape.h"
@@ -158,7 +159,7 @@ void NiTriShape::GetViewerStrings(NiViewerStringsArray* strings)
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles, pusTriList
 NiTriShape* __fastcall NiTriShape_ctor(NiTriShape* self, void*, NiTriBasedGeomData* geometry)
 {
-    self->NiTriBasedGeom::NiTriBasedGeom(geometry);
+    ::new (static_cast<void*>(self)) NiTriBasedGeom(geometry); // Codex: initialize the base in place
     *reinterpret_cast<const void* const**>(self) = NiTriShape_vftable;
     return self;
 }

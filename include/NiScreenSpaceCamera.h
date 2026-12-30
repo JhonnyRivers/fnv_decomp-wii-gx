@@ -50,6 +50,9 @@ class NiScreenSpaceCamera : public NiCamera
 
     PrimitiveArray<void*>& GetObjectPointers() { return m_kObjectPointers; }
     PrimitiveArray<float>& GetFloatValues() { return m_kFloatValues; }
+    // Codex: GCC callers use the accessors directly.
+#ifdef _MSC_VER
     __declspec(property(get=GetObjectPointers)) PrimitiveArray<void*> m_arr1;
     __declspec(property(get=GetFloatValues)) PrimitiveArray<float> m_arr2;
+#endif
 };

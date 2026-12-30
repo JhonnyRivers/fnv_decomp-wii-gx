@@ -8,6 +8,7 @@
 #include "../../../../include/NiPoint3.h"
 #include "../../../../include/NiGeometry.h"
 #include "../../../../include/NiTriStrips.h"
+#include <new>
 extern unsigned int DAT_0109ed94;
 
 // The shared base has no default constructor declaration.
@@ -16,7 +17,7 @@ extern unsigned int DAT_0109ed94;
 // pdb params: pkModelData
 __declspec(noinline) NiTriBasedGeom* __fastcall InitTriBasedGeom(NiTriBasedGeom* self, void*)
 {
-    self->NiGeometry::NiGeometry();
+    ::new (static_cast<void*>(self)) NiGeometry(); // Codex: initialize the base in place
     *reinterpret_cast<unsigned int**>(self) = &DAT_0109ed94;
     return self;
 }
@@ -104,7 +105,7 @@ void* __cdecl NiParticles_CreateObject()
     if (pObject)
     {
         NiGeometry* obj = static_cast<NiGeometry*>(pObject);
-        obj->NiGeometry::NiGeometry();
+        ::new (static_cast<void*>(obj)) NiGeometry();
         *reinterpret_cast<void**>(pObject) = &NiParticleMeshes::vftable;
         return pObject;
     }
