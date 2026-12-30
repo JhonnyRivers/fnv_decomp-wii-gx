@@ -1,4 +1,5 @@
 // fallout_shared/pathfinding/navmesh_util.cpp: NavMesh, std, CircularArc, ASC and more (100 functions)
+// Codex: authored Wii compatibility fixes for this translation unit.
 
 #define FNV64_NIPOINTER_INLINE_BODIES
 #include "../../../include/NiPointer.h"
@@ -45,9 +46,7 @@ public:
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
-namespace std {
-float abs(float);
-}
+// Codex: rely on the existing standard <cmath> overload on Wii.
 bool NavMeshMath_IsPointInsideTriangle(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, float&, float, float);
 
 class NavMeshVertexEdgeData
@@ -195,7 +194,7 @@ bool NavMesh::AddDoorObstacle(unsigned int doorID, ObstacleData* obstacle)
             GetTriangle(triangles.GetBufferEntry(i))->SetFlag_00691570(0x1000);
             // Scalar storage avoids /GS instrumentation for the shared type's padding array.
             unsigned __int64 entryStorage;
-            reinterpret_cast<NavMeshClosedDoorInfo*>(&entryStorage)->NavMeshClosedDoorInfo::NavMeshClosedDoorInfo();
+            new (&entryStorage) NavMeshClosedDoorInfo();
             reinterpret_cast<NavMeshClosedDoorInfo*>(&entryStorage)->DoorFormID = doorID;
             reinterpret_cast<NavMeshClosedDoorInfo*>(&entryStorage)->iTriangleIndex = triangles.GetBufferEntry(i);
             ClosedDoors.Append(*reinterpret_cast<NavMeshClosedDoorInfo*>(&entryStorage));
@@ -281,7 +280,7 @@ void FUN_006d5320();
 // @fnv 0x006985c0
 void* __fastcall ConstructWithVector(void* apObject)
 {
-    compiler_vector_constructor_iterator((char*)apObject + 4, 0x10, 2, &FUN_006d5320);
+    compiler_vector_constructor_iterator((char*)apObject + 4, 0x10, 2, reinterpret_cast<void*>(&FUN_006d5320));
     return apObject;
 }
 
@@ -882,10 +881,6 @@ struct FUN_0069af80_shell
 void* __thiscall FUN_0069af80_shell::BSSimpleArray_NavMeshSearchLink_1024_Allocate(int count)
 {
     return new unsigned char[count * 12];
-}
-
-namespace std {
-float __cdecl abs(float);
 }
 
 extern double _gModifierZero;
@@ -3482,8 +3477,9 @@ bool NavChangeBuilder::NavMeshObstacleCutter_SplitNavMeshFromObstacle(NavMesh* a
     }
     previousItems.FUN_008454f0(0);
     change = new NavChange;
+    NavTolerance tolerance(5.0f, 5.0f, 5.0f);
     mesh->GetOverlappedTriangleList(reinterpret_cast<const NiPointer<ObstacleData>&>(apObstacle),
-                      reinterpret_cast<const NiPoint3&>(NavTolerance(5.0f, 5.0f, 5.0f)),
+                      reinterpret_cast<const NiPoint3&>(tolerance),
                       reinterpret_cast<BSSimpleArray<unsigned short>*>(&change->affected));
     if (change->affected.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {

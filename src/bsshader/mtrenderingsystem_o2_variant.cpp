@@ -65,7 +65,11 @@ RenderingState::RenderingState()
 }  // namespace fnv_00ba3690
 
 namespace RenderStageWait {
+#if !defined(GEKKO)
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
+#endif
+#endif
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct WaitHandleCounter
@@ -358,7 +362,9 @@ void __fastcall MTRenderingSystem_AddAccumTask(AccumTaskReceiver* self, void*, N
 }
 
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*, long, long*);
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
+#endif
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace RenderShutdownDetail {
@@ -487,8 +493,10 @@ void ThreadCoordinator_ba2f30::MTRenderingSystem_StartThreads()
     }
 }
 
+#if !defined(GEKKO)
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle,
                                                                              unsigned long dwMilliseconds);
+#endif
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
 extern bool DAT_011f94b4;
 

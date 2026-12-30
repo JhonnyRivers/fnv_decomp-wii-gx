@@ -524,6 +524,10 @@ class basic_string : public _String_val<_Elem, _Ax>
         else if (_Newres / 3 < _Myres / 2 && _Myres <= max_size() - _Myres / 2)
             _Newres = _Myres + _Myres / 2;
         _Elem* _Ptr = 0;
+#if defined(GEKKO)
+        // Codex: -fno-exceptions on Wii; allocator failure follows the runtime allocator policy.
+        _Ptr = _Mybase::_Alval.allocate(_Newres + 1);
+#else
         try
         {
             _Ptr = _Mybase::_Alval.allocate(_Newres + 1);
@@ -541,6 +545,7 @@ class basic_string : public _String_val<_Elem, _Ax>
                 throw;
             }
         }
+#endif
         if (0 < _Oldlen)
             _Traits_helper::copy_s<_Traits>(_Ptr, _Newres + 1, _Myptr(), _Oldlen);
         _Tidy(true);

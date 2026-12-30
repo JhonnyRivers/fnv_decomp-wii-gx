@@ -6365,6 +6365,7 @@ struct ShaderStateReference
     void FUN_00e80190();
 };
 extern NiPointer<NiRefObject> DAT_01200dd8[57];
+#if !defined(GEKKO)
 __if_not_exists(BSPixelShader)
 {
     class BSPixelShader
@@ -6383,6 +6384,7 @@ __if_not_exists(BSPixelShaderPtr)
         BSPixelShader* m_pObject;
     };
 }
+#endif
 inline void ReleaseShaderPointer(BSPixelShaderPtr& p)
 {
     BSPixelShader* object = p.m_pObject;

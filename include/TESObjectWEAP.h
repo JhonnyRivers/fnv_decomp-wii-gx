@@ -57,7 +57,7 @@ class TESObjectWEAP : public TESBoundObject,
                       public BGSPickupPutdownSounds
 {
 public:
-    enum SOUND_LEVEL;
+    enum SOUND_LEVEL : int;
 
     TESObjectWEAP();
     virtual ~TESObjectWEAP();

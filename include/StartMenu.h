@@ -9,7 +9,7 @@
 #include "BSSoundHandle.h"
 template <class T, unsigned int N> class BSSimpleArray;
 typedef BSSimpleArray<void*, 1024> StartMenuArraySupport;
-#ifdef __clang__   // clang cannot look a member up in a template that is only declared
+#if defined(__clang__) || defined(GEKKO)   // Codex: GCC also needs the complete array definition here.
 #include "BSSimpleArray.h"
 #else
 __if_not_exists(StartMenuArraySupport::m_data)

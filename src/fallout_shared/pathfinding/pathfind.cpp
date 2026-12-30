@@ -1,4 +1,5 @@
 // fallout_shared/pathfinding/pathfind.cpp: Pathing, ActorDeletionQueue_pathfind_decls, PathBuilder, ArrHelper and more (87 functions)
+// Codex: authored Wii compatibility fixes for this translation unit.
 
 #define FNV64_NIPOINTER_INLINE_BODIES
 #include "../../../include/NiPointer.h"
@@ -2049,8 +2050,9 @@ bool Pathing_BuildFleePath(PathingRequestClosePoint* apRequest, PathingSolution*
     }
     apSolution->AddVirtualPathingNode(&a, (void*)f.mesh->GetNavMeshInfo_0068efb0());
     apSolution->AddVirtualPathingNode(&e, (void*)i.mesh->GetNavMeshInfo_0068efb0());
-    apSolution->unk18 = 0;
-    apSolution->unk1c = 1;
+    // Codex: write the original overlay words directly without a non-trivial union view.
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x18)[0] = 0;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x1c)[0] = 1;
     ClosePathSmoother l;
     ClosePointArray c(32, 0, 0);
     bool cf = l.SmoothPath(apRequest, &ba, &s, a, e, apSolution, 0, 0);
@@ -2166,8 +2168,8 @@ bool __cdecl InitSolutionEndpoints(PFRequest* apRequest, PathingSolution* apSolu
         (const NiPoint3&)rkStart5, (TESObjectCELL*)pCellA, (TESWorldSpace*)uiSpace2);
     ((PathingSolutionPointAppender*)apSolution)->AddPathingLocation(
         (const NiPoint3&)kGoal9, (TESObjectCELL*)pCellA, (TESWorldSpace*)uiSpace2);
-    apSolution->unk18 = 0;
-    apSolution->unk1c = 1;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x18)[0] = 0;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x1c)[0] = 1;
     return true;
 }
 
@@ -2330,7 +2332,7 @@ bool __cdecl Pathing_BuildLOSPath(RequestView* apRequest, PathingSolution* apSol
             if (p == 0xffffffff || !apSolution->PathingSolution_GetVirtualNodeCount())
             {
                 apSolution->AddVirtualPathingNode(&i, (void*)eb.mesh->GetNavMeshInfo_0068efb0());
-                apSolution->unk1c = 0;
+                reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x1c)[0] = 0;
             }
             NodeView* a = (NodeView*)apSolution->GetVirtualNode_006e78b0(p);
             if (a)
@@ -2556,13 +2558,13 @@ bool BuildPathBetweenLocations(RequestOps* apRequest, PathingSolution* apSolutio
     ((MeshOps*)h.mesh)->FUN_00558220(&reinterpret_cast<NiPoint3&>(e), h.triangle);
     apSolution->AddVirtualPathingNode(&p, (void*)((MeshOps*)s.mesh)->GetNavMeshInfo_0068efb0());
     apSolution->AddVirtualPathingNode(&e, (void*)((MeshOps*)h.mesh)->GetNavMeshInfo_0068efb0());
-    apSolution->unk18 = 0;
-    apSolution->unk1c = 1;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x18)[0] = 0;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x1c)[0] = 1;
     DetailedBuilder l;
     SmoothRoute c(32, 0, 0);
     l.PathSmoother_SmoothPath(apRequest, q, i, p, reinterpret_cast<NiPoint3&>(e), apSolution, 0, true);
-    apSolution->unk18 = 0;
-    apSolution->unk1c = apSolution->PathingSolution_GetVirtualNodeCount() - 1;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x18)[0] = 0;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x1c)[0] = apSolution->PathingSolution_GetVirtualNodeCount() - 1;
     return true;
 }
 }  // namespace fnv_006d1f80
@@ -8643,13 +8645,13 @@ bool __cdecl Pathing_BuildHidePath(P048Request* apRequest, PathingSolution* apSo
     end3.mesh->FUN_00558220(&reinterpret_cast<NiPoint3&>(goal_2), end3.triangle);
     apSolution->AddVirtualPathingNode(&origin6, (void*)startTmp.mesh->GetNavMeshInfo_0068efb0());
     apSolution->AddVirtualPathingNode(&goal_2, (void*)end3.mesh->GetNavMeshInfo_0068efb0());
-    apSolution->unk18 = 0;
-    apSolution->unk1c = 1;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x18)[0] = 0;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x1c)[0] = 1;
     P048Final builder;
     P048Unused scratch_2(32, 0, 0);
     builder.PathSmoother_SmoothPath(apRequest, &open2, &closedB, &origin6, &reinterpret_cast<NiPoint3&>(goal_2), apSolution, 0, 1);
-    apSolution->unk18 = 0;
-    apSolution->unk1c = apSolution->PathingSolution_GetVirtualNodeCount() - 1;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x18)[0] = 0;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSolution) + 0x1c)[0] = apSolution->PathingSolution_GetVirtualNodeCount() - 1;
     return true;
 }
 
@@ -9128,8 +9130,8 @@ bool __cdecl BuildOptimalPathSolution(PathingRequestOptimalLocation* request, Pa
         return false;
     solution->AddVirtualPathingNode(&h, (void*)b.mesh->GetNavMeshInfo_0068efb0());
     solution->AddVirtualPathingNode(&triangleFilter, (void*)originTriangle.mesh->GetNavMeshInfo_0068efb0());
-    solution->unk18 = 0;
-    solution->unk1c = 1;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(solution) + 0x18)[0] = 0;
+    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(solution) + 0x1c)[0] = 1;
     RouteFinalizer e;
     RouteArray j(32, 0, 0);
     bool k = e.SmoothPath(request, &memory, &f, &h, &triangleFilter, solution, 0, 0);
@@ -9252,8 +9254,9 @@ bool __cdecl Pathing_CheckLineOfSight_006d74c0(PathingLocation& aStartLocation, 
                 Vec2 edgeEnd(endpoints[1]->x, endpoints[1]->y);
                 crossing3 = NavMeshMath_ClosestPointOnSegmentToLine(edgeStart, edgeEnd, crossing3, destination2);
             }
-            triangle6 = triangleX;
-            currentMesh5 = reinterpret_cast<const NiPointer<NavMesh>&>(nextMesh5);
+            unsigned short nextTriangle = triangleX;
+            triangle6 = nextTriangle;
+            currentMesh5 = (NavMesh*)nextMesh5;
             Vec2 nextCrossing;
             edges3 = ((MeshOps*)(NavMesh*)nextMesh5)
                          ->FindTriangleEdge(triangleX, nextEdge4, crossing3, destination2, nextCrossing);

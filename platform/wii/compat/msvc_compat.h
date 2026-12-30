@@ -10,6 +10,8 @@
 
 #ifndef _MSC_VER
 
+#include <new> /* Codex: provide global placement-new declarations for GCC decomp units. */
+
 /* Calling conventions (x86 only). PowerPC EABI uses a single convention. */
 #ifndef __cdecl
 #define __cdecl
@@ -70,7 +72,7 @@
 #define __fnv_declspec_thread __thread
 #define __fnv_declspec_novtable
 #define __fnv_declspec_noalias
-#define __fnv_declspec_restrict __restrict
+#define __fnv_declspec_restrict
 
 /* MSVC integer typedefs used by decomp/source. */
 #include <stdint.h>
@@ -115,5 +117,17 @@ static inline unsigned int fnv_wii_rdtsc_low(void) {
 /* Secure-CRT helpers used throughout the decompiled MSVC sources
  * (strcpy_s, memcpy_s, _stricmp, ...). */
 #include "msvc_crt_compat.h"
+#include "x86_intrinsics_compat.h"
+// Codex: source pragmas carry MSVC linker metadata and have no PPC code-generation effect.
+#ifndef __pragma
+#define __pragma(...)
+#endif
+#if !defined(_rotl)
+static inline unsigned int fnv_wii_rotl(unsigned int value, int shift) {
+    shift &= 31;
+    return shift ? ((value << shift) | (value >> (32 - shift))) : value;
+}
+#define _rotl(value, shift) fnv_wii_rotl((unsigned int)(value), (shift))
+#endif
 
 #endif /* !_MSC_VER */

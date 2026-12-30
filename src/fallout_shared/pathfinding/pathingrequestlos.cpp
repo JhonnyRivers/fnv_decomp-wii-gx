@@ -131,7 +131,7 @@ extern float g_fFUN006e57e0_c4;
 // pdb: PathingRequestLOS::PathingRequestLOS | PathingRequestLOS.obj | debug, call graph, medium
 PathingRequestLOS::PathingRequestLOS()
     : PathingRequest(),
-      m_b0(((*reinterpret_cast<void**>(this) = &g_PathingRequestLOS_vtable), 0)),
+      m_b0(((*reinterpret_cast<void**>(this) = &g_PathingRequestLOS_vtable), (Actor*)0)),
       m_b4(), m_c8()
 {
     m_c4 = g_fFUN006e57e0_c4;

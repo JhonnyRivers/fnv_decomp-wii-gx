@@ -2,13 +2,13 @@
 
 class BGSProjectile;
 
-enum WEAPONHITBEHAVIOR;
-enum WEAPON_RUMBLE_PATTERN;
-enum WEAPON_MOD_EFFECT;
+enum WEAPONHITBEHAVIOR : int;
+enum WEAPON_RUMBLE_PATTERN : int;
+enum WEAPON_MOD_EFFECT : int;
 
 namespace ActorValue
 {
-    enum Index;
+    enum Index : int;
 }
 
 typedef ActorValue::Index ActorValue__Index;

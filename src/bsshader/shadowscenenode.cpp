@@ -85,9 +85,9 @@ inline ShadowList::ShadowList() { count = 0; head = 0; tail = 0; }
 inline ShadowList::~ShadowList() { RemoveAll(); }
 template <class T> inline ShadowSceneList<T>::ShadowSceneList()
 {
-    m_kItemCount.m_uiCount = 0;
-    m_pkHead = 0;
-    m_pkTail = 0;
+    this->m_kItemCount.m_uiCount = 0;
+    this->m_pkHead = 0;
+    this->m_pkTail = 0;
 }
 template <class T> inline ShadowSceneList<T>::~ShadowSceneList() { RemoveAll(); }
 template <class T> inline void ShadowSceneList<T>::RemoveAll() { RemoveShadowList(this); }
@@ -2068,13 +2068,13 @@ template <class TAlloc, class T> __declspec(noinline) void NiTPointerListBase<TA
 {
     NiTListItem<T>* pkItem = NewListItemB5D(element.m_pObject);
     pkItem->m_pkNext = 0;
-    pkItem->m_pkPrev = m_pkTail;
-    if (m_pkTail)
-        m_pkTail->m_pkNext = pkItem;
+        pkItem->m_pkPrev = this->m_pkTail;
+    if (this->m_pkTail)
+        this->m_pkTail->m_pkNext = pkItem;
     else
-        m_pkHead = pkItem;
-    m_pkTail = pkItem;
-    m_kItemCount.m_uiCount++;
+        this->m_pkHead = pkItem;
+    this->m_pkTail = pkItem;
+    this->m_kItemCount.m_uiCount++;
 }
 
 class CriticalLockB5D
@@ -4930,10 +4930,7 @@ extern "C" void _ReadWriteBarrier();
 extern "C" void _ReadBarrier();
 extern "C" void _WriteBarrier();
 
-void* operator new(unsigned int, void* p)
-{
-    return p;
-}
+// Codex: placement new is supplied by the global Wii C++ runtime.
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* Addend);
 

@@ -26,8 +26,8 @@ class TESPackageData;
 class TESPatrolPackageData;
 class TESUseWeaponPackageData;
 class TESWorldSpace;
-enum PACKAGE_PROCEDURE_TYPE;
-enum PACKAGE_TYPE;
+enum PACKAGE_PROCEDURE_TYPE : int;
+enum PACKAGE_TYPE : int;
 enum PTYPE;
 
 // pdb: class TESPackage, size 0x80, bases: TESForm, 13 members

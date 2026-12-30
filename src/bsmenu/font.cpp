@@ -468,7 +468,7 @@ void FUN_00a1b970_t::ClearString()
     str.Set(0, 0);
 }
 
-inline void* operator new(unsigned int, void* p) { return p; }
+// Codex: the Wii C++ runtime provides placement new through <new>.
 struct FUN_00a1c1f0_vec { float a, b, c, d; FUN_00a1c1f0_vec() { a = 0.0f; b = 0.0f; c = 0.0f; d = 0.0f; } };
 struct FUN_00a1c1f0_elem { int pad[4]; FUN_00a1c1f0_vec v; };
 struct FUN_00a1c1f0_shell {
@@ -483,8 +483,12 @@ void FUN_00a1c1f0_shell::ConstructElements(FUN_00a1c1f0_elem* apFirstAddr, unsig
 {
     unsigned int i;
     FUN_00a1c1f0_elem* item;
-    for (i = 0; i < aiCount; ++i)
-        item = new (&apFirstAddr[i]) FUN_00a1c1f0_elem;
+    for (i = 0; i < aiCount; ++i) {
+        // Codex: construct a temporary, then copy it into the preallocated Wii array slot.
+        FUN_00a1c1f0_elem initialized;
+        item = &apFirstAddr[i];
+        *item = initialized;
+    }
 }
 
 struct FUN_00a1c270_node {
@@ -2317,7 +2321,7 @@ struct IconArray {
     unsigned int size, capacity;
     unsigned int FUN_00a1c130();
     void ConstructElements(IconData* first, unsigned int count) {
-        for (unsigned int i = 0; i < count; ++i) { IconData* element = new (first + i) IconData; }
+        for (unsigned int i = 0; i < count; ++i) { IconData initialized; first[i] = initialized; }
     }
     void Append(const IconData& icon) {
         unsigned int index = FUN_00a1c130();
@@ -2809,8 +2813,10 @@ extern double DAT_010731a8;
 double __cdecl FUN_00ec9130(double, double);
 extern char DAT_01011584[];
 #if !defined(GEKKO)
+#if !defined(GEKKO)
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
+#endif
 #endif
 unsigned int LayoutLength(const char*);
 unsigned int LayoutCapacity(unsigned int,unsigned int);
@@ -3176,8 +3182,10 @@ struct LayoutMemory { void Deallocate(void*); };
 extern float DAT_01095268;
 extern float DAT_01095264;
 extern float DAT_01095260;
+#if !defined(GEKKO)
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
+#endif
 unsigned int LayoutLength(const char*);
 unsigned int LayoutCapacity(unsigned int,unsigned int);
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
@@ -4064,7 +4072,7 @@ void Builder::BuildPage(Node* node,Layout* layout){
 
 Page* pageSlot35=0;int remainingSlot28=index;int iconIndexSlot11=0;Shape* shapesSlot32[8];int indices[8];Link<Page*>* cursorSlot10=pages.Head();while(cursorSlot10&&remainingSlot28--)pages.Next(cursorSlot10);if(cursorSlot10)pageSlot35=cursorSlot10->value;else return;
 
-for(unsigned int fontIndex=0;fontIndex<8;fontIndex++){indices[fontIndex]=0;shapesSlot32[fontIndex]=0;int count=pageSlot35->CountEmptyNameEntries(fontIndex);if(count>0){shapesSlot32[fontIndex]=GetDebrisManager()->GetFont(fontIndex)->MakeTriShape(count,&Color(117.0f/255.0f,59.0f/255.0f,33.0f/255.0f,1.0f),true);shapesSlot32[fontIndex]->SetPosition(DAT_011f426c);}}
+for(unsigned int fontIndex=0;fontIndex<8;fontIndex++){indices[fontIndex]=0;shapesSlot32[fontIndex]=0;int count=pageSlot35->CountEmptyNameEntries(fontIndex);if(count>0){Color pageColor(117.0f/255.0f,59.0f/255.0f,33.0f/255.0f,1.0f);shapesSlot32[fontIndex]=GetDebrisManager()->GetFont(fontIndex)->MakeTriShape(count,&pageColor,true);shapesSlot32[fontIndex]->SetPosition(DAT_011f426c);}}
 
 List<Shape*> imagesSlot52;Shape* iconsSlot17=0;if(!((Icons*)GetDebrisManager()->GetFont(0)->ButtonIcons)->Empty()){iconsSlot17=GetDebrisManager()->GetFont(0)->MakeIconsTriShape();iconsSlot17->SetPositionThroughShape(DAT_011f426c);imagesSlot52.Add(iconsSlot17);}
 
@@ -5386,3 +5394,4 @@ void S00a1b7f0_GlyphMetric::FontManager_CharData_SetChar(unsigned char acChar) {
  unk34 = 0;
 
 }
+#include <new>

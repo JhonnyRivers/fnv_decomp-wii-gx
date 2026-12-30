@@ -308,7 +308,8 @@ bool FUN_006a90a0_Class::IsNodeWithinSearchCriteria(NavMeshAStarNode* apNode)
     struct { float x, y, z; } pt;
     ((GetCenterX_006a6eb0*)&apNode->pMesh)->FastNavMeshTriLocation_GetLocation((NiPoint3*)&pt);
 
-    float fDist = ((NiPoint3_Sub*)&(static_cast<const PathingLocation*>((*reinterpret_cast<PathingRequest**>(&this->unk2058))->GetStartLoc())->GetLocation() - *reinterpret_cast<const NiPoint3*>(&pt)))->GetLen();
+    NiPoint3 startDelta = static_cast<const PathingLocation*>((*reinterpret_cast<PathingRequest**>(&this->unk2058))->GetStartLoc())->GetLocation() - *reinterpret_cast<const NiPoint3*>(&pt);
+    float fDist = ((NiPoint3_Sub*)&startDelta)->GetLen();
     if (fDist < reinterpret_cast<float&>(this->GoalNode))
         return false;
 

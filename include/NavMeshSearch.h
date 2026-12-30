@@ -1,19 +1,20 @@
 #pragma once
 
 #include "AStarSearch.h"
+#include "NavMeshTriangleReference.h"
+#include "DoorAccessData.h"
 
 class NavMeshSearchNode;
 class NavMeshSearchLink;
 class NavMesh;
 class NavMeshInfo;
 class NavMeshNodeInfo;
-class NavMeshTriangleReference;
 class NavMeshTriangleEdgeReference;
 class PathingRequest;
 class PathingSolution;
-class AStarMapNav;
-class AStarQueueNav;
-class DoorAccessData;
+// Codex: complete layout views are required when MSVC properties are erased by GCC.
+class AStarMapNav { public: char storage[0x1fe0]; void AStarMap_AStarNode_NavMeshSearchNode_NavMeshSearchLink_Clear(); };
+class AStarQueueNav { public: char storage[0x54]; void AStarQueue_NavMeshSearchNode_NavMeshSearchLink_Clear(); };
 
 template <class N, class L> class AStarNode;
 template <class T, unsigned int Growth> class BSSimpleArray;

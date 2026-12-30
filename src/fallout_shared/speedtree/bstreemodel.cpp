@@ -2326,6 +2326,7 @@ class LeafShaderProperty : public NiObject
     virtual void v0f0();
     virtual NiGPUProgram* GetProgram(int);
 };
+} // namespace fnv_00668500
 template <> struct TreeModelPointer<NiAVObject>
 {
     NiAVObject* m_pObject;
@@ -2336,6 +2337,7 @@ template <> struct TreeModelPointer<NiAVObject>
     operator NiAVObject*() const;
     NiAVObject* operator->() const;
 };
+namespace fnv_00668500 {
 class NiGPUProgramOwner
 {
   public:

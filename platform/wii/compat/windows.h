@@ -121,6 +121,7 @@ typedef const uint16_t*     LPCWSTR, *PCWSTR;
 #endif
 // Codex: Win32-shaped rectangle layout used by menu interfaces.
 typedef struct tagRECT { long left, top, right, bottom; } RECT, *LPRECT;
+typedef struct tagPALETTEENTRY { BYTE peRed, peGreen, peBlue, peFlags; } PALETTEENTRY, *LPPALETTEENTRY;
 #ifndef INFINITE
 #define INFINITE 0xFFFFFFFFu
 #endif
@@ -206,15 +207,21 @@ typedef union _LARGE_INTEGER {
     int64_t QuadPart;
 } LARGE_INTEGER, *PLARGE_INTEGER;
 
+#ifndef FNV_WII_FILETIME_DEFINED
+#define FNV_WII_FILETIME_DEFINED
 typedef struct _FILETIME {
     DWORD dwLowDateTime;
     DWORD dwHighDateTime;
 } FILETIME, *PFILETIME, *LPFILETIME;
+#endif
 
+#ifndef FNV_WII_SYSTEMTIME_DEFINED
+#define FNV_WII_SYSTEMTIME_DEFINED
 typedef struct _SYSTEMTIME {
     WORD wYear, wMonth, wDayOfWeek, wDay;
     WORD wHour, wMinute, wSecond, wMilliseconds;
 } SYSTEMTIME, *PSYSTEMTIME, *LPSYSTEMTIME;
+#endif
 
 /* Keep the x86 layout of RTL_CRITICAL_SECTION (24 bytes on 32-bit) so class
  * layouts computed from the decompiled sources stay intact. LockCount is used

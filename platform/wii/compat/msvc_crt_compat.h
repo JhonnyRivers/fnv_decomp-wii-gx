@@ -19,6 +19,18 @@
 #include <stdlib.h>
 #include <alloca.h>
 
+/* Codex: `_gcvt` compatibility used by shader cache name formatting on Wii. */
+static inline char* fnv_wii_gcvt(double value, int digits, char* buffer)
+{
+    if (!buffer)
+        return buffer;
+    (void)snprintf(buffer, 64, "%.*g", digits > 0 ? digits : 1, value);
+    return buffer;
+}
+#ifndef _gcvt
+#define _gcvt(value, digits, buffer) fnv_wii_gcvt((value), (digits), (buffer))
+#endif
+
 #ifndef _alloca
 #define _alloca alloca
 #endif

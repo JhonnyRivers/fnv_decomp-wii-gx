@@ -333,7 +333,8 @@ void BSTreeManager_Update(NiAVObject* apCamera, bool abMenuMode)
         fcamLoc[0] = NiAVObject_GetWorldTranslate(apCamera)->x;
         fcamLoc[1] = NiAVObject_GetWorldTranslate(apCamera)->y;
         fcamLoc[2] = NiAVObject_GetWorldTranslate(apCamera)->z;
-        vecTemp = (const B006815c0&)NiPosData::ComputePositionAtTime(-1.0f, apCamera->GetWorldTranslation());
+        NiPoint3 cameraDirection = NiPosData::ComputePositionAtTime(-1.0f, apCamera->GetWorldTranslation());
+        vecTemp = reinterpret_cast<const B006815c0&>(cameraDirection);
         fcamDir[0] = vecTemp.x;
         fcamDir[1] = vecTemp.y;
         fcamDir[2] = vecTemp.z;
@@ -876,9 +877,7 @@ struct WindFrequency
 };
 float NiSinQ(float);
 float NiCosQ(float);
-namespace std {
-double abs(float);
-}
+// Codex: the generated unit uses the standard overload from <cmath> on Wii.
 void Object_ProcessAndReturnValue_00bb2fc0(int, float, float);
 void Runtime_UpdateState_00bb1390(float, float, float, float);
 struct C6658

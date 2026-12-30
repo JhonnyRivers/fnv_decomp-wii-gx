@@ -22,12 +22,10 @@ struct FUN_00666f00_shell
     int m_08;
     bool CombatProcedure_GetFinished();
 };
+struct GlobalFloatValue_0044f440 { float f; };
 struct GlobalObject_0044f440
 {
-    struct
-    {
-        float f;
-    }* Float();
+    GlobalFloatValue_0044f440* Float();
 };
 extern GlobalObject_0044f440 g_011d5d14;
 float SpeedTree_fTreeForceCS_Get();

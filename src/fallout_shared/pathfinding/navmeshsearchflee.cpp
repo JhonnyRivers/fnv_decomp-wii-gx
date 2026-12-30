@@ -17,7 +17,7 @@
 
 void _Deallocate(void*);
 
-enum SearchResult
+enum SearchResult : int
 {
     Added,
     Updated,
@@ -257,7 +257,7 @@ bool NavMeshSearchFlee::ExpandNode(Node* apNode, NodeArray* apRetNodes)
         reinterpret_cast<NiPoint3&>(position) = *(NiPoint3*)&AvoidNodeCenter - direction;
         reinterpret_cast<NiPoint3&>(position).Unitize();
     }
-    if (!_finite(apNode->cost))
+    if (!__builtin_isfinite(apNode->cost))
     {
         float& initial = apNode->cost;
         initial = 0.0f;

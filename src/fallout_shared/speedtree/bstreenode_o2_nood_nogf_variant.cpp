@@ -111,8 +111,8 @@ void SceneObjectC8C::bhkTransformShape_BuildDisplayGeometry(NiNode* apNode, ArgC
     kXform = (this && m_pkBody) ? m_pkBody->m_kTransform : g_kIdentityTransformC8C;
 
     NiTransform kLocal;
-    HK2NI_00624b10(&kLocal.m_Rotate, &kXform.m_rotation);
-    FUN_00458620(&kLocal.m_Translate, &kXform.position);
+    HK2NI_00624b10(&kLocal.m_Rotate, &kXform.getRotationMember());
+    FUN_00458620(&kLocal.m_Translate, &kXform.getPositionMember());
 
     NiNode* __restrict pkNode = new NiNode(0);
     pkNode->SetName(NiFixedString("bhkTransformShape"));

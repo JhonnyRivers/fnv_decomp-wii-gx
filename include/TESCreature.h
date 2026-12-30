@@ -12,7 +12,7 @@ class BGSImpactDataSet;
 class BGSListForm;
 class TESCombatStyle;
 class SoundOps;
-enum BGSImpactDataSet__IMPACT_MATERIAL_TYPE;
+enum BGSImpactDataSet__IMPACT_MATERIAL_TYPE : int;
 
 // pdb: class TESCreature, size 0x160, bases: TESActorBase, TESAttackDamageForm, TESModelList, 15 members
 class TESCreature : public TESActorBase, public TESAttackDamageForm, public TESModelList

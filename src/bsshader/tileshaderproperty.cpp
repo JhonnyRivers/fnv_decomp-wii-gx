@@ -7,6 +7,9 @@
 #include "../../include/NiTexture.h"
 #include "../../include/NiStream.h"
 #include "../../include/NiBinaryStream.h"
+// Codex: declare this unit's BSStringT specializations before any generated use instantiates them.
+template <> BSStringT<char>::BSStringT();
+template <> BSStringT<char>::~BSStringT();
 
 extern "C" void* TileShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012007d8 (old: DAT_012007d8/g_012007d8)
 

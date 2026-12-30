@@ -69,6 +69,14 @@ public:
         };
     };
 
+#if defined(GEKKO)
+    // Codex: active actor/path fields are direct storage in the Wii layout.
+    NiPointer<Actor> m_b0;
+    NodeArray m_b4;
+    float m_c4;
+    NiPoint3 m_c8;
+    float m_d4;
+#else
     union
     {
         char extra[40];
@@ -90,4 +98,5 @@ public:
             };
         };
     };
+#endif
 };

@@ -14,7 +14,7 @@ class TESObjectREFR;
 class TESQuest;
 class TESTopicInfo;
 class TopicInfoArray;
-enum DIALOGUE_TYPE;
+enum DIALOGUE_TYPE : int;
 
 // pdb: class TESTopic, size 0x48, bases: TESForm, TESFullName, 6 members
 class TESTopic : public TESForm, public TESFullName

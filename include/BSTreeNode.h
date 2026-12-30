@@ -52,6 +52,15 @@ class BSTreeNode : public BSFadeNode
     void* __thiscall FUN_0066b680(unsigned int);
     bool FUN_0066be30(unsigned char);
 
+#if defined(GEKKO)
+    // Codex: preserve the +0xe4 active tree layout without a non-trivial anonymous union.
+    NiPointer<BSTreeModel> m_spModel;
+    NiPointer<NiTriBasedGeom>* m_pBranchMeshes;
+    NiPointer<NiTriBasedGeom>* m_pFrondMeshes;
+    NiPointer<NiTriBasedGeom> m_spLeafMesh;
+    float m_fWindTime;
+    unsigned char unkF8[24];
+#else
     union
     {
         char _pad_e4[44];
@@ -74,6 +83,7 @@ class BSTreeNode : public BSFadeNode
             unsigned char unkF8[24];
         };
     };
+#endif
     char spModel[4]; // src: XBOX_RETAIL_PDB +0x110 (old: m_pRenderedNodeEntry)
     void* pspBranches; // src: XBOX_RETAIL_PDB +0x114 (old: m_pSpeedTreeData)
     void* pspLeaves; // src: XBOX_RETAIL_PDB +0x118 (old: m_pTreeModelData)

@@ -1897,10 +1897,8 @@ bool Interface_IsInMenuMode();
 bool FUN_00705ea0();
 BSAudio* BSAudio_QInstance();
 
-struct std
-{
-    static float __cdecl abs(float afValue);
-};
+// Codex: avoid declaring the reserved standard namespace as a local struct on GCC.
+static inline float fnv_sky_abs(float value) { return value < 0.0f ? -value : value; }
 struct FUN_0063e0d0_shell
 {
     char pad[0x10];
@@ -1932,7 +1930,7 @@ void FUN_0063e0d0_shell::SkySound_Play(float afVol)
             if (!((BSSoundHandle*)this)->IsPlaying())
                 ((BSSoundHandle*)this)->Play(true);
         }
-        if (std::abs(((BSSoundHandle*)this)->GetVolume() - afVol) > (double)0.01f)
+        if (fnv_sky_abs(((BSSoundHandle*)this)->GetVolume() - afVol) > 0.01f)
             ((BSSoundHandle*)this)->SetVolume(afVol);
     }
 }

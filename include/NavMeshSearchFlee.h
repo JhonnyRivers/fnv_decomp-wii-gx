@@ -14,7 +14,7 @@ class FleeStartNode;
 class FleePath;
 class Node;
 class NodeArray;
-enum SearchResult;
+enum SearchResult : int;
 
 typedef AStarNode<NavMeshTriangleReference, NavMeshTriangleEdgeReference> SearchNode;
 

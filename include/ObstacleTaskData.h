@@ -9,7 +9,7 @@ class NavMeshEdgeReference;
 class ObstacleData;
 class ObstacleTask;
 template <class T> class NiPointer;
-enum OBSTACLE_TASK_TYPE;
+enum OBSTACLE_TASK_TYPE : int;
 
 class ParentChildLinks
 {

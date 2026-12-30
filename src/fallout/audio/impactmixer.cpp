@@ -433,13 +433,13 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
         int iSound = 0x4109;
         if (pImpactX)
         {
-            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpactX->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound)));
+            kHandle_ = BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpactX->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound));
             kHandle_.SetVolume(0.95f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
             kHandle_.Play(0);
         }
         if (pImpact_)
         {
-            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpact_->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound)));
+            kHandle_ = BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpact_->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound));
             kHandle_.SetVolume(0.95f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
             kHandle_.Play(0);
         }
@@ -451,7 +451,7 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
         int iSound2 = 0x410a;
         if (pImpactX)
         {
-            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpactX->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound2)));
+            kHandle_ = BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpactX->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound2));
             kHandle_.SetPosition(kPosOut.x, kPosOut.y, kPosOut.z);
             kHandle_.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->Get3D()));
             kHandle_.SetVolume(0.95f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
@@ -459,7 +459,7 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
         }
         if (pImpact_)
         {
-            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpact_->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound2)));
+            kHandle_ = BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpact_->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound2));
             kHandle_.SetPosition(kPosOut.x, kPosOut.y, kPosOut.z);
             kHandle_.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->Get3D()));
             kHandle_.SetVolume(0.95f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
@@ -1137,11 +1137,11 @@ void ImpactMixer_PlayEquipSound(TESObjectREFR* apRef, int aiType)
             bool sneaking = actor->FUN_004997b0();
             if (actor == DAT_011dea3c)
             {
-                sound = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(snd->TESSound_GetFilename(), 0x80004101, reinterpret_cast<unsigned int>(snd)));
+                sound = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(snd->TESSound_GetFilename(), 0x80004101, reinterpret_cast<unsigned int>(snd));
             }
             else
             {
-                sound = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(snd->TESSound_GetFilename(), 0x4102, reinterpret_cast<unsigned int>(snd)));
+                sound = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(snd->TESSound_GetFilename(), 0x4102, reinterpret_cast<unsigned int>(snd));
                 sound.SetPosition(pos.x, pos.y, pos.z);
                 sound.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->GetNiNode()));
             }
@@ -1541,7 +1541,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
             memory = creatureSound;
             if (memory && armor <= memory->GetField45() * 100)
             {
-                primary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(memory->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(266)));
+                primary = BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(memory->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(266));
             }
             primary.SetPosition(firstPerson.x, firstPerson.y, firstPerson.z);
             if (creature->Return_0())
@@ -1630,13 +1630,13 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
                 unsigned int flags = 0x4109;
                 if (memory)
                 {
-                    primary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(memory->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(memory)));
+                    primary = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(memory->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(memory));
                     primary.SetVolume(*DAT_011dd988.Setting_Float_00403e20());
                     primary.Play(0);
                 }
                 if (sound)
                 {
-                    secondary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(sound->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(sound)));
+                    secondary = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(sound->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(sound));
                     secondary.SetVolume(*DAT_011dd988.Setting_Float_00403e20());
                     secondary.Play(0);
                 }
@@ -1646,7 +1646,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
                 unsigned int flags = 0x410a;
                 if (memory && armor <= memory->GetField45() * 100)
                 {
-                    primary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(memory->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(memory)));
+                    primary = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(memory->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(memory));
                     primary.SetPosition(firstPerson.x, firstPerson.y, firstPerson.z - 128.0);
                     if (apRef->Get3D())
                         primary.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->Get3D()));
@@ -1655,7 +1655,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
                 }
                 if (sound && armor <= sound->GetField45() * 100)
                 {
-                    secondary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(sound->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(sound)));
+                    secondary = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(sound->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(sound));
                     secondary.SetPosition(firstPerson.x, firstPerson.y, firstPerson.z - 128.0);
                     if (apRef->Get3D())
                         secondary.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->Get3D()));
@@ -1688,8 +1688,8 @@ void ImpactMixer_PlayWeaponBlock(int aUnused, TESObjectWEAP* pObject, float x0, 
     BSSoundHandle p;
     if (pObject != 0 && GetWeaponBlockSound(pObject) != 0)
     {
-        p = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->BSAudio_GetSoundHandleByFilename(((TESSound*)GetWeaponBlockSound(pObject))->TESSound_GetFilename(), 0x182,
-                                                          GetWeaponBlockSound(pObject)));
+        p = BSAudio::GetSingleton()->BSAudio_GetSoundHandleByFilename(((TESSound*)GetWeaponBlockSound(pObject))->TESSound_GetFilename(), 0x182,
+                                                          GetWeaponBlockSound(pObject));
     }
     else
     {
@@ -1697,10 +1697,10 @@ void ImpactMixer_PlayWeaponBlock(int aUnused, TESObjectWEAP* pObject, float x0, 
         switch (weaponType)
         {
         case -1:
-            p = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByEditorID("WPNBlockHand", 0x182));
+            p = BSAudio::GetSingleton()->GetSoundHandleByEditorID("WPNBlockHand", 0x182);
             break;
         default:
-            p = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByEditorID("WPNBlockMelee", 0x182));
+            p = BSAudio::GetSingleton()->GetSoundHandleByEditorID("WPNBlockMelee", 0x182);
             break;
         }
     }
@@ -1758,7 +1758,7 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
             {
                 if ((float)(impact1->GetField45() * 100) >= distBX)
                 {
-                    handle12 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(impact1->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(0x10a)));
+                    handle12 = BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(impact1->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(0x10a));
                 }
             }
             handle12.SetPosition(pos20.x, pos20.y, pos20.z);
@@ -1837,13 +1837,13 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
                 int flags = 0x4109;
                 if (impact1)
                 {
-                    handle12 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(impact1->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(impact1)));
+                    handle12 = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(impact1->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(impact1));
                     handle12.SetVolume(*DAT_011dd988.Setting_Float_00403e20());
                     handle12.Play(0);
                 }
                 if (second9)
                 {
-                    handle6 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(second9->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(second9)));
+                    handle6 = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(second9->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(second9));
                     handle6.SetVolume(*DAT_011dd988.Setting_Float_00403e20());
                     handle6.Play(0);
                 }
@@ -1857,7 +1857,7 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
                 {
                     if ((float)(impact1->GetField45() * 100) >= distBX)
                     {
-                        handle12 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(impact1->TESSound_GetFilename(), flags2, reinterpret_cast<unsigned int>(impact1)));
+                        handle12 = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(impact1->TESSound_GetFilename(), flags2, reinterpret_cast<unsigned int>(impact1));
                         handle12.SetPosition(pos20.x, pos20.y, (float)(pos20.z - 128.0));
                         if (apRefr->GetNiNode())
                             handle12.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRefr->GetNiNode()));
@@ -1869,7 +1869,7 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
                 {
                     if ((float)(second9->GetField45() * 100) >= distBX)
                     {
-                        handle6 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(second9->TESSound_GetFilename(), flags2, reinterpret_cast<unsigned int>(second9)));
+                        handle6 = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(second9->TESSound_GetFilename(), flags2, reinterpret_cast<unsigned int>(second9));
                         handle6.SetPosition(pos20.x, pos20.y, (float)(pos20.z - 128.0));
                         if (apRefr->GetNiNode())
                             handle6.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRefr->GetNiNode()));
@@ -2040,11 +2040,9 @@ void ImpactMixer_PlayCollisionSound(ImpactData* arDataIn)
             DAT_011dd948.FUN_00844700(arDataIn->uiKey, uiNow);
         }
         if (pSoundA && !(arDataIn->cMaterialA == 7 && arDataIn->cMaterialB == 7))
-            kHandleAResult =
-                *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(pSoundA->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), uiFlagsTmp | 2 | 0x100 | 0x4000));
+            kHandleAResult = BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(pSoundA->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), uiFlagsTmp | 2 | 0x100 | 0x4000);
         if (pSoundBNew && !(arDataIn->cMaterialA == 7 && arDataIn->cMaterialB == 7))
-            kHandleB =
-                *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(pSoundBNew->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), uiFlagsTmp | 2 | 0x100 | 0x4000));
+            kHandleB = BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(pSoundBNew->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), uiFlagsTmp | 2 | 0x100 | 0x4000);
         unsigned int uiFrequencyVal =
             (unsigned int)((1.0 - (arDataIn->fImpulse / 400.0 > 1.0 ? 1.0 : arDataIn->fImpulse / 400.0)) * 3000.0);
         float fVolumeLoc = uiFrequencyVal < 0x5dc ? 1.0 : (uiFrequencyVal - 4500.0) / -3000.0;

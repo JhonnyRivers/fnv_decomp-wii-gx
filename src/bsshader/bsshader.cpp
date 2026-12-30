@@ -65,7 +65,6 @@ extern "C" void __fastcall __security_check_cookie(unsigned int);
 extern "C" int strcpy_s(char*, unsigned int, const char*);
 extern "C" int strcat_s(char*, unsigned int, const char*);
 extern "C" int sprintf_s(char*, size_t, const char*, ...);
-struct _iobuf;
 #include "../../include/_D3DXMACRO.h"
 // pdb: structure _FILETIME, size 0x8, 2 members
 struct _FILETIME
@@ -771,7 +770,7 @@ typedef char _sizecheck_NiD3DPixelShader[sizeof(NiD3DPixelShader) == 48 ? 1 : -1
 #line 756
 
 int FUN_00ec8a19(const char*, const char*, unsigned int);
-int FUN_00ecda70(_iobuf*);
+int FUN_00ecda70(FILE*);
 struct ShaderCodeBuffer_be1750
 {
     virtual long __stdcall QueryInterface(void*, void**);
@@ -1052,7 +1051,7 @@ NiD3DPixelShader* BSShader::CompilePixelShader(const char* apFilename, const _D3
             }
             if (hResult == 0 && pCompiledCode)
             {
-                _iobuf* pOutFile = fopen(pcachepath, (const char*)DAT_0106e798);
+                FILE* pOutFile = fopen(pcachepath, (const char*)DAT_0106e798);
                 uiShaderSize = pCompiledCode->GetBufferSize();
                 fwrite(pCompiledCode->GetBufferPointer(), uiShaderSize, 1, pOutFile);
                 FUN_00ecda70(pOutFile);
@@ -1944,7 +1943,7 @@ NiD3DVertexShader* BSShader::CompileVertexShader(const char* apFilename, const _
         }
         if (!lCompileStatus && pCompiledShader)
         {
-            _iobuf* pOutputFile = fopen(cachePath, (const char*)DAT_0106e798);
+            FILE* pOutputFile = fopen(cachePath, (const char*)DAT_0106e798);
             if (pOutputFile)
             {
                 bytecodeSize = pCompiledShader->GetBufferSize();

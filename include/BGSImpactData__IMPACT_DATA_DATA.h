@@ -2,7 +2,7 @@
 
 #include "BaseProcess.h"
 
-enum BGSImpactData__ORIENTATION;
+enum BGSImpactData__ORIENTATION : int;
 
 class BGSImpactData__IMPACT_DATA_DATA
 {

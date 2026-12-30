@@ -1,5 +1,6 @@
 #include "../../../include/NavMeshInfo.h"
 // fallout_shared/pathfinding/pathbuilder.cpp: PathBuilder, PathBuilderCore, CheckLineOfSightFilterWater and shared pathing arrays (60 functions)
+// Codex: authored Wii compatibility fixes for this translation unit.
 
 #include <stddef.h>
 #include "../../../include/SettingT.h"
@@ -43,10 +44,7 @@ class NavMeshInfo_const;
 
 #include "../../../include/PathingSearchRayCast.h"
 
-__if_not_exists(BaseFormComponent::Init)
-{
 #include "../../../include/BaseFormComponent.h"
-}
 #include "../../../include/TESFullName.h"
 #include "../../../include/TESTexture.h"
 #include "../../../include/BSWin32TaskletManager.h"
@@ -487,9 +485,7 @@ bool __cdecl BSSimpleArray_NavMeshPtr_1024_DefaultEqualFunction_NavMeshPtr(const
 void __cdecl ClampInt(int*, int, int);
 void __cdecl Pathing_GetAllLoadedNavmeshes(BSSimpleArray<NavMeshPtr, 1024>*);
 
-namespace std {
-float __cdecl abs(float);
-}
+// Codex: use the standard <cmath> overload already available on Wii.
 
 // @fnv 0x006cc5e0
 // src: COMMUNITY 0x006cc5e0
@@ -1425,12 +1421,16 @@ bool ThisCls::ComputePathingLocation(ArgObj* a0, ArgObj* a1, PathingLocation* ap
             navPtr.Modelloader_GetReferencedThis()->GetEdgeVertices_0068f0c0(wIdxW, iIdxT, (NiPoint3&)upt4c, (NiPoint3&)pt34G);
             PointStorage wpt28;
             navPtr.Modelloader_GetReferencedThis()->FUN_00558220(&reinterpret_cast<NiPoint3&>(wpt28), wIdxW);
-            NiPoint3 xtmp40 = (upt4c + pt34G) * DAT_0104e2b8 + reinterpret_cast<NiPoint3&>(wpt28) * DAT_0101e2bc;
+            NiPoint3 xtmp40;
+            xtmp40.x = upt4c.x * DAT_0104e2b8 + pt34G.x * DAT_0104e2b8 + wpt28.x * DAT_0101e2bc;
+            xtmp40.y = upt4c.y * DAT_0104e2b8 + pt34G.y * DAT_0104e2b8 + wpt28.y * DAT_0101e2bc;
+            xtmp40.z = upt4c.z * DAT_0104e2b8 + pt34G.z * DAT_0104e2b8 + wpt28.z * DAT_0101e2bc;
             float vf50;
             vf50 = DAT_011dea10->GetCellHeightAtPosition(&xtmp40, navPtr.Modelloader_GetReferencedThis()->GetParentCell());
             if (vf50 + DAT_0104f2f0 > xtmp40.z)
                 xtmp40.z = vf50;
-            *apOutLocation = *(PathingLocation*)&PLocShell(xtmp40, navPtr.Modelloader_GetReferencedThis()->GetNavMeshInfo_0068efb0(), wIdxW);
+            PLocShell outputLocation(xtmp40, navPtr.Modelloader_GetReferencedThis()->GetNavMeshInfo_0068efb0(), wIdxW);
+            *apOutLocation = reinterpret_cast<PathingLocation&>(outputLocation);
             return true;
         }
     }
@@ -1455,7 +1455,9 @@ bool ThisCls::ComputePathingLocation(ArgObj* a0, ArgObj* a1, PathingLocation* ap
             if (m_00->GetFloatAtOffset68() > DAT_0106c948 && ttri->IsNoLargeCreature())
                 continue;
             navPtr.Modelloader_GetReferencedThis()->FUN_00558220(&reinterpret_cast<NiPoint3&>(pt84S), *(unsigned short*)zarr.FUN_00877a30(ui));
-            tlen2 = (reinterpret_cast<NiPoint3&>(pt84S) - m_00->NiAVObject_GetRotate_006a9540()->FUN_005c3420()).Length();
+            NiPoint3 candidateDelta = reinterpret_cast<NiPoint3&>(pt84S) -
+                                      m_00->NiAVObject_GetRotate_006a9540()->FUN_005c3420();
+            tlen2 = candidateDelta.Length();
             if (tlen2 < ubest)
             {
                 tlen2 = ubest;
@@ -1468,8 +1470,10 @@ bool ThisCls::ComputePathingLocation(ArgObj* a0, ArgObj* a1, PathingLocation* ap
             rf94 = DAT_011dea10->GetCellHeightAtPosition(&reinterpret_cast<NiPoint3&>(pt90N), navPtr.Modelloader_GetReferencedThis()->GetParentCell());
             if (rf94 + DAT_0104f2f0 > pt90N.z)
                 pt90N.z = rf94;
-            *apOutLocation = *(PathingLocation*)&PLocShell(
-                reinterpret_cast<NiPoint3&>(pt90N), (const NavMeshInfo*)a0->FUN_00717e50()->FUN_006dd540(), (unsigned short)bestIdxz);
+            PLocShell outputLocation(reinterpret_cast<NiPoint3&>(pt90N),
+                                     (const NavMeshInfo*)a0->FUN_00717e50()->FUN_006dd540(),
+                                     (unsigned short)bestIdxz);
+            *apOutLocation = reinterpret_cast<PathingLocation&>(outputLocation);
             return true;
         }
     }
@@ -1720,13 +1724,13 @@ int PathBuilderUpdate::UpdatePathFromIndex(unsigned int index, const NiPoint3* p
         {
             return 0;
         }
-        m_pOutputSolution->unk18 = index;
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(m_pOutputSolution) + 0x18) = index;
         PathingNodeLocation kTargetPoint(
             point, ((PathingVirtualNode*)m_pOutputSolution->GetVirtualNode(index))->GetLocation());
         ((PathingVirtualNode*)m_pOutputSolution->GetVirtualNode(index))->VirtualPathingNode_SetLocation((PathingLocation*)&kTargetPoint);
         int iCount = m_pOutputSolution->GetObjectFlags() - 1;
         m_pOutputSolution->RemoveLastNode();
-        m_pOutputSolution->unk1c = iEnd;
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(m_pOutputSolution) + 0x1c) = iEnd;
         m_bPathFound = true;
         if (!RebuildDetailedPath(false))
         {
@@ -2040,26 +2044,24 @@ bool PathBuilder::TryConnectPathNodes(unsigned int a, unsigned int b)
     if (!((LocAcc*)&distA)->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
         NiPoint3 ptA = ((DoorAccess*)&distA)->BSSimpleArray_NavMeshEdgeLocation_1024_GetAt(0)->position;
-        locB =
-            ((LenS*)&(ptA -
-                      ((PosS*)((NodeS*)((SolS*)m_pOutputSolution)->GetVirtualNode_006e78b0(a))->FUN_00717e50())->FUN_005c3420()))
-                ->NiPoint3_XYLength();
+        NiPoint3 startDoorDelta =
+            ptA - ((PosS*)((NodeS*)((SolS*)m_pOutputSolution)->GetVirtualNode_006e78b0(a))->FUN_00717e50())->FUN_005c3420();
+        locB = startDoorDelta.NiPoint3_XYLength();
     }
     // Distance from the goal to its door.
     float res2 = 0.0f;
     if (!((LocAcc*)&flag)->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
         NiPoint3 ptB = ((DoorAccess*)&flag)->BSSimpleArray_NavMeshEdgeLocation_1024_GetAt(0)->position;
-        res2 =
-            ((LenS*)&(ptB -
-                      ((PosS*)((NodeS*)((SolS*)m_pOutputSolution)->GetVirtualNode_006e78b0(b))->FUN_00717e50())->FUN_005c3420()))
-                ->NiPoint3_XYLength();
+        NiPoint3 goalPoint = ((PosS*)((NodeS*)((SolS*)m_pOutputSolution)->GetVirtualNode_006e78b0(b))->FUN_00717e50())->FUN_005c3420();
+        NiPoint3 goalDoorDelta = ptB - goalPoint;
+        res2 = goalDoorDelta.NiPoint3_XYLength();
     }
     // Direct endpoint distance.
-    float r2 =
-        ((LenS*)&(((PosS*)((NodeS*)((SolS*)m_pOutputSolution)->GetVirtualNode_006e78b0(a))->FUN_00717e50())->FUN_005c3420() -
-                  ((PosS*)((NodeS*)((SolS*)m_pOutputSolution)->GetVirtualNode_006e78b0(b))->FUN_00717e50())->FUN_005c3420()))
-            ->NiPoint3_XYLength();
+    NiPoint3 startPoint = ((PosS*)((NodeS*)((SolS*)m_pOutputSolution)->GetVirtualNode_006e78b0(a))->FUN_00717e50())->FUN_005c3420();
+    NiPoint3 goalPoint = ((PosS*)((NodeS*)((SolS*)m_pOutputSolution)->GetVirtualNode_006e78b0(b))->FUN_00717e50())->FUN_005c3420();
+    NiPoint3 directDelta = startPoint - goalPoint;
+    float r2 = directDelta.NiPoint3_XYLength();
     // Try a direct detailed path.
     bool r1 = false;
     if (2.0 * (locB + res2) > r2)
@@ -4657,8 +4659,8 @@ bool PathBuilder::BuildPathSpans(OutNodes& aOutNodes)
 {
     aOutNodes.Clear(false);
 
-    int iFirstA = this->m_pOutputSolution->unk18;
-    int iLastA = this->m_pOutputSolution->unk1c;
+    int iFirstA = *reinterpret_cast<int*>(reinterpret_cast<char*>(this->m_pOutputSolution) + 0x18);
+    int iLastA = *reinterpret_cast<int*>(reinterpret_cast<char*>(this->m_pOutputSolution) + 0x1c);
 
     VisitedArray visited5(iLastA - iFirstA + 1, 0, this->m_pAllocator);
 
@@ -4837,9 +4839,7 @@ bool PathBuilderMethods::PathBuilder_TryBuildStraightPath(PathingLocation* aStar
 }
 }  // namespace fnv_006cd1f0
 
-namespace std {
-float abs(float x);
-}
+// Codex: use the standard <cmath> overload already available on Wii.
 
 float BSMAX_00404010(float a, float b);
 float BSMIN(float a, float b);

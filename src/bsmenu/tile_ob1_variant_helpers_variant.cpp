@@ -22,6 +22,9 @@
 
 class Script;
 #include "../../include/BSStringT.h"
+// Codex: keep the out-of-line char specializations visible before generated helper uses.
+template <> BSStringT<char>::BSStringT();
+template <> bool BSStringT<char>::Set(const char*, unsigned int);
 #include "../../include/NiTListItem.h"
 #include "../../include/NiTPointerAllocator.h"
 #include "../../include/NiTPointerListBase.h"
@@ -1260,7 +1263,9 @@ struct S_00a04150_Class {
 
 #include <math.h>
 namespace fnv_00a09410 {
+#if !defined(GEKKO)
 void* __cdecl operator new(unsigned,void*);
+#endif
 int __cdecl FUN_00ec6da0(const char*, const char*);
 unsigned int __cdecl strlen(const char*);
 int __cdecl strcpy_s(char*, unsigned int, const char*);
@@ -1292,7 +1297,8 @@ struct EvalStack {
  if(reserved>0) { data=((StackAllocation*)this)->Allocate(reserved); capacity=reserved; }
  if(initial>0) { Construct(data,initial); size=initial; }
  }
- __forceinline void Construct(float* start,unsigned count) { for(unsigned i=0;i<count;++i) { operator new(sizeof(float),start+i); } }
+ // Codex: the original placement construction leaves scalar stack slots uninitialized.
+ __forceinline void Construct(float* start,unsigned count) { (void)start; (void)count; }
  unsigned FUN_00761540();
  inline unsigned AppendFloat(float* value) {
  unsigned index=FUN_00761540();

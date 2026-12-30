@@ -1567,10 +1567,7 @@ void BSBatchRenderer_ForwardCall_00b998f0()
 }
 
 namespace fnv_00b9ac80 {
-inline void* operator new(size_t, void* p)
-{
-    return p;
-}
+// Codex: placement new is supplied by the Wii C++ runtime in global scope.
 
 struct SortPt
 {

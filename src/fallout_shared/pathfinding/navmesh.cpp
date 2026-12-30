@@ -22,6 +22,9 @@
 #include "../../../include/NavMeshPtr.h"
 #include "../../../include/StrMem.h"
 #include "../../../include/TwoIntRecord.h"
+// Codex: declare the out-of-line specialization before this unit's earlier calls instantiate the template.
+template <> NavMeshStaticAvoidNode& BSSimpleArray<NavMeshStaticAvoidNode, 1024>::GetAt(int);
+template <> void BSSimpleArray<NavMeshPtr, 1024>::UpdateEntryValue(NavMeshPtr*, NavMeshPtr*, unsigned int);
 // Preserve point object representations without calling NiPoint3::operator=.
 template <unsigned int Size> struct ObjectBytes
 {

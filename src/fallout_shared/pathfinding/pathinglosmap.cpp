@@ -19,7 +19,9 @@
 // src/fallout_shared/pathfinding/pathinglosmap.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathinglosmap.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
+#if !defined(GEKKO)
 extern "C" void __cdecl operator delete(void* p, unsigned int size);
+#endif
 
 // Runs the destructor and, when flags has bit 0 set, frees the object with operator delete, then returns this.
 // @fnv 0x006e1440
@@ -308,7 +310,8 @@ NiSortAdjustNode* PathingLOSMap::CreateSortAdjustNode()
     NiPointer<NiAlphaProperty> spA(new NiAlphaProperty());
     spA->NiAlphaProperty_SetAlphaBlending(true);
     NiPointer<NiMaterialProperty> spB(new NiMaterialProperty());
-    spB->NiMaterialProperty_SetEmittance((const NiColor*)&NiPoint3(1.0f, 1.0f, 1.0f));
+    NiPoint3 emittance(1.0f, 1.0f, 1.0f);
+    spB->NiMaterialProperty_SetEmittance(reinterpret_cast<const NiColor*>(&emittance));
     spB->NiMaterialProperty_SetAlpha(0.75f);
     rootNode->NiAVObject::AttachProperty((NiObject*)(NiAlphaProperty*)spA);
     rootNode->NiAVObject::AttachProperty((NiObject*)(NiMaterialProperty*)spB);

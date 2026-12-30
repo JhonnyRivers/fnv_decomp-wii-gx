@@ -1224,7 +1224,8 @@ bool FUN_006e9830_shell::FindPointAtDistance(float afT, float afDistance, bool a
     while (!bFound)
     {
         kPoint = PathingSpline_Interpolate_1(fCurrentAmountNext);
-        float _fLength = ((const FUN_004a7290_point*)&(_kOrigin - kPoint))->FUN_004a7290();
+        NiPoint3 delta = _kOrigin - kPoint;
+        float _fLength = ((const FUN_004a7290_point*)&delta)->FUN_004a7290();
         if ((_fLength < fNewMinSqr && abForward) || (_fLength > kFMaxSqr && !abForward))
         {
             if (fCurrentAmountNext >= 0.99f)

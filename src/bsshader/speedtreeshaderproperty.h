@@ -8,5 +8,10 @@ unsigned int TESPackage::GetRefCount()
 // pdb: BSTreeNode::GetModel | BSTreeNode.obj | debug, vtable slot, medium
 BSTreeModel* BSTreeNode::GetModelFilePath()
 {
+#if defined(GEKKO)
+    // Codex: use the direct active field exposed by the Wii layout in BSTreeNode.
+    return m_spModel.operator->();
+#else
     return reinterpret_cast<BSTreeModel*>(model.operator->());
+#endif
 }

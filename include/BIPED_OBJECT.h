@@ -1,6 +1,6 @@
 #pragma once
 
-enum BIPED_OBJECT
+enum BIPED_OBJECT : int
 {
     BIPED_OBJECT_BO_NONE = -1,
     BIPED_OBJECT_BO_HEAD = 0,

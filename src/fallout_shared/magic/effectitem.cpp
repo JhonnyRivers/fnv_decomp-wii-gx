@@ -189,7 +189,7 @@ bool EffectItem::Load(TESFile* apFile, const char* apSpellName)
             Warning("GAME EFFECTS: Unknown EffectSetting encountered when loading EffectItem in actor effect '%s'",
                     apSpellName == 0 ? "{unknown}" : apSpellName);
         else if (m_pEffectSetting->IsAssociatedActorValueUsed() && m_pEffectSetting->IsAssociatedActorValueFixed())
-            data.m_eAssociatedActorValue = m_pEffectSetting->GetAssociatedActorValue();
+            m_eAssociatedActorValue = m_pEffectSetting->GetAssociatedActorValue();
         break;
     case 0x41445443:
         GetConditions()->Load(apFile);
@@ -389,14 +389,14 @@ bool EffectItem::Compare(EffectItem* apCompare)
 // pdb: EffectItem::GetMagnitude | EffectItem.obj | debug, upstream name already matches, high
 int EffectItem::GetMagnitude()
 {
-    return m_pEffectSetting->IsFlagSet(0x100) ? 0 : data.m_iMagnitude;
+    return m_pEffectSetting->IsFlagSet(0x100) ? 0 : m_iMagnitude;
 }
 
 // @fnv 0x00404420
 // pdb: EffectItem::GetArea | EffectItem.obj | debug, upstream name already matches, high
 int EffectItem::GetArea()
 {
-    return (!m_pEffectSetting->IsFlagSet(0x200) && GetRange() != 0) ? data.m_iArea : 0;
+    return (!m_pEffectSetting->IsFlagSet(0x200) && GetRange() != 0) ? m_iArea : 0;
 }
 
 // Returns 0 if the EffectSetting at offset 0x14 has flag 0x80 set, otherwise returns the int at offset 0x8.
@@ -404,7 +404,7 @@ int EffectItem::GetArea()
 // pdb: EffectItem::GetDuration | EffectItem.obj | debug, upstream name already matches, high
 int EffectItem::GetDuration()
 {
-    return m_pEffectSetting->IsFlagSet(0x80) ? 0 : data.m_iPayloadInteger;
+    return m_pEffectSetting->IsFlagSet(0x80) ? 0 : m_iPayloadInteger;
 }
 
 class BGSLoadFormBuffer;
@@ -553,7 +553,7 @@ bool EffectItem::SetArea_00404470(int range)
     {
         if (GetRange() != 0 && range >= 0)
         {
-            data.m_iArea = range;
+            m_iArea = range;
             m_fCost = -1.0f;
             result = true;
         }
@@ -593,7 +593,7 @@ bool EffectItem::SetMagnitude_004043d0(int a)
     {
         if (a >= 0)
         {
-            data.m_iMagnitude = a;
+            m_iMagnitude = a;
             m_fCost = -1.0f;
             result = true;
         }
@@ -612,7 +612,7 @@ bool EffectItem::SetDuration_00404510(int aiValue)
     bool b = false;
     if (!m_pEffectSetting->IsFlagSet(0x80) && aiValue >= 0)
     {
-        data.m_iPayloadInteger = aiValue;
+        m_iPayloadInteger = aiValue;
         m_fCost = -1.0f;
         b = true;
     }
@@ -725,7 +725,12 @@ template <> unsigned int SettingCollectionMap<Setting>::GetViewerStrings_00404fd
 // Initializes the effect data and conditions, then calls Init with the given value.
 // @fnv 0x00403b30
 // pdb: ScriptEffectSaveData::Endian | EffectItem.obj | debug, object-file run extension, low
+#if defined(GEKKO)
+// Codex: Wii exposes the active overlay fields directly in the fixed-layout class.
+EffectItem::EffectItem(int aiValue) : Conditions()
+#else
 EffectItem::EffectItem(int aiValue) : data(), Conditions()
+#endif
 {
     Init(aiValue);
 }
@@ -740,10 +745,10 @@ extern float DAT_01012054;
 void EffectItem::Initialize_00403be0(EffectSetting* manager)
 {
     m_pEffectSetting = manager;
-    data.m_iArea = 0;
-    data.m_iPayloadInteger = 0;
-    data.m_iMagnitude = 0;
-    data.m_eAssociatedActorValue = m_pEffectSetting->HasFlag2() ? m_pEffectSetting->GetAssociatedActorValue() : -1;
+    m_iArea = 0;
+    m_iPayloadInteger = 0;
+    m_iMagnitude = 0;
+    m_eAssociatedActorValue = m_pEffectSetting->HasFlag2() ? m_pEffectSetting->GetAssociatedActorValue() : -1;
     m_fCost = DAT_01012054;
 }
 
@@ -808,7 +813,7 @@ bool __thiscall EffectItem::SetRange_00404560(unsigned int value)
     if ((value == 1 && m_pEffectSetting->IsFlagSet_00403e60(0x20)) || (value == 2 && m_pEffectSetting->IsFlagSet_00403e60(0x40)) ||
         (value == 0 && m_pEffectSetting->IsFlagSet_00403e60(0x10)))
     {
-        data.m_eRange = value;
+        m_eRange = value;
         m_fCost = fnv_00404560::DAT_01012054;
         result = true;
     }

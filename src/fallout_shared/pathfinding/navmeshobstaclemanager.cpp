@@ -4843,7 +4843,8 @@ void DebugObstacleManager::SetEnabled(bool show)
             NiPointer<DebugAlphaProperty> h = new DebugAlphaProperty;
             h->NiAlphaProperty_SetAlphaBlending(true);
             NiPointer<DebugMaterialProperty> p = new DebugMaterialProperty;
-            p->NiMaterialProperty_SetEmittance(&NiColor(1.0f, 0.0f, 1.0f));
+            NiColor obstacleEmittance(1.0f, 0.0f, 1.0f);
+            p->NiMaterialProperty_SetEmittance(&obstacleEmittance);
             p->NiMaterialProperty_SetAlpha(DAT_0101622c);
             scene->AttachProperty(h);
             scene->AttachProperty(p);

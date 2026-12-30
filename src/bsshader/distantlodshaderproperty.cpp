@@ -733,7 +733,12 @@ inline void* NiPoint2::operator new[](size_t n)
 }
 inline NiColorA::NiColorA(float red, float green, float blue, float alpha)
     : r(red), g(green), b(blue), a(alpha) {}
-inline BSStream::BSStream() { unk5c4 = unk5c8 = 0; }
+inline BSStream::BSStream() {
+    unk5c4 = 0;
+#if !defined(GEKKO)
+    unk5c8 = 0;
+#endif
+}
 inline NiAlphaProperty::NiAlphaProperty()
 {
     m_uFlags = 0xec;

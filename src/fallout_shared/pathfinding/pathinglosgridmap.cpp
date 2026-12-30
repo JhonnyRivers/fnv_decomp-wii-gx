@@ -134,10 +134,7 @@ bool __thiscall FUN_006e0bc0_shell::PathingLOSGridMap_SetLocationSeen(BSAudio* a
     return false;
 }
 
-extern "C"
-{
-    void __declspec(dllimport) __stdcall vprintf(const char*, void*);
-}
+// Codex: use the newlib stdio declaration for vprintf on Wii.
 extern int DAT_0106cef8;
 struct AX
 {

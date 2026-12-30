@@ -1,6 +1,6 @@
 #pragma once
 
-enum DIALOGUE_TYPE
+enum DIALOGUE_TYPE : int
 {
     DIALOGUE_TYPE_DT_TOPIC = 0,
     DIALOGUE_TYPE_DT_CONVERSATION = 1,

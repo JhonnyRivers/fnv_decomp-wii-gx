@@ -84,7 +84,7 @@ class TaskQueueInterface
 // Game path concatenation helper at 0x00406d50.
 int AppendModelPath(char*, unsigned int, const char*);
 char* strrchr_0040ab30(char*, int);
-extern "C" const char* strrchr(const char*, int);
+extern "C" char* strrchr(const char*, int);
 extern "C" int _strnicmp(const char*, const char*, size_t);
 extern "C" void FormHeapFreeAndLog(const void*);
 
@@ -489,7 +489,7 @@ void MagicItem_IncrementGlobalCounter()
 }
 
 void operator delete(void*);
-const char* strrchr(const char*, int);
+char* strrchr(const char*, int);
 
 // Preloads the magic item's effect models and, per effect, loads weapon, armor, NPC or creature models and animation files via g_modelLoader.
 // @fnv 0x0040ab70

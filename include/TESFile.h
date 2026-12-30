@@ -5,14 +5,20 @@
 #include <stdint.h>
 // Storage-compatible file timestamp. Convert fields explicitly at I/O boundaries.
 #if !defined(FNV_WII_WINDOWS_H)
+#ifndef FNV_WII_FILETIME_DEFINED
+#define FNV_WII_FILETIME_DEFINED
 struct _FILETIME {
     uint32_t dwLowDateTime;
     uint32_t dwHighDateTime;
 };
+#endif
+#ifndef FNV_WII_SYSTEMTIME_DEFINED
+#define FNV_WII_SYSTEMTIME_DEFINED
 struct _SYSTEMTIME {
     uint16_t wYear, wMonth, wDayOfWeek, wDay;
     uint16_t wHour, wMinute, wSecond, wMilliseconds;
 };
+#endif
 #endif
 class _ULARGE_INTEGER;
 struct _WIN32_FIND_DATAA {

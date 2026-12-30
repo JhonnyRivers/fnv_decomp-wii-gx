@@ -11,8 +11,8 @@ class BipedAnim;
 class BSFaceGenModel;
 class TESBoundObject;
 class TESForm;
-enum BIPED_OBJECT;
-enum SEX;
+enum BIPED_OBJECT : int;
+enum SEX : int;
 
 // pdb: class TESBipedModelForm, size 0xdc, bases: BaseFormComponent, 6 members
 class TESBipedModelForm : public BaseFormComponent

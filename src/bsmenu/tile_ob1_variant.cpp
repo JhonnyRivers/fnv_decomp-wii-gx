@@ -1426,7 +1426,9 @@ struct Scene {
  __forceinline unsigned Count() { return count; }
 };
 __forceinline void TranslateScene(Scene* object, Mat& rotation, const NiPoint3& center, const NiPoint3& pivot) {
- memcpy(&object->translation, &((center+pivot)-rotation.FUN_004b4500(&pivot)), sizeof(NiPoint3));
+ // Codex: materialize the Wii math result before passing its address to memcpy.
+ NiPoint3 translated = (center+pivot)-rotation.FUN_004b4500(&pivot);
+ memcpy(&object->translation, &translated, sizeof(NiPoint3));
 }
 __forceinline void ReadSceneType(Scene* object, Rtti*& type, bool& valid) {
  type=object->GetRTTI();
@@ -1793,7 +1795,8 @@ void __cdecl Object___imp__LeaveCriticalSection_Thunk();
 struct TileReleaseLock { __forceinline ~TileReleaseLock() { Object___imp__LeaveCriticalSection_Thunk(); } };
 extern MemoryManager DAT_011f6238;
 struct ReleaseValue {
-    __forceinline ~ReleaseValue();
+    // Codex: this generated release token has no payload; deletion uses operator delete below.
+    __forceinline ~ReleaseValue() {}
     static __forceinline void operator delete(void* memory) {
         DAT_011f6238.Deallocate(memory);
     }
@@ -4067,7 +4070,9 @@ UITile* Tile_GetTileByName(UITile* apTarget, const char* apName)
 
 }
 
+#if !defined(GEKKO)
 __declspec(dllimport) unsigned long __stdcall GetTickCount();
+#endif
 extern "C" double __cdecl fabs(double);
 
 struct FadeTile {

@@ -620,7 +620,8 @@ void BSTempEffectParticle::AttachModel(Parent* apParent, NiMatrix3 rotation, NiP
         memcpy(world3, &((Obj*)reinterpret_cast<Ptr&>(m_20))->World(), sizeof(world3));
         NiTransform inverseTmp;
         reinterpret_cast<NiTransform*>(world3)->Invert(&inverseTmp);
-        memcpy(&m_kMotionTransform, &(inverseTmp * local), sizeof(m_kMotionTransform));
+        NiTransform motionTransform = inverseTmp * local;
+        memcpy(&m_kMotionTransform, &motionTransform, sizeof(m_kMotionTransform));
     }
 }
 

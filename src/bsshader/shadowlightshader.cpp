@@ -1,4 +1,5 @@
 #include "../../include/NiPointer.h"
+#include "../../include/fnv_interlocked_compat.h"
 // bsshader/shadowlightshader.cpp: ShadowLightShader, ShaderS, ShaderAdapter, ObjectArray and more (59 functions)
 
 #include <stdlib.h>

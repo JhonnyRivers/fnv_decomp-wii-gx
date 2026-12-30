@@ -2,6 +2,9 @@
 
 #include "fnv_asm_helpers.h"
 #include "../../include/BSStringT.h"
+// Codex: declare this unit's char specializations before any generated use instantiates them.
+template <> BSStringT<char>::BSStringT();
+template <> BSStringT<char>::~BSStringT();
 #include "../../include/NiAlphaProperty.h"
 #include "../../include/BSSimpleArray.h"
 #include "../../include/NP.h"
@@ -2550,7 +2553,8 @@ __forceinline Font* GetFont(int idx) {
 NiAVObject* __cdecl FloatingText_FloatingText(const char* text,float x,float y,float scale,int idx,int p1,int p2,bool flag) {
     NiAVObject* a;
     { a = new NiBillboardNode; }
-    a->SetName((const NiFixedString&)S107(&DAT_01094f9c));
+    NiFixedString floatingName(S107(&DAT_01094f9c).data, 0);
+    a->SetName(floatingName);
     int eb=10000;
     BSStringT<char> s(text);
     NiAVObject* h;
@@ -2565,7 +2569,8 @@ NiAVObject* __cdecl FloatingText_FloatingText(const char* text,float x,float y,f
     SetZeroPosition(a);
     i.MakeXRotation(DAT_01016b78);
     cf.MakeYRotation(DAT_0102b3c8);
-    a->SetRotation(((const NiMatrix3_OutOfLineProduct&)((const NiMatrix3_OutOfLineProduct&)i * cf)) * a->m_kLocal.m_Rotate);
+    const NiMatrix3& billboardRotation = static_cast<const NiMatrix3&>(i) * cf;
+    a->SetRotation(billboardRotation * a->m_kLocal.m_Rotate);
     a->m_kLocal.m_fScale=(double)(float)fabs(scale);
     NiAlphaProperty* p=new NiAlphaProperty;
     p->NiAlphaProperty_SetBit(true,1u);
@@ -2647,7 +2652,8 @@ unsigned char __cdecl DebugText_AddFloatingText(NiObject* root,int text,int heig
  mx1.MakeXRotation(-1.5707963705062866f);
  NiMatrix3 local1448;
  local1448.MakeYRotation(3.1415927410125732f);
- nodeB->SetRotation((const NiMatrix3_OutOfLineProduct&)(static_cast<const NiMatrix3&>(mx1)*local1448) * nodeB->m_kLocal.m_Rotate);
+ const NiMatrix3& nodeRotation = static_cast<const NiMatrix3&>(mx1) * local1448;
+ nodeB->SetRotation(nodeRotation * nodeB->m_kLocal.m_Rotate);
  nodeB->SetScale(0.5f);
  extra34->node=nodeB;
  NiAlphaProperty* alphaB=new NiAlphaProperty;

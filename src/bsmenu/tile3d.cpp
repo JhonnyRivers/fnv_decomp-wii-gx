@@ -110,7 +110,10 @@ void __fastcall LoadingMenu_AdvanceScreen(char* pThis)
 }
 
 extern GameTimerRecord DAT_011f3560;
+// Codex: windows.h supplies the PAL-backed GetTickCount declaration on Wii.
+#if !defined(GEKKO)
 __declspec(dllimport) unsigned long __stdcall GetTickCount();
+#endif
 
 struct FUN_00a20720_shell : public Tile3D
 {
@@ -575,7 +578,9 @@ inline float DeltaTime()
     return delta;
 }
 extern float DAT_01095728;
+#if !defined(GEKKO)
 __declspec(dllimport) unsigned long __stdcall GetTickCount();
+#endif
 // Exe 0x00a20ed0: unit-local Tile3dInterfaceView view used by this matched implementation.
 struct Tile3dInterfaceView
 {

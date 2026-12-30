@@ -50,25 +50,9 @@ template <class N, class L> class AStarNode
     void FUN_004f5d90(float);
     float GetCost() const;
 };
-class AStarMapNav
-{
-  public:
-    char storage[0x1fe0];
-    void AStarMap_AStarNode_NavMeshSearchNode_NavMeshSearchLink_Clear();
-};
-class AStarQueueNav
-{
-  public:
-    char storage[0x54];
-    void AStarQueue_NavMeshSearchNode_NavMeshSearchLink_Clear();
-};
-
-
 extern SettingT_GameSettingCollection_ DAT_011d6ef0;
 extern float DAT_0119cdf8;
-namespace std {
-float abs(float);
-}
+// Codex: rely on the existing standard <cmath> overload on Wii.
 float GetDirectionAngle(const NiPoint3&);
 void BSWrap(float&, float, float);
 void BSClamp_float(float&, float, float);
@@ -351,8 +335,8 @@ void __fastcall InitializeDoorAccessData(DoorAccessData*);
 // @fnv 0x006a6a40
 // pdb: NavMeshSearch::NavMeshSearch | NavMeshSearch.obj | retail, upstream name already matches, high
 NavMeshSearch::NavMeshSearch()
+    : m_kDoorAccessData((TESObjectREFR*)0)
 {
-    InitializeDoorAccessData(reinterpret_cast<DoorAccessData*>(&TempDoorLock));
     m_pPathingRequest = 0;
     m_pNavMeshTriangleEdges = 0;
     m_pNavMeshInfos = 0;
@@ -362,7 +346,6 @@ NavMeshSearch::NavMeshSearch()
 // pdb: NavMeshSearch::~NavMeshSearch | NavMeshSearch.obj | retail, upstream name already matches, high
 NavMeshSearch::~NavMeshSearch()
 {
-    reinterpret_cast<DoorAccessData*>(&TempDoorLock)->DoorAccessData::~DoorAccessData();
 }
 
 class NavMeshInfo;

@@ -269,6 +269,12 @@ NiTexture* NiSourceTexture_Create(NiPixelData*, void*, NiTexture::TextureFormatP
 // pdb locals: pd3ddestSurface, iwidth, uimipSize, pd3dsourceSurface, dwalloc, ptexdataSource, fmt, ptexMem, apRenderer, efmt, pd3dtexSource, prd, pd3dtexDest, ptexReturn, iheight, inumMipMaps, allocAttribs, pdx9device, uibaseSize, imipmap
 NiTexture* BSShaderUtil_ConvertTexture(NiTexture* apTex, const NiPixelFormat* arFormat)
 {
+#if defined(GEKKO)
+    // Codex: DX9 texture conversion is unreachable in the GX backend; DDS-to-GX is handled by PAL_GX.
+    (void)apTex;
+    (void)arFormat;
+    return 0;
+#else
     NiDX9Renderer* renderer = DAT_011f4748;
     NiPixelFormat format = *arFormat;
     if (!apTex || !renderer)
@@ -347,5 +353,6 @@ NiTexture* BSShaderUtil_ConvertTexture(NiTexture* apTex, const NiPixelFormat* ar
     DAT_011a9595 = levels > 1;
     DAT_011f4448 = oldFlag;
     return pResultTexture;
+#endif
 }
 }  // namespace fnv_00b6bbd0

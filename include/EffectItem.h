@@ -24,6 +24,14 @@ struct MagicEffectEntry
 class EffectItem
 {
 public:
+#if defined(GEKKO)
+    // Codex: preserve the original 0x14-byte overlay without non-trivial anonymous union members.
+    int m_iMagnitude;
+    int m_iArea;
+    int m_iPayloadInteger;
+    int m_eRange;
+    int m_eAssociatedActorValue;
+#else
     union
     {
         struct
@@ -47,6 +55,7 @@ public:
             int unk10;
         };
     };
+#endif
     union
     {
         EffectSetting* m_pEffectSetting;
@@ -57,6 +66,10 @@ public:
         float m_fCost;
         float unk18;
     };
+#if defined(GEKKO)
+    // Codex: PerkEntryConditionSet is the active Wii member at offset 0x1c.
+    PerkEntryConditionSet Conditions;
+#else
     union
     {
         struct
@@ -69,6 +82,7 @@ public:
             BSSimpleList<TESConditionItem*>* unk20;
         };
     };
+#endif
 
     EffectItem();
     EffectItem(int value);

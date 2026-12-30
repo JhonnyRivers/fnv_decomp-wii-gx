@@ -1,13 +1,7 @@
 #pragma once
 
-__if_not_exists(NiPoint3::x)
-{
 #include "NiPoint3.h"
-}
-__if_not_exists(PathingLocation::Location)
-{
 #include "PathingLocation.h"
-}
 
 class PathingRequest;
 class PathingSolutionExt;

@@ -1,4 +1,5 @@
 // fallout_shared/pathfinding/navmeshsearchlos.cpp: BSSimpleArray<PathingLocation>, BSMultiBoundRoom, PathingLOSMap, PathSearch (14 functions)
+// Codex: authored Wii compatibility fixes for this translation unit.
 
 #include "../../../include/NiMemObject.h"
 #include "../../../include/BSSimpleArray.h"
@@ -235,11 +236,11 @@ void FUN_006aac10_shell::InitNavMeshPoint(void* apNode, NavMesh* apNavMesh, unsi
     ((float*)((char*)apNode + 16))[0] = vecPos.x;
     ((float*)((char*)apNode + 16))[1] = vecPos.y;
     ((float*)((char*)apNode + 16))[2] = vecPos.z;
-    if (((unsigned char*)((char*)this + 0x2074))[0])
-        ((float*)apNode)[1] =
-            ((NiPoint3*)&(reinterpret_cast<const NiPoint3&>(vecPos) -
-                          ((NavMeshTriangleReference*)((char*)this + 0x2078))->FastNavMeshTriLocation_GetLocation()))
-                ->NiPoint3_XYLength();
+    if (((unsigned char*)((char*)this + 0x2074))[0]) {
+        NiPoint3 fromTriangle = reinterpret_cast<const NiPoint3&>(vecPos) -
+            ((NavMeshTriangleReference*)((char*)this + 0x2078))->FastNavMeshTriLocation_GetLocation();
+        ((float*)apNode)[1] = ((NiPoint3*)&fromTriangle)->NiPoint3_XYLength();
+    }
     else
         ((float*)apNode)[1] = 0.0f;
 }
@@ -420,9 +421,8 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
                                         }
                                         if (query->GetFirstLightParameter() != 0.0)
                                         {
-                                            PodPoint3 vecDifference =
-                                                reinterpret_cast<const PodPoint3&>(
-                                                    connectedMesh->FUN_00558220(connectedTri)) -
+                                            NiPoint3 triangleCenter = connectedMesh->FUN_00558220(connectedTri);
+                                            PodPoint3 vecDifference = reinterpret_cast<const PodPoint3&>(triangleCenter) -
                                                 query->PathingRequestLOS_GetSearchCenter();
                                             if (vecDifference.FUN_004a7290() >
                                                 query->GetFirstLightParameter() * query->GetFirstLightParameter())
@@ -435,17 +435,21 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
                                         }
                                         connectedMesh->FUN_00558220(reinterpret_cast<NiPoint3*>(&candidatePoint),
                                                                    connectedTri);
-                                        cost = ((NiPoint3*)&(reinterpret_cast<const PodPoint3&>(originPos) - candidatePoint))
-                                                   ->NiPoint3_XYLength();
+                                        PodPoint3 originPod = reinterpret_cast<const PodPoint3&>(originPos);
+                                        PodPoint3 difference;
+                                        difference.x = originPod.x - candidatePoint.x;
+                                        difference.y = originPod.y - candidatePoint.y;
+                                        difference.z = originPod.z - candidatePoint.z;
+                                        cost = ((NiPoint3*)&difference)->NiPoint3_XYLength();
                                         extraCost = 0.0f;
                                         if (query->GetString())
                                             extraCost = (float)query->GetString()->SumNodeValues(&candidatePoint);
                                         if (useDirection)
                                         {
-                                            PodPoint3 vecDirectionA =
-                                                reinterpret_cast<const PodPoint3&>(originPos) -
-                                                reinterpret_cast<const PodPoint3&>(
-                                                    ((NavMeshTriangleReference*)&destination)->FastNavMeshTriLocation_GetLocation());
+                                            NiPoint3 destinationPoint =
+                                                ((NavMeshTriangleReference*)&destination)->FastNavMeshTriLocation_GetLocation();
+                                            PodPoint3 destinationPod = reinterpret_cast<const PodPoint3&>(destinationPoint);
+                                            PodPoint3 vecDirectionA = reinterpret_cast<const PodPoint3&>(originPos) - destinationPod;
                                             {
                                                 PodPoint3 vecDirectionB =
                                                     reinterpret_cast<const PodPoint3&>(originPos) - candidatePoint;
@@ -555,8 +559,8 @@ bool FUN_006ab180_shell::NavMeshSearchLOS_IsGoalNode(SeqObj* apNode)
             if (apNode->GetName().m_usTriangle != m_kRoomNode.m_usTriangle ||
                 apNode->GetName().m_pkMesh != m_kRoomNode.m_pkMesh)
             {
-                NiPoint3 kDelta = ((LOSTarget*)(BSFadeNode*)m_spReferencedObject)->GetDest() -
-                                    *(NiPoint3*)&apNode->GetName().FastNavMeshTriLocation_GetLocation();
+                NiPoint3 destinationPoint = apNode->GetName().FastNavMeshTriLocation_GetLocation();
+                NiPoint3 kDelta = ((LOSTarget*)(BSFadeNode*)m_spReferencedObject)->GetDest() - destinationPoint;
                 float fDist = kDelta.FUN_004a7290();
                 if (fDist < m_fClosest)
                 {

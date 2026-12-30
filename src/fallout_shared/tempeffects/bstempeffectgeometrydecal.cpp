@@ -1664,7 +1664,8 @@ void BSTempEffectGeometryDecal::BuildDecalGeometry()
     localDirection_29 = inverse_11.FUN_004b4500(&(*(DPoint*)&pVector));
     DMatrix rotation_6;
     rotation_6.FUN_004a0c90(fRotation);
-    basis_6 = rotation_6.FUN_0043f8d0(&BSUtilities_GetRotationZToVector((*(DPoint*)&pVector)));
+    DMatrix zToVector = BSUtilities_GetRotationZToVector((*(DPoint*)&pVector));
+    basis_6 = rotation_6.FUN_0043f8d0(&zToVector);
     DTransform transform_40 = ((DGeometry*)spTargetGeom.operator->())->NiAVObject_GetWorldRotate();
     transform_40.position.Subtract((*(DPoint*)&pOrigin));
     boneData_4 = skin_1->FUN_005585e0()->FUN_008d6f30();

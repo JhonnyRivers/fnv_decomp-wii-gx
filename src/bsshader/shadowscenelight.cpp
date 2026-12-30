@@ -50,6 +50,10 @@ class NiTriBasedGeom;
 #include "../../include/NiNode.h"
 #include "../../include/NiBound.h"
 #include "../../include/NiRefObject.h"
+// Codex: declare the owning-array specializations before generated code instantiates them.
+template <> BSSimpleArray<BSMultiBoundNode*>::~BSSimpleArray();
+template <> BSSimpleArray<BSPortal*>::~BSSimpleArray();
+template <> BSSimpleArray<NiNode*>::~BSSimpleArray();
 #include "../../include/NiAVObject.h"
 #include "../../include/NiGeometry.h"
 #include "../../include/NiPoint3.h"
@@ -380,6 +384,8 @@ ShadowSceneLight* __fastcall FUN_00ba00e0(ShadowSceneLight* this_ptr, int /*edx*
 
 typedef NiTPointerListBase<NiTPointerAllocator<unsigned int>, NiPointer<BSRenderedTexture> > ShadowRefList;
 typedef NiTListItem<NiPointer<BSRenderedTexture> > ShadowRefListItem;
+// Codex: prevent the generic RemovePos body from instantiating before the generated specialization.
+template <> NiPointer<BSRenderedTexture> ShadowRefList::RemovePos(void*&);
 
 template <> __declspec(noinline) NiPointer<BSRenderedTexture> ShadowRefList::RemoveHead()
 {

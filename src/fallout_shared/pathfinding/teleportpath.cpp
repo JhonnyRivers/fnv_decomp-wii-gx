@@ -1,4 +1,6 @@
 #include "../../../include/PathingPath.h"
+#include "../../../include/fnv_interlocked_compat.h"
+// Codex: authored the Wii interlocked compatibility include for this translation unit.
 
 // src/fallout_shared/pathfinding/teleportpath.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/teleportpath.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.

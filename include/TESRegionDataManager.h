@@ -10,7 +10,7 @@ class TESRegionDataGrass;
 class TESRegionDataSound;
 class TESRegionDataImposter;
 class TESFile;
-enum REGION_DATA_ID;
+enum REGION_DATA_ID : int;
 
 // pdb: class TESRegionDataManager, size 0x8, 1 members
 class TESRegionDataManager

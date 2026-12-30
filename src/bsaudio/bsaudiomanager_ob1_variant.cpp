@@ -8730,9 +8730,9 @@ void ThisClsAda::BSAudioManager_SetVoiceState(int aiID, Param2Ada* apSound)
     bool flag11_2 = ReadDebugSetting();
     if (apSound)
     {
-        ((SoundInfoOps*)&info15)
-            ->AssignFrom(
-                &TempInfo(apSound->v4(), apSound->v10(), apSound->Read04(), apSound->Read08(), apSound->Read14()));
+        // Codex: materialize the temporary so GEKKO can pass a stable address to AssignFrom.
+        TempInfo tempInfo(apSound->v4(), apSound->v10(), apSound->Read04(), apSound->Read08(), apSound->Read14());
+        ((SoundInfoOps*)&info15)->AssignFrom(&tempInfo);
         if (flag11_2)
         {
             _fnv_zlib_memset(&descB_, 0, 0x23c);

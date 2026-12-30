@@ -272,7 +272,7 @@ void __fastcall _ref_006815c0(void*);
 // pdb: FastNavMeshEdgeLocation::FastNavMeshEdgeLocation | NavMeshPOVSearch.obj | debug, call graph, high
 void* __fastcall FastNavMeshEdgeLocation_ctor(void* aLocation)
 {
-    ((NiBound*)aLocation)->NiBound::NiBound();
+    ::new (aLocation) NiBound();
     _ref_006815c0((char*)aLocation + 0xC);
     return aLocation;
 }

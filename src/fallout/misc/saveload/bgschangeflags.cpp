@@ -1,4 +1,5 @@
 // fallout/misc/saveload/bgschangeflags.cpp: BGSChangeFlagsState, LocalFormChangeMask, BGSChangeFlags (6 functions)
+// Codex: authored the Wii-safe high-bit case labels in this translation unit.
 
 #include "../../../../include/BGSChangeFlags.h"
 #include "../../../../include/TESDataHandler.h"
@@ -220,7 +221,7 @@ const char* GetChangeFlagName(int flags, int aiFormType, bool enabled)
             return enabled ? kStr_Leveled_Inventory : kStr_CHANGE_REFR_LEVELED_INVENTORY;
         case 0x4000000:
             return enabled ? kStr_Activating_Children : kStr_CHANGE_REFR_EXTRA_ACTIVATING_CHILDREN;
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Game_Only_Extra : kStr_CHANGE_REFR_EXTRA_GAME_ONLY;
         case 0x40000000:
             return enabled ? kStr_Created_Only_Extra : kStr_CHANGE_REFR_EXTRA_CREATED_ONLY;
@@ -294,7 +295,7 @@ const char* GetChangeFlagName(int flags, int aiFormType, bool enabled)
             return enabled ? kStr_Quest_Flags : kStr_CHANGE_QUEST_FLAGS;
         case 4:
             return enabled ? kStr_Quest_Script_Delay : kStr_CHANGE_QUEST_SCRIPT_DELAY;
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Quest_Stages : kStr_CHANGE_QUEST_STAGES;
         case 0x40000000:
             return enabled ? kStr_Quest_Script : kStr_CHANGE_QUEST_SCRIPT;
@@ -305,7 +306,7 @@ const char* GetChangeFlagName(int flags, int aiFormType, bool enabled)
     case 70:
         switch (flags)
         {
-        case 0x80000000:
+        case static_cast<int>(0x80000000u):
             return enabled ? kStr_Said_Once : kStr_CHANGE_TOPIC_SAIDONCE;
         }
         break;

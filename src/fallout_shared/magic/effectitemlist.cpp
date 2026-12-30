@@ -146,7 +146,10 @@ extern int DAT_01070020;
 // pdb: StatsMenu::NamedEffectsList::NamedEffectsList | MenuManager.obj | debug, call graph (shared callers), medium
 void* __fastcall ConstructWithVTable(void* apObject)
 {
-    reinterpret_cast<RecursiveSpinLock*>(reinterpret_cast<char*>(apObject) + 4)->RecursiveSpinLock::RecursiveSpinLock();
+    // Codex: the inline lock constructor only clears these two fields; initialize them directly for GCC.
+    RecursiveSpinLock* lock = reinterpret_cast<RecursiveSpinLock*>(reinterpret_cast<char*>(apObject) + 4);
+    lock->m_uiOwningThreadID = 0;
+    lock->m_uiRecursionCount = 0;
     *reinterpret_cast<int**>(apObject) = &DAT_01070020;
     return apObject;
 }

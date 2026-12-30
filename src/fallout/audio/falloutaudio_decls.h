@@ -60,10 +60,7 @@ class FalloutAudio // src: XBOX_RETAIL_PDB 0x0082d280 (first retail link of 6 hi
     static void ImpactMixer_InitFootsteps();
     static void InitializeSlots();
 };
-namespace std {
-float abs(float);
-int abs(int);
-}
+// Codex: use the standard library's existing overloads instead of redeclaring std::abs.
 unsigned int DialogueRandom();
 bool RandomBoolean(float);
 void* __cdecl operator new(size_t);

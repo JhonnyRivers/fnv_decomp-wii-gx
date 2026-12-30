@@ -107,6 +107,12 @@ public:
     int NiAVObject_GetParent();
     bool PathingSolution_IsValid();
 
+#if defined(GEKKO)
+    // Codex: preserve active path members without a non-trivial anonymous aggregate.
+    PathingSolutionMember1 member1;
+    PathingSolutionMember2 member2;
+    PathingSolutionMember3 member3;
+#else
     union
     {
         struct
@@ -133,6 +139,7 @@ public:
             unsigned int unk3c;
         };
     };
+#endif
     bool bIncompletePath; // src: XBOX_RETAIL_PDB +0x40 (old: m_bHasValidPath)
     unsigned char unk41;
     unsigned short unk42;

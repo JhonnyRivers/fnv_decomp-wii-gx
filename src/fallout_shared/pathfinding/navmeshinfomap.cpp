@@ -132,9 +132,7 @@ bool NavMeshInfoMap::CheckAllNavmeshBoundingBoxes()
     return bResult;
 }
 
-namespace std {
-float abs(float value);
-}
+// Codex: use the standard <cmath> overload already available to this unit.
 int Warning(const char* format, ...);
 
 struct NavMeshValidation

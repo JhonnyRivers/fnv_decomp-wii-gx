@@ -1,4 +1,5 @@
 // fallout/misc/saveload/bgsloadformbuffer.cpp: BGSLoadFormBuffer (16 functions)
+// Codex: authored Wii placement-construction compatibility fixes in this translation unit.
 
 #include "../../../../include/BGSLoadFormBuffer.h"
 #include "../../../../include/BGSLoadGameBuffer.h"
@@ -17,11 +18,11 @@ unsigned char BGSLoadFormBuffer::GetVersion()
 BGSLoadFormBuffer::BGSLoadFormBuffer()
 {
     iFormID = 0;
-    reinterpret_cast<FormLoadContext*>(Header)->FormLoadContext::FormLoadContext();
+    ::new (Header) FormLoadContext();
     iSize = 0;
     pForm = 0;
     iFlags = 0;
-    reinterpret_cast<FormChangeMask*>(&iOldChangeFlags)->FormChangeMask::FormChangeMask();
+    ::new (&iOldChangeFlags) FormChangeMask();
 }
 
 // @fnv 0x00864610
@@ -82,7 +83,7 @@ struct Dummy864490
 FormLoadContext* __fastcall BGSSaveLoadFormHeader_BGSSaveLoadFormHeader(FormLoadContext* apObject)
 {
     reinterpret_cast<Dummy84eaf0*>(apObject)->ClearNumericIDIndex();
-    reinterpret_cast<FormChangeMask*>(reinterpret_cast<char*>(apObject) + 3)->FormChangeMask::FormChangeMask();
+    ::new (reinterpret_cast<char*>(apObject) + 3) FormChangeMask();
     reinterpret_cast<Dummy864490*>(reinterpret_cast<char*>(apObject) + 7)->MOVABLE_STATIC_DATA_MOVABLE_STATIC_DATA();
     *(reinterpret_cast<unsigned char*>(apObject) + 8) = 0;
     return apObject;

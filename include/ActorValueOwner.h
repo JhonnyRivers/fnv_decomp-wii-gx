@@ -1,9 +1,6 @@
 #pragma once
 
-namespace ActorValue
-{
-    enum Index;
-}
+#include "ActorValue.h"
 
 class Actor;
 class TESForm;

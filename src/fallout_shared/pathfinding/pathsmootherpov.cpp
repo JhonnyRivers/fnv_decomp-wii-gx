@@ -1,6 +1,7 @@
 #include "../../../include/PathingGraphNode.h"
 #include "../../../include/NavMeshTriangle.h"
 // fallout_shared/pathfinding/pathsmootherpov.cpp: PathSmootherPOVSearch and pathfinding helpers (63 functions)
+// Codex: authored Wii compatibility fixes for this translation unit.
 
 #include "../../../include/BSSimpleArray.h"
 #include "../../../include/NavMeshEdgeData.h"
@@ -41,6 +42,16 @@ class CircularArc;
 template <class N, class L> class AStarNode;
 typedef AStarNode<PathSmootherPOVAvoidanceNode, NavMeshEdgeSegment> POVNode;
 
+// Codex: declare these specializations before inline uses instantiate the generic array methods.
+template <> NavMeshEdgeSegment& BSSimpleArray<NavMeshEdgeSegment>::GetBufferElementAddress(unsigned int);
+template <> const NavMeshTriangleReference&
+BSSimpleArray<NavMeshTriangleReference>::GetIndexedValue_006b3160(unsigned int) const;
+template <> const NavMeshTriangleReference& BSSimpleArray<NavMeshTriangleReference>::GetFirstElement() const;
+template <> const NavMeshTriangleReference& BSSimpleArray<NavMeshTriangleReference>::GetLastElement() const;
+template <> BSSimpleArray<PathSmootherPOVPoint*>::~BSSimpleArray();
+template <> BSSimpleArray<PathSmootherPOVAvoidanceNode>::~BSSimpleArray();
+template <> BSSimpleArray<NavMeshEdgeSegment>::~BSSimpleArray();
+
 
 
 // Scalar, pointer-aligned backing avoids treating shared padding arrays as GS buffers.
@@ -54,9 +65,7 @@ template <> struct ScalarStackStorage<sizeof(void*)>
     void* head;
 };
 
-namespace std {
-float abs(float);
-}
+// Codex: rely on the existing standard <cmath> overload on Wii.
 float sqrt_004019b0(float);
 void BSClamp_float(float&, float, float);
 
@@ -413,8 +422,7 @@ bool PathSmootherPOVSearch::SmoothPath(PathingRequest* apRequest,
             if (Nodes.GetLastEdge().m_pAvoidNode->eType == 0 || Nodes.GetLastEdge().m_pAvoidNode->eType == 1)
             {
                 ScalarStackStorage<sizeof(NavMeshEdgeData)> EdgeStorage;
-                reinterpret_cast<NavMeshEdgeData*>(&EdgeStorage)->NavMeshEdgeData::NavMeshEdgeData(
-                    Nodes.GetLastEdge().m_pAvoidNode->MeshEdgeRecord);
+                ::new (&EdgeStorage) NavMeshEdgeData(Nodes.GetLastEdge().m_pAvoidNode->MeshEdgeRecord);
                 ScalarStackStorage<sizeof(NavMeshTriangleEdgeReference)> linkStorage;
                 link.m_pLocationNavMesh = (*reinterpret_cast<NavMeshEdgeData*>(&EdgeStorage)).m_pLocationNavMesh;
                 link.m_usTriangleIdentifier = (*reinterpret_cast<NavMeshEdgeData*>(&EdgeStorage)).m_usTriangleID;
@@ -431,7 +439,7 @@ bool PathSmootherPOVSearch::SmoothPath(PathingRequest* apRequest,
             void* door = (void*)aTriSolution.GetIndexedValue_006b3160(i)
                              .m_pLocationNavMesh->GetClosedDoorInfo(aTriSolution.GetIndexedValue_006b3160(i).m_usTriangleIdentifier)
                              ->DoorFormID;
-            reinterpret_cast<BSSimpleArray<void*>*>(&pSolution->unk30)->Add(door);
+            reinterpret_cast<BSSimpleArray<void*>*>(reinterpret_cast<char*>(pSolution) + 0x30)->Add(door);
         }
     }
     for (unsigned int i = 0; i < allPOVs.GetSize(); ++i)
@@ -574,7 +582,7 @@ void PathSmootherPOVSearch::AddNavMeshEdgeRecord(NavMesh* mesh, unsigned short t
     pathDirection.ComputeMagnitude();
     NiPoint3 CurrentLoc = start;
     ScalarStackStorage<sizeof(NavMeshEdgeData)> currentEdgeStorage;
-    reinterpret_cast<NavMeshEdgeData*>(&currentEdgeStorage)->NavMeshEdgeData::NavMeshEdgeData(mesh, triangle, -1);
+    ::new (&currentEdgeStorage) NavMeshEdgeData(mesh, triangle, -1);
     int iterations = 0;
     while (iterations < 1000)
     {
@@ -588,9 +596,9 @@ void PathSmootherPOVSearch::AddNavMeshEdgeRecord(NavMesh* mesh, unsigned short t
         else
         {
             ScalarStackStorage<sizeof(NavMeshEdgeData)> exitStorage;
-            reinterpret_cast<NavMeshEdgeData*>(&exitStorage)->NavMeshEdgeData::NavMeshEdgeData(currentEdge.m_pLocationNavMesh, currentEdge.m_usTriangleID, index);
+            ::new (&exitStorage) NavMeshEdgeData(currentEdge.m_pLocationNavMesh, currentEdge.m_usTriangleID, index);
             ScalarStackStorage<sizeof(NavMeshEdgeData)> entryStorage;
-            reinterpret_cast<NavMeshEdgeData*>(&entryStorage)->NavMeshEdgeData::NavMeshEdgeData();
+            ::new (&entryStorage) NavMeshEdgeData();
             bool connected = exit.m_pLocationNavMesh->MatchNavMesh(exit, entry);
             if (connected)
             {
@@ -1055,7 +1063,7 @@ void* __fastcall Object_InitializePathingFields(char* pObject)
     *(int*)pObject = -1;
     *(NiPoint3*)(pObject + 4) = NiPoint3::ZERO;
     *(float*)(pObject + 0x10) = 0.0f;
-    ((NiBound*)(pObject + 0x14))->NiBound::NiBound();
+    ::new (pObject + 0x14) NiBound();
     ((AvoidSphere*)(pObject + 0x20))->FUN_006815c0();
     ((AvoidSphere*)(pObject + 0x2c))->FUN_006815c0();
     *(float*)(pObject + 0x38) = 1.0f;

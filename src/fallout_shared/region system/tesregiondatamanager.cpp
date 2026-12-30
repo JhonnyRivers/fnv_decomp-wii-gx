@@ -24,7 +24,7 @@ class TESRegionGrassObjectList;
 class WeatherEntry;
 class TESTexture;
 
-enum REGION_DATA_ID
+enum REGION_DATA_ID : int
 {
     REGION_DATA_ID_REGION_DATA_NONE = 0,
     REGION_DATA_ID_REGION_DATA_GENERAL_ID = 1,
