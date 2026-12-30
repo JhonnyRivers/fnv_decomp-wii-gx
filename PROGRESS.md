@@ -22,17 +22,23 @@ Legenda obrigatória:
     - GDB Stub: `tools/gdb_verify.py --elf build/fnv_wii.elf --port 2159` (com `EnableDebugging = True`, `CPUCore = 0`, `-d`) → `exit 0`, `GDB_VERIFY_OK`: stop inicial em `0x80003f00 (__app_start)`, breakpoint em `0x800045a8 (fnv_wii_m0_heartbeat @ main_wii.cpp:26)`, `LR=0x800043f0 (main @ main_wii.cpp:141)`.
     - Handoff: [docs/handoffs/2026-12-29-m0-bootstrap.md](docs/handoffs/2026-12-29-m0-bootstrap.md).
 
-- `[ ]` **M1 — Adaptação de Compilação C++ / Endianness / Convenções MSVC**
+- `[!]` **M1 — Adaptação de Compilação C++ / Endianness / Convenções MSVC** (`@opencode/*` + `freellmapi/*`, branch `feat/m1-msvc-endian`, worktree `.worktrees/m1-msvc-endian`, 2026-12-29)
   - Escopo: macros de neutralização MSVC (`__thiscall`, `__fastcall`, `__stdcall`, `__declspec`, `__forceinline`), fallbacks portáveis para intrinsics x86/SSE/x87, auditoria e ADR de *byte-swap* big-endian (`.esm/.bsa/.nif/.kf/.dds` e saves).
   - Critério de DONE: módulos core do jogo e Gamebryo compilam sem erros para PowerPC EABI.
+  - Concluído em branch: `ADR-0003-endianness-byteswap-strategy.md`, `msvc_compat.h`, `endian_wii.h`, `x86_intrinsics_compat.h`, `test_compat.cpp` (`rc=0`, sem warnings).
+  - Bloqueio/Pendente: renomear `main`→`fnv_wii_m1_compat_selftest` em `test_compat.cpp`, integrar no `Makefile.wii` e testar no Dolphin + probe contra `src/bscore/`. Pausado por `FreeUsageLimitError` (OpenCode, `retryAfterMs=4169000` ~69 min) e `429/502` em `freellmapi`.
 
-- `[ ]` **M2 — Camada PAL Base (`PAL_OS`, `PAL_Memory`, `PAL_FS`)**
+- `[!]` **M2 — Camada PAL Base (`PAL_OS`, `PAL_Memory`, `PAL_FS`)** (`@opencode/*`, branch `feat/m2-pal-base`, worktree `.worktrees/m2-pal-base`, 2026-12-29)
   - Escopo: `PAL_OS` sobre Tuxedo (`libogc` 3.x), `PAL_Memory` estilo NVHR separando MEM1/MEM2 com telemetria e modo debug expandido, `PAL_FS` POSIX/`libfat`/`libdvm` para HDD USB 2.0 (IOS58).
   - Critério de DONE: teste automatizado lê/faz parse de `.esm`/`.bsa` de teste no Dolphin e imprime métricas de memória sem leaks/crashes.
+  - Concluído em branch: `ADR-0004-pal-memory-and-fs.md`, `pal_os.h`, `pal_os.c` (`rc=0`, 15 símbolos `pal_*` verificados via `nm`), `pal_memory.h`, `pal_fs.h`.
+  - Bloqueio/Pendente: faltam `pal_memory.c`, `pal_fs.c` e `test_pal_base.c` (dois stubs de 850B foram descartados pelo coordenador). Pausado por `FreeUsageLimitError` (OpenCode ~69 min) e `429/502` em `freellmapi`.
 
-- `[ ]` **M3 — `PAL_Math` (Otimizada para Broadway)**
+- `[!]` **M3 — `PAL_Math` (Otimizada para Broadway)** (`@opencode/*`, branch `feat/m3-pal-math`, worktree `.worktrees/m3-pal-math`, 2026-12-29)
   - Escopo: API base em C `-O3`; Paired Singles para matrizes 4×4 (2.29x), FP em lote (1.64x) e Vec4 FMA (1.21x); Assembly seletivo para transformações 3D em lote (1.15x).
   - Critério de DONE: testes unitários no Dolphin confirmam equivalência numérica e benchmark reproduz ganhos sobre C `-O2`.
+  - Concluído em branch: `pal_math.h` (`rc=0`).
+  - Bloqueio/Pendente: faltam `pal_math_c.c`, `pal_math_ps.c`, `pal_math_asm.S` e `test_pal_math.c`. Pausado por `FreeUsageLimitError` (OpenCode ~69 min) e `429/502` em `freellmapi`.
 
 - `[ ]` **M4 — Renderizador Mínimo `NiDX9` → GX/TEV (480p, 4:3 e 16:9)**
   - Escopo: backend GX nativo; remoção de shaders HLSL e bump/glow/cubemaps (`_n.dds`, `_g.dds`); TEV 1–4 estágios (difusa + iluminação por vértice + névoa); 480p, 4:3 e 16:9 via `CONF_GetAspectRatio()`.
