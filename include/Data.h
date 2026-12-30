@@ -1,9 +1,8 @@
 #pragma once
 
-namespace ActorValue
-{
-    enum Index;
-}
+// Wii/GCC portability adaptation by @codex, 2026-12-30: use the canonical
+// enumerator definition so the compiler selects the same underlying type.
+#include "ActorValue.h"
 
 class List;
 class Ref;

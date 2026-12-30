@@ -2,6 +2,13 @@
 
 #include "layout_support.h"
 #include "../../../../include/NiFixedString.h"
+#include "../../../../include/NiTFixedStringMap.h"
+class NiGlobalConstantEntry;
+// Wii/GCC portability adaptation by @codex, 2026-12-30: declare the destructor
+// specializations before NiShaderFactory instantiates the member map type.
+template <> NiTFixedStringMap<NiGlobalConstantEntry*>::~NiTFixedStringMap();
+template <> NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString, NiGlobalConstantEntry*> >,
+                                   NiGlobalConstantEntry*>::~NiTFixedStringMapBase();
 #include "../../../../include/NiShaderFactory.h"
 #include "../../../../include/NiD3DShaderProgram.h"
 #include "../../../../include/NiGPUProgram.h"

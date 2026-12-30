@@ -14,8 +14,13 @@
 
 typedef long LONG;
 
-
+#if defined(GEKKO)
+// Wii portability adapter authored by @codex, 2026-12-30. Use the project GCC
+// atomic implementation instead of redeclaring the Windows import with C linkage.
+#include "fnv_interlocked_compat.h"
+#else
 extern "C" __declspec(dllimport) LONG __stdcall InterlockedDecrement(LONG volatile* lpAddend);
+#endif
 
 extern NiFixedString EmptyFS;
 

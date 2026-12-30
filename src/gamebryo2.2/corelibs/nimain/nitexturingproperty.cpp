@@ -2044,8 +2044,8 @@ int __cdecl Ret0()
 // vtable before the pointer clears, flag read between the two pointer
 // clears) and keeps the flag read from folding into the zero store.
 
+#if !defined(GEKKO)
 extern "C" void _ReadWriteBarrier();
-
 const void* DAT_0109c4c4[];
 
 class FUN_00a69dd0_cls
@@ -2072,6 +2072,11 @@ FUN_00a69dd0_cls::FUN_00a69dd0_cls() : m_usFlags(0)
     m_pTextureTransform = 0;
     m_usFlags = (unsigned short)((flags & ~0x0eff) | 0x3100);
 }
+#else
+// @codex 2026-12-30: the reconstructed helper duplicates NiTexturingProperty::Map's
+// constructor with a PC-only vtable address. Wii uses the canonical Map constructor
+// and compiler-generated vtable; no code references this helper outside this unit.
+#endif
 
 struct TexturingMapUpdate
 {

@@ -1427,18 +1427,20 @@ struct FUN_00a8c190 : ReaderStorage
 {
     __declspec(nothrow) FUN_00a8c190() throw();
 };
+// Wii GCC portability adaptation by @codex, 2026-12-30.
 template <class TAlloc, class T> __forceinline void NiTPointerListBase<TAlloc, T>::AddHead(const T& reader)
 {
-    NiTListItem<T>* node = static_cast<NiTListItem<T>*>(reinterpret_cast<NodePoolView*>(&m_kItemCount)->AddHead());
+    // GCC requires explicit dependent-base qualification for this template body.
+    NiTListItem<T>* node = static_cast<NiTListItem<T>*>(reinterpret_cast<NodePoolView*>(&this->m_kItemCount)->AddHead());
     node->m_element = reader;
     node->m_pkPrev = 0;
-    node->m_pkNext = m_pkHead;
-    if (m_pkHead)
-        m_pkHead->m_pkPrev = node;
+    node->m_pkNext = this->m_pkHead;
+    if (this->m_pkHead)
+        this->m_pkHead->m_pkPrev = node;
     else
-        m_pkTail = node;
-    ++m_kItemCount.m_uiCount;
-    m_pkHead = node;
+        this->m_pkTail = node;
+    ++this->m_kItemCount.m_uiCount;
+    this->m_pkHead = node;
 }
 
 void __fastcall InitializeConverterBase(void*) throw();

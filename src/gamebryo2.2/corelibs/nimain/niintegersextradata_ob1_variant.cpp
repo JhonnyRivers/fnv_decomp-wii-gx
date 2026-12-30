@@ -450,9 +450,18 @@ void FUN_00c54b70_cls::AllocateStorage_00c54850(unsigned int uiMaxSize)
     unsigned short i;
     if (uiMaxSize < m_0a)
     {
+#if defined(GEKKO)
+        // Wii GCC portability adaptation by @codex, 2026-12-30: this recovered
+        // non-const comparison operator cannot bind a temporary on PowerPC GCC.
+        NiIntStreamEntryC kZero(0);
+#endif
         for (i = (unsigned short)uiMaxSize; i < m_0a; i++)
         {
+#if defined(GEKKO)
+            if (((NiIntStreamEntryC*)unk00[1])[i] != kZero)
+#else
             if (((NiIntStreamEntryC*)unk00[1])[i] != NiIntStreamEntryC(0))
+#endif
             {
                 ((NiIntStreamEntryC*)unk00[1])[i] = NiIntStreamEntryC(0);
                 unk0c--;
