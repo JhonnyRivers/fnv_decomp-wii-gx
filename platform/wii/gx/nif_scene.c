@@ -159,13 +159,12 @@ int pal_nif_scene_read(PalFile* file, const PalNifIndex* index, PalNifScene* sce
     return 0;
 }
 
-/* The optimized Broadway build stalls in this routine with multiple instances. */
+/* O0 avoids the observed stall with multiple instances on Broadway.
+ * The optimized build's stall remains under investigation. */
 __attribute__((optimize("O0"))) int pal_nif_scene_draw(const PalNifScene* scene, PalGxMtx view) {
-    if (!scene || !scene->count) return -1;
-    const PalNifInstance* instance = scene->instances;
-    const PalNifInstance* end = instance + scene->count;
-#pragma GCC unroll 1
-    for (; instance != end; ++instance) {
+    if (!scene || !scene->count || !scene->instances) return -1;
+    for (size_t i = 0; i < scene->count; ++i) {
+        const PalNifInstance* instance = &scene->instances[i];
         PalGxMtx model_view __attribute__((aligned(32)));
         guMtxConcat(view, instance->world, model_view);
         for (size_t offset = 0; offset < instance->mesh.index_count; offset += 65535) {

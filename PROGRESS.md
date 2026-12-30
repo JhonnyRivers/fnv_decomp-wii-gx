@@ -66,7 +66,8 @@ Legenda obrigatória:
   - Evidência: `tools/test_dolphin_gx.ps1` em expanded e retail → `GX_EFB_PIXELS_OK` com geometria sintética `NiPoint3`. Logs em `build/wii/gx-expanded.log` e `gx-retail.log`.
   - Codex adicionou leitura de índice NIF e de geometria estática, além de travessia de `NiNode`/`BSFadeNode` e `NiTriShape` com transformações hierárquicas. A cena sintética em FAT16 passou no Dolphin expanded com `NIF_INDEX_FIXTURE_OK` e `GX_EFB_PIXELS_OK` em `build/wii/scene-graph-gx.log`.
   - Pendente: carregar e renderizar geometria real do jogo, integrar a cena e validar 4:3 e 16:9 com captura.
-  - Codex adicionou leitura de NiTriStrips e conversão de texturas DDS DXT1/3/5 para formatos GX. A validação de múltiplas referências ainda requer confirmação de pixels e frames no Dolphin.
+  - Codex adicionou leitura de NiTriStrips e conversão de texturas DDS DXT1/3/5 para formatos GX. `tools/test_dolphin_world.ps1` passou nos perfis expanded e retail com duas referências sintéticas, `GX_EFB_PIXELS_OK center=0,38,0 corner=18,24,32` e `FRAMES_10_OK`. Logs em `build/wii/world-test-expanded.log` e `world-test-retail.log`.
+  - O teste habilita acesso EFB e cópias imediatas no perfil isolado do Dolphin. A rotina de desenho de cena usa temporariamente `O0` para evitar uma parada observada com otimização. A geometria real do jogo continua pendente de validação.
 
 - `[~]` **M5 — Subsistema de Áudio e Controles Completos da Wii** (`@codex`, branch `main`, 2026-12-30)
   - Escopo: `PAL_Audio` sobre `aesndlib` (DSP-ADPCM, até 32 vozes); `PAL_Input` com hot-plug para Wii Remote + Nunchuk (IR), MotionPlus, Classic Controller / Pro, GameCube (`PAD`) e Wii Remote horizontal.

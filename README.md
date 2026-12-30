@@ -38,6 +38,18 @@ Para verificar os marcadores de um log já gerado
 powershell -ExecutionPolicy Bypass -File tools/check_wii_log.ps1 -Log build/wii/osreport.log
 ```
 
+Para validar a cena sintética e a leitura de pixels GX no Dolphin, compile com
+`make -B -f Makefile.wii DEV_SD=1` e execute
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/test_dolphin_world.ps1 -Profile expanded
+powershell -ExecutionPolicy Bypass -File tools/test_dolphin_world.ps1 -Profile retail
+```
+
+Os testes usam um perfil isolado com acesso EFB e cópias imediatas habilitados.
+Sem essa configuração, a leitura de pixels pode retornar zeros no Dolphin.
+Para voltar ao build normal, execute `make -B -f Makefile.wii`.
+
 A sondagem de M1 compila cada unidade de `src/bscore` separadamente. Ela retorna código 1 enquanto houver falhas e grava os resultados em `build/wii/bscore-probe/`.
 
 ```powershell
