@@ -1,3 +1,6 @@
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "NiRefObject_inline.h"
 
 #include "../../../../include/NiBinaryStream.h"
@@ -225,7 +228,11 @@ NiPSysSpawnModifier* __fastcall CloneSpawnModifier(NiPSysSpawnModifier* modifier
     NiPSysSpawnModifier* pkNew = (NiPSysSpawnModifier*)Object_DispatchCommandFour(0x34);
     if (pkNew != 0)
     {
+#if defined(GEKKO)
+        new (pkNew) NiPSysModifier();
+#else
         pkNew->NiPSysModifier::NiPSysModifier();
+#endif
         pkNew->m_fPercentageSpawned = 1.0f;
         pkNew->m_fSpawnSpeedChaos = 0.0f;
         pkNew->m_fSpawnDirChaos = 0.0f;

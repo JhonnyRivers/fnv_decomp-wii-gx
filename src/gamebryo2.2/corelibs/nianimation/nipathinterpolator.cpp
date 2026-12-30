@@ -1041,8 +1041,11 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
                 }
             }
             transform.SetCol(0, (const NiPoint3&)vPosition);
-            transform.SetCol(1, (const NiPoint3&)-vTangent);
-            transform.SetCol(2, (const NiPoint3&)-normal);
+            // Codex: materialize vector negations before aliasing their shared NiPoint3 layout.
+            FV3 negativeTangent = -vTangent;
+            FV3 negativeNormal = -normal;
+            transform.SetCol(1, reinterpret_cast<const NiPoint3&>(negativeTangent));
+            transform.SetCol(2, reinterpret_cast<const NiPoint3&>(negativeNormal));
         }
         else
         {
@@ -1064,9 +1067,11 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
         {
             FV3 vCol;
             static_cast<const NiMatrix3&>(transform).GetCol(0, (NiPoint3&)vCol);
-            transform.SetCol(0, (const NiPoint3&)-vCol);
+            FV3 negativeColumn = -vCol;
+            transform.SetCol(0, reinterpret_cast<const NiPoint3&>(negativeColumn));
             static_cast<const NiMatrix3&>(transform).GetCol(1, (NiPoint3&)vCol);
-            transform.SetCol(1, (const NiPoint3&)-vCol);
+            negativeColumn = -vCol;
+            transform.SetCol(1, reinterpret_cast<const NiPoint3&>(negativeColumn));
         }
         FV3 vOld;
         switch (m_sFollowAxis)
@@ -1075,7 +1080,8 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
             FV3 vCol;
             static_cast<const NiMatrix3&>(transform).GetCol(0, (NiPoint3&)vOld);
             static_cast<const NiMatrix3&>(transform).GetCol(1, (NiPoint3&)vCol);
-            transform.SetCol(0, (const NiPoint3&)-vCol);
+            FV3 negativeColumn = -vCol;
+            transform.SetCol(0, reinterpret_cast<const NiPoint3&>(negativeColumn));
             transform.SetCol(1, (const NiPoint3&)vOld);
             break;
         }
@@ -1083,7 +1089,8 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
             FV3 vCol;
             static_cast<const NiMatrix3&>(transform).GetCol(0, (NiPoint3&)vOld);
             static_cast<const NiMatrix3&>(transform).GetCol(2, (NiPoint3&)vCol);
-            transform.SetCol(0, (const NiPoint3&)-vCol);
+            FV3 negativeColumn = -vCol;
+            transform.SetCol(0, reinterpret_cast<const NiPoint3&>(negativeColumn));
             transform.SetCol(2, (const NiPoint3&)vOld);
             break;
         }

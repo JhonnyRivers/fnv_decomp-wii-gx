@@ -1,5 +1,13 @@
 // gamebryo2.2/corelibs/niparticle/nipsysemitterctlr.cpp: particle emitter controllers (39 functions)
 
+#if defined(GEKKO)
+#include <new>
+#endif
+
+#if defined(GEKKO)
+#include <new>
+#endif
+
 #include "NiObject.h"
 #include "NiRefObject_inline.h"
 #include "../../../../include/NiBoolInterpController.h"
@@ -1083,10 +1091,26 @@ inline NiPSysEmitterCtlr* __fastcall ConstructEmitterCtlr(NiPSysEmitterCtlr* con
 {
     ConstructModifierCtlr(controller);
     *(void**)controller = &kVtbl_NiPSysEmitterCtlr;
+#if defined(GEKKO)
+    new (&controller->m_spEmitterActiveInterpolator) NiPointer<NiInterpolator>();
+#else
+#if defined(GEKKO)
+    new (&controller->m_spEmitterActiveInterpolator) NiPointer<NiInterpolator>();
+#else
     controller->m_spEmitterActiveInterpolator.NiPointer<NiInterpolator>::NiPointer();
+#endif
+#endif
     controller->m_fLastScaledTime = kNegInfinity;
     controller->m_bLastActive = false;
+#if defined(GEKKO)
+    new (&controller->m_kParticleAges) ParticleAgeSet();
+#else
+#if defined(GEKKO)
+    new (&controller->m_kParticleAges) ParticleAgeSet();
+#else
     reinterpret_cast<ParticleAgeSet*>(&controller->m_kParticleAges)->ParticleAgeSet::ParticleAgeSet();
+#endif
+#endif
     return controller;
 }
 

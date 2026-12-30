@@ -35,9 +35,8 @@ class TESQuest;
 class TESTopic;
 class WeatherCell;
 
-enum ACTION_FLAGS;
-
 // Player action uses the shared global enum; process methods use _AnimationAction::Action.
+#include "ACTION_FLAGS.h"
 #include "ANIMATION_ACTION.h"
 
 // pdb: class PlayerCharacter, size 0xe4c (here 0xe50), bases: Character, 203 members
@@ -72,6 +71,17 @@ public:
     float m_afScriptModifiers[77];                         // 0x378
     float ActorValueState;                                 // 0x4AC
     float ActorValueData[77];                              // 0x4B0
+#if defined(GEKKO)
+    // Codex: preserve active save/runtime fields without a non-trivial list union.
+    BSSimpleList<BGSNote*> notes;                  // 0x5E4
+    unsigned char unk5EC[0xD];
+    bool regionSoundsEnabled;                     // 0x5F9
+    unsigned char unk5FA[0xA];
+    TESObjectREFR* lastExteriorDoor;                // 0x604
+    unsigned char unk608[0x42];
+    bool previousThirdPerson;                     // 0x64A
+    unsigned char unk64B;
+#else
     union
     {
         unsigned int layoutPadding5E4[26];
@@ -87,6 +97,7 @@ public:
             unsigned char unk64B;
         };
     };
+#endif
     union
     {
         bool bThirdPerson;                                // 0x64C
@@ -98,6 +109,13 @@ public:
     unsigned char m_ucValueAt680;                          // 0x680
     unsigned char layoutPadding681;
     unsigned short layoutPadding682;
+#if defined(GEKKO)
+    // Codex: retain the active first-person node pointer without a non-trivial union.
+    unsigned char unk684[0xC];
+    Animation* p1stPersonAnimation;                // 0x690
+    NiPointer<NiNode> firstPersonNode;             // 0x694
+    unsigned char unk698[0x20];
+#else
     union
     {
         unsigned int layoutPadding684[13];
@@ -109,8 +127,17 @@ public:
             unsigned char unk698[0x20];
         };
     };
+#endif
     TESQuest* m_pCurrentQuest;                             // 0x6B8
     BSSimpleList<BGSQuestObjective*> m_kObjectiveList;      // 0x6BC
+#if defined(GEKKO)
+    // Codex: retain the active region list at +0x774 without a non-trivial union.
+    unsigned char unk6C4[0xB0];
+    BSSimpleList<RegionSound*> regionSounds;       // 0x774
+    unsigned char unk77C[0x1C];
+    bool underAIControl;                          // 0x798
+    unsigned char unk799[0x1F];
+#else
     union
     {
         unsigned int layoutPadding6C4[61];
@@ -123,6 +150,7 @@ public:
             unsigned char unk799[0x1F];
         };
     };
+#endif
     unsigned char m_ucByteAtOffset7B8;                     // 0x7B8
     unsigned char layoutPadding7B9;
     unsigned short layoutPadding7BA;

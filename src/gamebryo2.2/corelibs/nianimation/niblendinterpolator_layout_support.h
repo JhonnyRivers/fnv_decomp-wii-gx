@@ -7,7 +7,9 @@
 #define FNV_JOIN_IMPL(a, b) a##b
 #define FNV_JOIN(a, b) FNV_JOIN_IMPL(a, b)
 #define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : -1]
-#ifdef _MSC_VER
+#if defined(FNV_INTERLOCKED_COMPAT_IMPLEMENTED)
+// Codex: the shared Wii compatibility header already supplies these atomics.
+#elif defined(_MSC_VER)
 #define FNV_ALIGN(n) __declspec(align(n))
 #define FNV_FORCEINLINE __forceinline
 typedef __int64 FNVInt64;
@@ -333,6 +335,7 @@ FNV_STATIC_ASSERT(sizeof(FNVSimpleArray) == 16);
 #line 310
 FNV_STATIC_ASSERT(offsetof(FNVSimpleArray, pBuffer) == 4);
 FNV_STATIC_ASSERT(offsetof(FNVSimpleArray, iSize) == 8);
+#if !defined(GEKKO)
 #ifdef _MSC_VER
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -345,6 +348,7 @@ FNV_FORCEINLINE long InterlockedIncrement(volatile long* value)
 {
     return __sync_add_and_fetch(value, 1);
 }
+#endif
 #endif
 #include "../../../../include/NiTPointerAllocator.h"
 #include "../../../../include/NiTListItem.h"

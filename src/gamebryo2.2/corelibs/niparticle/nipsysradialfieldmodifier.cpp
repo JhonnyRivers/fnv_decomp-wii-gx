@@ -1,4 +1,7 @@
 #include <string.h>
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "../../../../include/NiAVObject.h"
 #include "../../../../include/NiPSysData.h"
 #include "../../../../include/NiPSysPositionModifier.h"
@@ -64,7 +67,11 @@ extern int DAT_010c0b5c;
 // pdb params: pcName, pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance, fMaxDistance
 NiPSysFieldModifier* __fastcall ConstructFieldModifier(NiPSysFieldModifier* modifier)
 {
+#if defined(GEKKO)
+    new (reinterpret_cast<NiPSysPositionModifier*>(modifier)) NiPSysPositionModifier();
+#else
     reinterpret_cast<NiPSysPositionModifier*>(modifier)->NiPSysPositionModifier::NiPSysPositionModifier();
+#endif
     modifier->m_pkFieldObj = 0;
     modifier->m_fMagnitude = 0.0f;
     modifier->m_fAttenuation = 0.0f;

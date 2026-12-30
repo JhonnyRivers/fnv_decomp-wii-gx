@@ -620,7 +620,9 @@ void AirField::NiPSysDragModifier_Update(float fTime, const AirParticles* pkData
     transform.FUN_004b4880(inverse);
     inverse.FUN_0062c250(&transform, fieldWorld);
     AirVector axis;
-    axis = (const AirVector&)((Mat3*)&transform)->FUN_004b4500(*(NiPoint3*)&direction);
+    // Codex: materialize the matrix result before viewing its shared vector layout.
+    NiPoint3 rotatedDirection = ((Mat3*)&transform)->FUN_004b4500(*(NiPoint3*)&direction);
+    axis = reinterpret_cast<const AirVector&>(rotatedDirection);
     axis.Unitize_004a0c10();
     float axisSquared = axis.SquaredLength();
     float range = farDistance - nearDistance;

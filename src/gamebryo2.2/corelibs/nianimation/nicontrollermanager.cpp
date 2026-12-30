@@ -395,15 +395,15 @@ __declspec(nothrow) void SequenceMapBase::RemoveAll();
 template <class TAlloc, class TKEY, class TVAL>
 inline NiTMapBase<TAlloc, TKEY, TVAL>::~NiTMapBase()
 {
-    RemoveAll();
-    _NiFreeAlias(m_ppkHashTable);
+    this->RemoveAll();
+    _NiFreeAlias(this->m_ppkHashTable);
 }
 
 // @fnv 0x00a2e510 (scalar deleting destructor)
 template <class TKEY, class TVAL>
 inline NiTPointerMap<TKEY, TVAL>::~NiTPointerMap()
 {
-    RemoveAll();
+    this->RemoveAll();
 }
 
 // @fnv 0x00a2e460
@@ -411,11 +411,11 @@ inline NiTPointerMap<TKEY, TVAL>::~NiTPointerMap()
 template <class TPARENT, class TVAL>
 __declspec(noinline) NiTStringTemplateMap<TPARENT, TVAL>::~NiTStringTemplateMap()
 {
-    if (m_bCopy != 0)
+    if (this->m_bCopy != 0)
     {
-        for (unsigned int i = 0; i < m_uiHashSize; i++)
+        for (unsigned int i = 0; i < this->m_uiHashSize; i++)
         {
-            NiTMapItem<const char*, TVAL>* node = m_ppkHashTable[i];
+            NiTMapItem<const char*, TVAL>* node = this->m_ppkHashTable[i];
             while (node != 0)
             {
                 NiTMapItem<const char*, TVAL>* cur = node;
@@ -1421,6 +1421,10 @@ inline void ReleaseSequenceReference(NiRefObject* object)
     if (InterlockedDecrement((volatile long*)&object->m_uiRefCount) == 0)
         object->DeleteThis();
 }
+// Codex: declare this specialization before AddFirstEmpty instantiates SetAt.
+template <>
+void NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence> > >::SetAt(
+    unsigned int index, const NiPointer<NiControllerSequence>& value);
 template <class T> __declspec(nothrow) inline NiPointer<T>::NiPointer(T* pkNew) : m_pObject(pkNew)
 {
     if (m_pObject)

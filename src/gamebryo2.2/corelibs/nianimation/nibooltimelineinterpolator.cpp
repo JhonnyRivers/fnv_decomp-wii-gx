@@ -1,3 +1,6 @@
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiBoolInterpController.h"
 #include "../../../../include/NiBoolData.h"
@@ -92,7 +95,11 @@ void* NiBoolInterpolator_CreateObject()
     void* p = BSFadeNode::operator new(0x18);
     if (p)
     {
+#if defined(GEKKO)
+        // Codex: NiKeyBasedInterpolator's matched default constructor is empty.
+#else
         static_cast<NiKeyBasedInterpolator*>(p)->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
+#endif
         *(unsigned int*)p = (unsigned int)&DAT_0109a0b4;
         *(unsigned char*)((char*)p + 0xc) = DAT_0109a914;
         *(unsigned int*)((char*)p + 0x10) = 0;

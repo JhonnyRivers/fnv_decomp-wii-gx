@@ -12,7 +12,8 @@
 class TESQuest;
 class BGSSaveFormBuffer;
 
-enum CHALLENGE_TYPE;
+// Codex: fixed-width enum forward declaration for the Wii GCC ABI.
+enum CHALLENGE_TYPE : int;
 
 class TESChallenge : public TESForm,
                      public TESFullName,

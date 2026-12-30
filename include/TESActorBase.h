@@ -19,7 +19,8 @@ class BGSBodyPartData;
 class BGSLoadFormBuffer;
 class TESClass;
 class TESCombatStyle;
-enum SEX;
+// Codex: fixed-width enum forward declaration for the Wii GCC ABI.
+enum SEX : int;
 
 class __declspec(novtable) TESActorBase : public TESBoundAnimObject,
                      public TESActorBaseData,

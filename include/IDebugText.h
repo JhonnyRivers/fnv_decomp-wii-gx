@@ -1,7 +1,8 @@
 #pragma once
 
-enum DEBUGTEXT_LOCATION;
-enum DEBUGTEXT_JUSTIFY;
+// Codex: fixed-width enum forward declarations required by GCC.
+enum DEBUGTEXT_LOCATION : int;
+enum DEBUGTEXT_JUSTIFY : int;
 
 // pdb: class IDebugText, size 0x4, 0 members
 class IDebugText

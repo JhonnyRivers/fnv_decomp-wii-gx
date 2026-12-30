@@ -1,6 +1,6 @@
 #pragma once
 
-enum SEX
+enum SEX : int
 {
     SEX_SEX_NONE = -1,
     SEX_SEX_MALE = 0,

@@ -1,5 +1,9 @@
 // gamebryo2.2/corelibs/nianimation/nicolorinterpolator.cpp: NiColorInterpolator (17 functions)
 
+#if defined(GEKKO)
+inline void* __cdecl operator new(unsigned int, void*);
+#endif
+
 #include "../../../../include/NiColorData.h"
 #include "../../../../include/NiColorInterpolator.h"
 #include "../../../../include/NiInterpolator.h"
@@ -110,7 +114,11 @@ extern int DAT_011a943c;
 // pdb params: pkColorData
 NiColorInterpolator* __fastcall NiColorInterpolatorConstructor(NiColorInterpolator* pThis, int, void* pkColorData)
 {
+#if defined(GEKKO)
+    // Codex: matched NiKeyBasedInterpolator default constructor has an empty body.
+#else
     reinterpret_cast<NiKeyBasedInterpolator*>(pThis)->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
+#endif
     *reinterpret_cast<int**>(pThis) = &DAT_01096e14;
     *reinterpret_cast<NiColorA*>(reinterpret_cast<char*>(pThis) + 0x0c) = DAT_011a9430;
     *reinterpret_cast<void**>(reinterpret_cast<char*>(pThis) + 0x1c) = pkColorData;
@@ -187,7 +195,11 @@ NiColorInterpolator* NiColorInterpolator_CreateObject()
     NiColorInterpolator* p = (NiColorInterpolator*)NiColorInterpolator::operator new(0x24);
     if (p)
     {
+#if defined(GEKKO)
+        // Codex: matched NiKeyBasedInterpolator default constructor has an empty body.
+#else
         p->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
+#endif
         *(unsigned int*)p = (unsigned int)&DAT_01096e14;
         *(unsigned int*)((char*)p + 0xc) = *(unsigned int*)&DAT_011a9430;
         *(unsigned int*)((char*)p + 0x10) = DAT_011a9434;
@@ -240,7 +252,11 @@ bool NiColorInterpolator::RegisterStreamables(NiStream& kStream)
 NiColorInterpolator* __fastcall ConstructColorValue(NiColorInterpolator* pThis, int,
     unsigned int r, unsigned int g, unsigned int b, unsigned int a)
 {
+#if defined(GEKKO)
+    // Codex: matched NiKeyBasedInterpolator default constructor has an empty body.
+#else
     pThis->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
+#endif
     *(volatile unsigned int*)&pThis->m_kColorValue.r = r;
     *(volatile unsigned int*)&pThis->m_kColorValue.g = g;
     *(volatile unsigned int*)&pThis->m_kColorValue.b = b;

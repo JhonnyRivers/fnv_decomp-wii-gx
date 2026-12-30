@@ -1,6 +1,9 @@
 // src/gamebryo2.2/corelibs/niparticle/nipsyscollidermanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsyscollidermanager.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "../../../../include/NiObject.h"
 #include "../../../../include/NiPSysCollider.h"
 #include "../../../../include/NiPSysModifier.h"
@@ -54,7 +57,11 @@ NiPSysColliderManager* __cdecl NiPSysColliderManager_CreateObject()
     NiPSysColliderManager* p = static_cast<NiPSysColliderManager*>(NiPSysPositionModifier::operator new(0x1c));
     if (p)
     {
+#if defined(GEKKO)
+        new (reinterpret_cast<NiPSysPositionModifier*>(p)) NiPSysPositionModifier();
+#else
         reinterpret_cast<NiPSysPositionModifier*>(p)->NiPSysPositionModifier::NiPSysPositionModifier();
+#endif
         *(int**)p = &DAT_010c008c;
         p->m_spColliders = 0;
         return p;
@@ -208,7 +215,11 @@ NiObject* NiPSysColliderManager::MakeClone(CloningProcess& cp)
     NiPSysColliderManager* pkNew = (NiPSysColliderManager*)NiPSysPositionModifier::operator new(0x1c);
     if (pkNew != 0)
     {
+#if defined(GEKKO)
+        new (reinterpret_cast<NiPSysPositionModifier*>(pkNew)) NiPSysPositionModifier();
+#else
         reinterpret_cast<NiPSysPositionModifier*>(pkNew)->NiPSysPositionModifier::NiPSysPositionModifier();
+#endif
         *(int**)pkNew = &DAT_010c008c;
     }
     else

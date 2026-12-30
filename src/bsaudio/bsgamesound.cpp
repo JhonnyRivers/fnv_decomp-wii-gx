@@ -759,7 +759,9 @@ void BSWin32AudioInitialization::SetWindow(int aiWindow)
     }
     if (this->pListener)
     {
-        ((Sound*)this->pListener)->s2(&LocalVec());
+        // Codex: materialize the zero vector before passing its address on EABI.
+        LocalVec zeroPosition;
+        ((Sound*)this->pListener)->s2(&zeroPosition);
         ((Sound*)this->pListener)->s12(1.0f);
     }
     this->bInitialized = 1;

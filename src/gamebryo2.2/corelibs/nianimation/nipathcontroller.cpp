@@ -2,6 +2,9 @@
 // src/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "../../../../include/NiObject.h"
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiStream.h"
@@ -182,7 +185,11 @@ NiPathController* __cdecl NiPathController_CreateObject() throw()
     NiPathController* p = (NiPathController*)Object_DispatchCommandFour(0x64);
     if (p != 0)
     {
+#if defined(GEKKO)
+        new (static_cast<NiTimeController*>(p)) NiTimeController();
+#else
         p->NiTimeController::NiTimeController();
+#endif
         *(void* volatile*)p = (void*)&DAT_0109893c;
         *(int volatile*)&p->m_spPathData.m_pObject = 0;
         *(int volatile*)&p->m_spPctData.m_pObject = 0;
@@ -455,7 +462,11 @@ NiPathController* NiPathController::CreatePathObject(int value)
     NiPathController* result;
     if (object)
     {
+#if defined(GEKKO)
+        new (object) NiPathController();
+#else
         object->NiPathController::NiPathController();
+#endif
         result = object;
     }
     else

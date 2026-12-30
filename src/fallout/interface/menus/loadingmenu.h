@@ -11,7 +11,7 @@
 #include "../../../../include/NiColorA.h"
 
 #include "../../../../include/MiscStatManager__MiscStatID.h"
-enum FONTS
+enum FONTS : int
 {
     FONTS_FONT_NONE = -1,
     FONTS_FONT_1 = 0,

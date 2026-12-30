@@ -3,6 +3,9 @@
 // src/gamebryo2.2/corelibs/niparticle/nipsysturbulencefieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysturbulencefieldmodifier.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiAVObject.h"
 #include "../../../../include/NiObject.h"
@@ -149,7 +152,11 @@ NiPSysTurbulenceFieldModifier* __fastcall CloneFieldModifier(NiPSysTurbulenceFie
     NiPSysTurbulenceFieldModifier* pkObject = (NiPSysTurbulenceFieldModifier*)BSFadeNode::operator new(0x3c);
     if (pkObject)
     {
+#if defined(GEKKO)
+        new (reinterpret_cast<NiPSysFieldModifier*>(pkObject)) NiPSysFieldModifier();
+#else
         pkObject->NiPSysFieldModifier::NiPSysFieldModifier();
+#endif
         pkObject->m_fFrequency = 0.0f;
         *(int**)pkObject = &DAT_010be774;
         pkObject->m_fLastUpdateTime = DAT_01015f5c;

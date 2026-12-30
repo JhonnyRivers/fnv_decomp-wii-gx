@@ -66,6 +66,7 @@
 #define __fnv_declspec_deprecated __attribute__((deprecated))
 #define __fnv_declspec_align(x) __attribute__((aligned(x)))
 #define __fnv_declspec_selectany __attribute__((weak))
+#define __fnv_declspec_property(...)
 #define __fnv_declspec_thread __thread
 #define __fnv_declspec_novtable
 #define __fnv_declspec_noalias
@@ -83,7 +84,7 @@ typedef int16_t __int16;
 typedef int32_t __int32;
 #endif
 #ifndef __int64
-typedef int64_t __int64;
+#define __int64 long long
 #endif
 
 /* MSVC debug/assert helper sometimes referenced in decomp stubs. */

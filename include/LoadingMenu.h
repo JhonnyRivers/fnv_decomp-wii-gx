@@ -23,8 +23,9 @@ class TileShaderProperty;
 class NiTexture;
 template <class T, unsigned int Growth> class BSSimpleArray;
 
-enum MiscStatManager__MiscStatID;
-enum FONTS;
+// Codex: use explicit fixed-width forward declarations under the GCC Wii ABI.
+enum MiscStatManager__MiscStatID : int;
+enum FONTS : int;
 
 class TileLayout
 {

@@ -1430,7 +1430,7 @@ template <int* V, int* B, int Pad = 1> struct ContainerView : ContainerBase<B, P
 {
     virtual ~ContainerView()
     {
-        ClearAll();
+        this->ClearAll();
     }
 };
 struct ArrayView
@@ -8741,9 +8741,11 @@ void ThisClsAda::BSAudioManager_SetVoiceState(int aiID, Param2Ada* apSound)
             descB_.SetName(apSound);
             if (apSound->FUN_00ae9cf0() || apSound->FUN_00ae9d10())
             {
+                LocalVec3 debugPosition;
                 descB_.f220 = apSound->Read150();
-                descB_.f218 = apSound->v54(&LocalVec3())[0];
-                descB_.f21c = apSound->v54(&LocalVec3())[1];
+                float* debugValues = apSound->v54(&debugPosition);
+                descB_.f218 = debugValues[0];
+                descB_.f21c = debugValues[1];
                 descB_.f210 = apSound->Read140();
                 descB_.f214 = apSound->Read13c();
             }

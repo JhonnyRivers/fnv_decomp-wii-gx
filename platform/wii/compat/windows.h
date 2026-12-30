@@ -119,6 +119,8 @@ typedef const uint16_t*     LPCWSTR, *PCWSTR;
 #ifndef MAX_PATH
 #define MAX_PATH 260
 #endif
+// Codex: Win32-shaped rectangle layout used by menu interfaces.
+typedef struct tagRECT { long left, top, right, bottom; } RECT, *LPRECT;
 #ifndef INFINITE
 #define INFINITE 0xFFFFFFFFu
 #endif
@@ -245,7 +247,8 @@ BOOL CloseHandle(HANDLE handle);
 HANDLE CreateEventA(void* attributes, BOOL manual_reset, BOOL initial_state, LPCSTR name);
 BOOL SetEvent(HANDLE handle);
 BOOL ResetEvent(HANDLE handle);
-DWORD GetCurrentThreadId(void);
+// Codex: match existing decomp declarations that spell Win32 DWORD as unsigned long.
+unsigned long GetCurrentThreadId(void);
 DWORD GetCurrentProcessId(void);
 DWORD GetTickCount(void);
 BOOL QueryPerformanceCounter(LARGE_INTEGER* counter);
@@ -362,7 +365,7 @@ inline BOOL TryEnterCriticalSection(CRITICAL_SECTION* section)
 }
 
 /* Time/thread helpers backed by PAL_OS. */
-inline DWORD GetCurrentThreadId(void) { return (DWORD)pal_thread_self_id(); }
+inline unsigned long GetCurrentThreadId(void) { return (unsigned long)pal_thread_self_id(); }
 inline DWORD GetCurrentProcessId(void) { return 1; }
 inline DWORD GetTickCount(void) { return (DWORD)pal_time_ms(); }
 inline void Sleep(DWORD milliseconds) { pal_thread_sleep_ms(milliseconds); }

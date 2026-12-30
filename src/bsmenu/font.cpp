@@ -2040,8 +2040,10 @@ delete kTextureFile; kTextureFile=0; texture5->FUN_0060aeb0(1); ((TexturePtr*)pT
 
 namespace fnv_00a19f70 {
 struct LayoutMemory { void Deallocate(void*); };
+#if !defined(GEKKO)
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
+#endif
 unsigned int LayoutLength(const char*);
 unsigned int LayoutCapacity(unsigned int,unsigned int);
 void* LayoutCopy(void*,const void*,unsigned int);
@@ -2306,7 +2308,9 @@ struct IconSetting {
 };
 extern IconSetting g_011f3368;
 void __cdecl Tile_GetTextureAtlasInfo(const char*, const char*, BSStringT<char>*, IconRect*);
+#if !defined(GEKKO)
 void* operator new(unsigned int, void* address) { return address; }
+#endif
 struct IconArray {
     void** vtable;
     IconData* data;
@@ -2804,8 +2808,10 @@ extern float DAT_0102f0f8;
 extern double DAT_010731a8;
 double __cdecl FUN_00ec9130(double, double);
 extern char DAT_01011584[];
+#if !defined(GEKKO)
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
+#endif
 unsigned int LayoutLength(const char*);
 unsigned int LayoutCapacity(unsigned int,unsigned int);
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);

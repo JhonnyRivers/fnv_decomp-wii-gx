@@ -26,8 +26,8 @@ public:
     void ApplyForceToParticles(float time, NiPSysData* data);
 
 #if defined(GEKKO)
-    // Codex: retain the active direction vector directly for GCC's C++ object rules.
-    NiPoint3 m_kDirection;
+    // Codex: preserve both active 12-byte vectors without non-trivial anonymous unions.
+    NiPoint3 originalDirection;
 #else
     union
     {
@@ -42,6 +42,9 @@ public:
         struct { NiPoint3 m_kLightVector; };
     };
 #endif
+#if defined(GEKKO)
+    NiPoint3 normalizedDirection;
+#else
     union
     {
         struct
@@ -52,6 +55,7 @@ public:
         struct { NiPoint3 normalizedDirection; };
         struct { NiPoint3 m_kUnitDirection; };
     };
+#endif
     int unk4C;
     int unk50;
     int unk54;

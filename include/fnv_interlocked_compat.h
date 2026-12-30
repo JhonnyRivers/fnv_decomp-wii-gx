@@ -1,6 +1,7 @@
 #pragma once
 
 // GCC implementations authored by Codex for the Wii port, 2026-12-30.
+#define FNV_INTERLOCKED_COMPAT_IMPLEMENTED 1
 #ifdef __cplusplus
 extern "C" {
 #endif

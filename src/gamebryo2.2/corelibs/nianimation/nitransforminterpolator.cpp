@@ -875,10 +875,12 @@ void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* pkDest, Cloni
 
 namespace fnv_00a403f0 {
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
+#if !defined(GEKKO)
 inline void* __cdecl operator new(unsigned int, void* address)
 {
     return address;
 }
+#endif
 // @fnv 0x00a403f0
 // src: EXE 0x00a403f0
 // pdb: NiTransformInterpolator::CreateObject | NiTransformInterpolator.obj | retail, upstream name already matches, high
@@ -1032,17 +1034,10 @@ void NiTransformInterpolator::Collapse()
     {
         NiQuaternion kValue = pkRotKeys->GetKeyPointerByIndex(0, ucSize)->m_kRotationValue;
         bool rotationConstant;
-        try
-        {
-            if (uiNumKeys == 1 && eType != 4)
-                goto constant52;
-            if (eType != 1 && eType != 5)
-                goto fallback52;
-        }
-        catch (...)
-        {
-            throw;
-        }
+        if (uiNumKeys == 1 && eType != 4)
+            goto constant52;
+        if (eType != 1 && eType != 5)
+            goto fallback52;
         rotationConstant = true;
         for (unsigned int ui = 1; rotationConstant && ui < uiNumKeys; ui++)
         {

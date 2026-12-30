@@ -17,6 +17,11 @@
 #include <stdarg.h>
 #include <errno.h>
 #include <stdlib.h>
+#include <alloca.h>
+
+#ifndef _alloca
+#define _alloca alloca
+#endif
 
 #ifndef _ERRNO_T_DEFINED
 #define _ERRNO_T_DEFINED

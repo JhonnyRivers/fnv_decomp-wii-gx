@@ -85,8 +85,8 @@ __declspec(nothrow) void NiTMapBase<NiTPointerAllocator<unsigned int>, NiNode*, 
 template <class TAlloc, class TKEY, class TVAL>
 inline NiTMapBase<TAlloc, TKEY, TVAL>::~NiTMapBase()
 {
-    RemoveAll();
-    _NiFreeAlias(m_ppkHashTable);
+    this->RemoveAll();
+    _NiFreeAlias(this->m_ppkHashTable);
 }
 
 // @fnv 0x00a54370 (scalar deleting destructor)
@@ -94,7 +94,7 @@ inline NiTMapBase<TAlloc, TKEY, TVAL>::~NiTMapBase()
 template <class TKEY, class TVAL>
 inline NiTPointerMap<TKEY, TVAL>::~NiTPointerMap()
 {
-    RemoveAll();
+    this->RemoveAll();
 }
 
 template class NiTPointerMap<NiNode*, unsigned int>;

@@ -130,33 +130,31 @@ bool S_00a470c0::NiStringPalette_IsEqual(S_00a470c0* pkObject)
     {
         unsigned int size = (unsigned int)m_0C;
         if (size <= 0)
-            goto pass;
+            return true;
         unsigned char* p1 = (unsigned char*)m_08;
         unsigned char* p2 = (unsigned char*)pkObject->m_08;
         while (size >= 4)
         {
             if (*(unsigned int*)p2 != *(unsigned int*)p1)
-                goto fail;
+                return false;
             size -= 4;
             p1 += 4;
             p2 += 4;
         }
         if (size == 0)
-            goto pass;
+            return true;
         if (*p1 != *p2)
-            goto fail;
+            return false;
         if (size <= 1)
-            goto pass;
+            return true;
         if (p1[1] != p2[1])
-            goto fail;
+            return false;
         if (size <= 2)
-            goto pass;
+            return true;
         if (p1[2] != p2[2])
-            goto fail;
-    pass:
+            return false;
         return true;
     }
-fail:
     return false;
 }
 

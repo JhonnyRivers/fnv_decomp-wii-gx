@@ -64,6 +64,24 @@ bool NiPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPo
 // pdb locals: pkObject
 void NiPoint3Interpolator::CreateObject(int state, bool force)
 {
+#if defined(GEKKO)
+    // Codex: bind the alternate runtime overlay fields to their verified object offsets.
+    void*& state0c = *reinterpret_cast<void**>((char*)this + 0x0c);
+    StateNode*& state10 = *reinterpret_cast<StateNode**>((char*)this + 0x10);
+    float& state14 = *reinterpret_cast<float*>((char*)this + 0x14);
+    float& state18 = *reinterpret_cast<float*>((char*)this + 0x18);
+    int& state1c = *reinterpret_cast<int*>((char*)this + 0x1c);
+    int& state20 = *reinterpret_cast<int*>((char*)this + 0x20);
+    int& state24 = *reinterpret_cast<int*>((char*)this + 0x24);
+    ImageSpaceModifierInstanceDOF*& state28 = *reinterpret_cast<ImageSpaceModifierInstanceDOF**>((char*)this + 0x28);
+    ImageSpaceModifierInstanceDOF*& state2c = *reinterpret_cast<ImageSpaceModifierInstanceDOF**>((char*)this + 0x2c);
+    int& state30 = *reinterpret_cast<int*>((char*)this + 0x30);
+    int& state34 = *reinterpret_cast<int*>((char*)this + 0x34);
+    bool& state38 = *reinterpret_cast<bool*>((char*)this + 0x38);
+    int& state3c = *reinterpret_cast<int*>((char*)this + 0x3c);
+    TESBoundObject*& state40 = *reinterpret_cast<TESBoundObject**>((char*)this + 0x40);
+    ExtraDataList*& state44 = *reinterpret_cast<ExtraDataList**>((char*)this + 0x44);
+#endif
     if (state != reinterpret_cast<int&>(m_fLastTime) || force)
     {
         DAT_011f21f0 = g_thePlayer;
@@ -88,7 +106,7 @@ void NiPoint3Interpolator::CreateObject(int state, bool force)
                 reinterpret_cast<VATS*>(&g_011f2250)->SetVATSLight(pPointLight, true);
             }
             break;
-        case 4:
+        case 4: {
             state40 = 0;
             state44 = 0;
             state3c = 0;
@@ -106,11 +124,13 @@ void NiPoint3Interpolator::CreateObject(int state, bool force)
                 ImageSpaceModifierInstance_Stop(state2c);
                 state2c = 0;
             }
+            NiPoint2 triggerOffset(DAT_01016248, DAT_01016248);
             state2c = ImageSpaceModifierInstanceRB_Trigger(0.0f, DAT_011ce564.Float()->f, DAT_011ce424.Float()->f, DAT_011cf1f8.Float()->f,
-                                   DAT_011ce6d8.Float()->f, &NiPoint2(DAT_01016248, DAT_01016248), 0.0f);
+                                   DAT_011ce6d8.Float()->f, &triggerOffset, 0.0f);
             if (state2c)
                 state2c->ImageSpaceModifierInstance_SetPermanent(true);
             break;
+        }
         case 0:
             if (DAT_011f21e8)
             {

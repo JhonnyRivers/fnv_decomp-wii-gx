@@ -1,3 +1,6 @@
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiQuaternionInterpolator.h"
 #include "../../../../include/NiBound.h"
@@ -47,7 +50,11 @@ NiQuaternionInterpolator* __cdecl CreateNiQuaternionInterpolator()
     NiQuaternionInterpolator* p = (NiQuaternionInterpolator*)BSFadeNode::operator new(sizeof(NiQuaternionInterpolator));
     if (p)
     {
+#if defined(GEKKO)
+        // Codex: matched NiKeyBasedInterpolator default constructor has an empty body.
+#else
         p->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
+#endif
         *(int*)(p) = (int)&DAT_010986f4;
         *reinterpret_cast<int*>(&p->m_kQuaternionValue.m_fW) = DAT_011f4208;
         *reinterpret_cast<int*>(&p->m_kQuaternionValue.m_fX) = DAT_011f420c;
@@ -424,7 +431,11 @@ void CopyQuaternionInterpolator();
 
 inline NiQuaternionInterpolator* InitializeQuaternionInterpolator(NiQuaternionInterpolator* object)
 {
+#if defined(GEKKO)
+    // Codex: matched NiKeyBasedInterpolator default constructor has an empty body.
+#else
     object->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
+#endif
     *(void**)object = &DAT_010986f4;
     CopyQuaternionValue(object->m_kQuaternionValue, *reinterpret_cast<const NiQuaternion*>(&DAT_011f4208));
     object->m_spQuaternionData.m_pObject = 0;

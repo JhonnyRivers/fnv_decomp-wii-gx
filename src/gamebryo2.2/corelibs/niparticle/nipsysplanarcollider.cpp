@@ -1,4 +1,7 @@
 
+#if defined(GEKKO)
+#include <new>
+#endif
 #include "../../../../include/NiAVObject.h"
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiColor.h"
@@ -593,7 +596,11 @@ void* __fastcall InitializePlanarCollider(void* this_ptr, int, float fBounce, in
     *(NiPoint3*)((char*)this_ptr + 0x44) = kYAxis;
     *(float*)((char*)this_ptr + 0x50) = 0.5f;
     *(float*)((char*)this_ptr + 0x54) = 0.5f;
+#if defined(GEKKO)
+    new (reinterpret_cast<NiPlane*>((char*)this_ptr + 0x58)) NiPlane(_NiPoint3_ZERO, 0.0f);
+#else
     ((NiPlane*)((char*)this_ptr + 0x58))->NiPlane::NiPlane(_NiPoint3_ZERO, 0.0f);
+#endif
     *(NiPoint3*)((char*)this_ptr + 0x68) = _NiPoint3_ZERO;
     *(Mat36*)((char*)this_ptr + 0x74) = DAT_011a9448;
     ((NiTransform*)((char*)this_ptr + 0x98))->ResetToIdentity();

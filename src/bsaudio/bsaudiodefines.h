@@ -194,16 +194,16 @@ T NiTPointerListBase<Allocator, T>::RemoveHead()
     int iPad2;
     int iPad3;
     T kElement;
-    kElement = reinterpret_cast<T>(m_pkHead);
-    m_pkHead = m_pkHead->m_pkNext;
-    if (m_pkHead)
-        m_pkHead->m_pkPrev = 0;
+    kElement = reinterpret_cast<T>(this->m_pkHead);
+    this->m_pkHead = this->m_pkHead->m_pkNext;
+    if (this->m_pkHead)
+        this->m_pkHead->m_pkPrev = 0;
     else
-        m_pkTail = 0;
+        this->m_pkTail = 0;
     pOldHead = reinterpret_cast<NiTListItem<T>*>(reinterpret_cast<NiTListItem<T>*>(kElement)->m_element);
     reinterpret_cast<NiTListItem<T>*>(kElement)->m_element = 0;
-    m_kItemCount.Deallocate(reinterpret_cast<NiTListItem<T>*>(kElement));
-    m_kItemCount.m_uiCount--;
+    this->m_kItemCount.Deallocate(reinterpret_cast<NiTListItem<T>*>(kElement));
+    this->m_kItemCount.m_uiCount--;
     return reinterpret_cast<T>(pOldHead);
 }
 

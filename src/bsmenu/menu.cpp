@@ -727,6 +727,7 @@ ScrapHeapBuffer* Menu_GetParsedXML(unsigned long apFilename)
 namespace fnv_00a1d280 {
 
 extern MemoryManager g_memoryManager;
+#if !defined(GEKKO)
 inline void* operator new[](size_t stSize)
 {
     return g_memoryManager.Allocate(stSize);
@@ -735,6 +736,7 @@ inline void operator delete[](void* pvMem)
 {
     g_memoryManager.Deallocate(pvMem);
 }
+#endif
 
 struct XMLHeader
 {

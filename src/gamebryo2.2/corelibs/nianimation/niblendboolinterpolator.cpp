@@ -1,5 +1,9 @@
 // gamebryo2.2/corelibs/nianimation/niblendboolinterpolator.cpp: NiBlendBoolInterpolator (13 functions)
 
+#if defined(GEKKO)
+#include <new>
+#endif
+
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiBlendBoolInterpolator.h"
@@ -76,7 +80,11 @@ void NiBlendBoolInterpolator::LoadBinary(NiStream& kStream)
 NiBlendInterpolator* __fastcall ConstructBlendInterpolator(NiBlendInterpolator* self, int unused, bool a, float b,
                                                            unsigned char c)
 {
+#if defined(GEKKO)
+    new (self) NiBlendInterpolator(a, b, c);
+#else
     self->NiBlendInterpolator::NiBlendInterpolator(a, b, c);
+#endif
     *(int**)self = &DAT_0109a67c;
     *((unsigned char*)self + 0x30) = DAT_0109a914;
     return self;

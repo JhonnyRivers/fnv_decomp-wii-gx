@@ -1,6 +1,6 @@
 #pragma once
 
-enum MiscStatManager__MiscStatID
+enum MiscStatManager__MiscStatID : int
 {
     MiscStatManager__MiscStatID_MS_QUESTS_COMPLETED = 0,
     MiscStatManager__MiscStatID_MS_LOCATIONS_DISCOVERED = 1,

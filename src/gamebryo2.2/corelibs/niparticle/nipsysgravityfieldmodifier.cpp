@@ -236,7 +236,11 @@ char NiPSysGravityFieldModifier::IsEqual_00c26db0(NiPSysGravityFieldModifier* ot
 {
     if (!NiPSysFieldModifier::IsEqual(other))
         return false;
+#if defined(GEKKO)
+    return !other->originalDirection.FUN_00439090(&originalDirection);
+#else
     return !other->m_kLightVector.FUN_00439090(&m_kLightVector);
+#endif
 }
 
 extern "C" float DAT_011a9478;
@@ -356,7 +360,12 @@ void NiPSysGravityFieldModifier::ApplyGravityToParticles(float fTime, NiPSysData
     LocalVec3 kAccel;
     {
         NiTransform kX = kInv * kField;
+#if defined(GEKKO)
+        // Codex: m_kLightVector aliases the original direction in the PC layout.
+        LocalVec3 kDirection = (const NiMatrix3_Vec3View&)kX.m_Rotate * reinterpret_cast<const LocalVec3&>(originalDirection);
+#else
         LocalVec3 kDirection = (const NiMatrix3_Vec3View&)kX.m_Rotate * reinterpret_cast<const LocalVec3&>(m_kLightVector);
+#endif
         kDirection.Unitize();
         kDirection *= m_fMagnitude;
         kAccel = kDirection;

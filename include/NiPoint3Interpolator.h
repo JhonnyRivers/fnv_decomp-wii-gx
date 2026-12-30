@@ -50,6 +50,13 @@ class NiPoint3Interpolator : public NiKeyBasedInterpolator
     void CollapseConstantPosData();
     void SetPoseValue(NiPoint3 kPoseValue);
 
+#if defined(GEKKO)
+    // Codex: preserve the active pose/key fields without a non-trivial anonymous union.
+    NiPoint3 m_kValue;
+    NiPosData* m_spPosData;
+    unsigned int m_uiLastKeyIndex;
+    unsigned char layoutPad20[0x28];
+#else
     union
     {
         struct
@@ -78,4 +85,5 @@ class NiPoint3Interpolator : public NiKeyBasedInterpolator
             ExtraDataList* state44;
         };
     };
+#endif
 };

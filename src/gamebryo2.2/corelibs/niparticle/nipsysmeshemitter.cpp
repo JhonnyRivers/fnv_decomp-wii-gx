@@ -1709,6 +1709,7 @@ struct MeshEmitterCandidate : FUN_00c1f5f0_shell
 // pdb locals: kVertex1, usIndex0, kNormal0, usIndex1, kNormal1, pkNormals, kVertex0, kCenterpoint, pkVertices, pkTBGeom, iDegenerateScan, uiTriCount, uiWhichTri, usIndex2, uiWhichVertex, vertexIter, pvsrc, istride, pnsrc, normalIter, vvertexData, kAvgNormal, fSpeed
 bool MeshEmitterCandidate::PickEmitterParticle(NiGeometry* geometry, MeshPoint& position, MeshPoint& velocity)
 {
+    GeometryRuntimeType* runtimeType = 0;
     if (!geometry)
         goto cleanup_fail;
 
@@ -1748,7 +1749,7 @@ bool MeshEmitterCandidate::PickEmitterParticle(NiGeometry* geometry, MeshPoint& 
     }
     else
     {
-        GeometryRuntimeType* runtimeType =
+        runtimeType =
             reinterpret_cast<GeometryRTTIFn>((reinterpret_cast<GeometryLayout*>(geometry)->vtable)[2])(geometry);
         while (runtimeType)
         {

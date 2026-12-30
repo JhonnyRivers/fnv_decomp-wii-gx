@@ -1,7 +1,9 @@
 #pragma once
 
 #include "NiTPointerList_Tile___.h"
-#ifndef FNV_LAYOUT_SUPPORT_H
+#if defined(GEKKO)
+#include "ShadowSceneLight.h"
+#elif !defined(FNV_LAYOUT_SUPPORT_H)
 #include "ShadowSceneLight.h"
 #else
 __if_exists(LayoutNiPointer)

@@ -213,7 +213,12 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateClone_00c2f150(CloningProc
     NiPSysAgeDeathModifier* pkObject = (NiPSysAgeDeathModifier*)BSFadeNode::operator new(0x20);
     if (pkObject)
     {
+#if defined(GEKKO)
+        // Codex: this unit supplies the original placement-new overload below.
+        new (pkObject) NiPSysModifier();
+#else
         pkObject->NiPSysModifier::NiPSysModifier();
+#endif
         *reinterpret_cast<void**>(pkObject) = &DAT_010c0304;
         pkObject->m_bSpawnOnDeath = false;
         pkObject->m_pkSpawnModifier = 0;

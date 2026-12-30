@@ -95,7 +95,7 @@ void* FloatInterpOwner::CreateFloatInterpController(int arg)
     NiFloatInterpController* obj = (NiFloatInterpController*)Object_DispatchCommandFour(0x38);
     if (obj != 0)
     {
-        obj->NiFloatInterpController::NiFloatInterpController();
+        ::new (obj) NiFloatInterpController();
         *(int*)obj = (int)&DAT_01098ccc;
     }
     else
