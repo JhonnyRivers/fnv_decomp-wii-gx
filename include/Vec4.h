@@ -1,7 +1,13 @@
 #pragma once
 
+// Wii scalar declaration compatibility authored by Codex, 2026-12-30.
+
 #if defined(FNV_VEC4_NO_SSE) || defined(FNV_VEC4_SCALAR)
+#if defined(__GNUC__)
+union __m128;
+#else
 __if_not_exists(__m128) { union __m128; }
+#endif
 #else
 #include <xmmintrin.h>
 #endif

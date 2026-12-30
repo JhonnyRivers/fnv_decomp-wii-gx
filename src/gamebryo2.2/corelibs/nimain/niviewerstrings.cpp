@@ -2,6 +2,8 @@
 // src/gamebryo2.2/corelibs/nimain/niviewerstrings.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niviewerstrings.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
+#include <stddef.h>
+
 extern "C" void* __cdecl NiMalloc(size_t);
 extern "C" int __cdecl NiSprintf(char* buf, int size, const char* fmt, ...);
 extern "C" size_t __cdecl strlen(const char*);

@@ -1,9 +1,9 @@
 #pragma once
 
 #include "IOTask.h"
+#include "MEM_CONTEXT.h"
 #include "NiAVObject.h"
 
-enum MEM_CONTEXT;
 class QueuedChildren;
 class QueuedParents;
 

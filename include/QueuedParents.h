@@ -1,7 +1,9 @@
 #pragma once
 
+// Wii include dependency cleanup authored by Codex, 2026-12-30.
+
 #include "BSSimpleArray.h"
-#include "ShadowSceneLight.h"
+#include "NiPointer.h"
 
 class QueuedFile;
 

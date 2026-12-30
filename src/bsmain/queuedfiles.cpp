@@ -138,7 +138,12 @@ QueuedFileEntry::~QueuedFileEntry()
     char* name = pFileName;
     DeallocateFileName(name);
 }
+/* Codex: keep Windows declarations on host builds; Wii gets atomics from fnv_interlocked_compat.h. */
+#if defined(_WIN32)
 #include <windows.h>
+#else
+#include "../../include/fnv_interlocked_compat.h"
+#endif
 struct PoolHolder
 {
     void* Allocate(unsigned int sz);
@@ -160,7 +165,7 @@ struct QueuedFileRef
         if (m_pObject != 0)
         {
             QueuedFile* t = m_pObject;
-            InterlockedIncrement((LONG*)((char*)t + 8));
+            InterlockedIncrement((volatile long*)((char*)t + 8));
         }
     }
 
@@ -220,7 +225,7 @@ struct ChildrenOps
                 pTmp = pSlot->m_pObject;
                 if (pTmp != 0)
                 {
-                    InterlockedIncrement((LONG*)((char*)pTmp + 8));
+                    InterlockedIncrement((volatile long*)((char*)pTmp + 8));
                 }
             }
         }
