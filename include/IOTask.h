@@ -1,8 +1,8 @@
 #pragma once
 
 #include "BSTask.h"
+#include "IO_TASK_PRIORITY.h" // Wii GCC adaptation: use the complete enum definition.
 
-enum IO_TASK_PRIORITY;
 class RefObj;
 
 // pdb: class IOTask, size 0x18, bases: BSTask<__int64>, 0 members

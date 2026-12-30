@@ -44,7 +44,18 @@ python tools/gdb_verify.py --elf build/fnv_wii.elf --port 2159
 
 - Ambiente local conhecido (Windows): `devkitPPC` em `C:\devkitPro\devkitPPC` (GCC 16.2.0), `libogc` 3.2.1 (Tuxedo) em `C:\devkitPro\libogc`, Dolphin 2612 em `E:\Projetos-Vibe-Code\Wii\Dolphin-x64\Dolphin.exe`.
 - O script de teste usa user-dir isolado (`build/wii/dolphin-user/`) e **não** altera o perfil real do usuário.
+- Os runners `tools/run_dolphin.ps1` e `tools/run_dolphin.sh` registram recusa de analytics (`[Analytics] Enabled = False`, `PermissionAsked = True`) para evitar a pergunta de estatísticas em perfis de teste; preserve esses valores nos templates.
 - Em Windows, `c:\devkitPro\msys2\usr\bin\git.exe` pode conflitar em sandboxes; prefira `C:\Program Files\Git\cmd\git.exe` se ocorrer erro MSYS2.
+
+### Limite de USB no Dolphin e validação no Wii
+
+- Leia [docs/platform/wii-usb-storage-validation.md](docs/platform/wii-usb-storage-validation.md) antes de alterar `PAL_FS`, USB ou os critérios M2/M7/M8.
+- Dolphin 2612 não encaminha armazenamento USB mass storage (MSC) ao Homebrew Channel nem ao homebrew; o código IOS atual também deixa MSC/EHC sem implementação. USB passthrough de alguns periféricos não equivale a emular HDD/pendrive.
+- No Wii real, o HBC pode listar/iniciar apps do USB; isso só prova que o loader leu o executável. Depois do launch, o app ainda precisa montar e ler seu próprio `usb:` por `libfat`.
+- `DEV_SD=1` e `pal_fs_mount_dev_sd()` usam o SD virtual (`__io_wiisd`). Servem para parser/fixture e cenas, mas **não** validam `__io_usbstorage`, `libfat` USB, IOS58, detecção de dispositivo, throughput ou hot-plug.
+- Não marque requisito de USB como funcional com base em Dolphin, SD fixture, arquivo sintético ou `USB_UNAVAILABLE`. Separe evidência de parser/fixture da evidência de armazenamento USB real.
+- Validação do caminho USB exige Wii real: iniciar pelo Homebrew Channel em IOS58, usar um único dispositivo de armazenamento FAT (FAT32 recomendado), montar com `fatMountSimple("usb", &__io_usbstorage)`, ler fixture/dados do jogador e registrar versão IOS, mount, bytes/hash, leituras sustentadas e falhas/desconexão.
+- O pacote HBC (`apps/<app>/boot.dol` e `meta.xml`) ainda precisa ser validado como artefato separado. Confirme `IOS_GetVersion() == 58` dentro do app; não suponha que `<no_ios_reload/>` preserve o IOS em todas as versões do HBC. O HBC 1.1.0+ recarrega IOS e documenta `<ahb_access/>` para preservar AHBPROT quando necessário.
 
 ## 4. Diretrizes de Código e Diretórios do Port
 

@@ -38,6 +38,11 @@ template <class T> class ThreadInterfaceManager
 };
 #include "../../include/LockFreeQueue.h"
 
+/* Codex Wii GCC fix: declare the specialization before sizeof aliases force
+ * instantiation of LockFreeQueue's manager type in this translation unit. */
+template <>
+ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>::ThreadInterfaceManager(
+    unsigned int maxThreads);
 
 typedef LockFreeQueue<bhkRigidBody*> RigidBodyQueue;
 typedef LockFreeMap<unsigned int, NiPointer<ExteriorCellLoaderTask> > TreeMap;

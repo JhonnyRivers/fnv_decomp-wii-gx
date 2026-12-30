@@ -3,12 +3,19 @@
 #include "compat/endian_wii.h"
 #include <string.h>
 #include <ogc/gu.h>
+#include <ogc/system.h>
 
 typedef struct { const uint8_t* p; size_t left; } SceneReader;
 
 static int read_u32(SceneReader* r, uint32_t* out) {
     if (r->left < 4) return -1;
     *out = fnv_read_le32(r->p); r->p += 4; r->left -= 4;
+    return 0;
+}
+
+static int read_u16(SceneReader* r, uint16_t* out) {
+    if (r->left < 2) return -1;
+    *out = fnv_read_le16(r->p); r->p += 2; r->left -= 2;
     return 0;
 }
 
@@ -84,13 +91,17 @@ static int visit(SceneLoader* loader, uint32_t block, const PalGxMtx parent, uns
     uint8_t* bytes = pal_alloc(b.size, 32, PAL_ARENA_AUTO);
     if (!bytes) return -1;
     int result = -1;
+    SceneReader r = {NULL, 0};
     if (pal_fs_seek(loader->file, b.offset, PAL_SEEK_SET) ||
         pal_fs_read(loader->file, bytes, b.size) != b.size) goto done;
-    SceneReader r = {bytes, b.size};
-    uint32_t name, extras, controller, flags, collision;
+    r.p = bytes;
+    r.left = b.size;
+    uint32_t name, extras, controller, collision;
+    uint16_t flags, unknown;
     if (read_u32(&r, &name) || read_u32(&r, &extras) || extras > r.left / 4) goto done;
     r.p += extras * 4; r.left -= extras * 4;
-    if (read_u32(&r, &controller) || read_u32(&r, &flags) || r.left < 52) goto done;
+    if (read_u32(&r, &controller) || read_u16(&r, &flags) ||
+        read_u16(&r, &unknown) || r.left < 52) goto done;
     PalGxMtx local, world;
     float scale = read_float(r.p + 48);
     for (unsigned i = 0; i < 3; ++i) {
@@ -98,12 +109,24 @@ static int visit(SceneLoader* loader, uint32_t block, const PalGxMtx parent, uns
         local[i][3] = read_float(r.p + i*4);
     }
     r.p += 52; r.left -= 52;
+    uint32_t properties;
+    if (read_u32(&r, &properties) || properties > r.left / 4) goto done;
+    r.p += properties * 4; r.left -= properties * 4;
     if (read_u32(&r, &collision)) goto done;
     if (flags & 1u) { result = 0; goto done; }
     concat(parent, local, world);
     if (node) {
         uint32_t children;
-        if (read_u32(&r, &children) || children > r.left / 4) goto done;
+        if (read_u32(&r, &children)) goto done;
+        if (children > r.left / 4) {
+            static int reported_child_count;
+            if (!reported_child_count) {
+                SYS_Report("[M6] NIF_CHILD_COUNT_INVALID block=%u type=%s children=%u left=%u\n",
+                           block, type, children, (unsigned)r.left);
+                reported_child_count = 1;
+            }
+            goto done;
+        }
         for (uint32_t i = 0; i < children; ++i) {
             uint32_t child;
             if (read_u32(&r, &child) || visit(loader, child, world, depth + 1)) goto done;
@@ -123,13 +146,30 @@ static int visit(SceneLoader* loader, uint32_t block, const PalGxMtx parent, uns
         }
         PalNifInstance* instance = &scene->instances[scene->count];
         memset(instance, 0, sizeof(*instance));
-        if (pal_nif_mesh_read(loader->file, loader->index, data, &instance->mesh)) goto done;
+        int mesh_result = pal_nif_mesh_read(loader->file, loader->index, data, &instance->mesh);
+        if (mesh_result) {
+            static int reported_mesh_error;
+            if (!reported_mesh_error) {
+                SYS_Report("[M6] NIF_MESH_BLOCK_ERROR shape=%u data=%u result=%d\n",
+                           block, data, mesh_result);
+                reported_mesh_error = 1;
+            }
+            goto done;
+        }
         memcpy(instance->world, world, sizeof(world));
         read_diffuse(loader, &r, instance->diffuse);
         ++scene->count;
     }
     result = 0;
 done:
+    if (result) {
+        static int reported_scene_error;
+        if (!reported_scene_error) {
+            SYS_Report("[M6] NIF_SCENE_BLOCK_ERROR block=%u type=%s depth=%u size=%u left=%u\n",
+                       block, type, depth, b.size, (unsigned)r.left);
+            reported_scene_error = 1;
+        }
+    }
     pal_free(bytes);
     return result;
 }

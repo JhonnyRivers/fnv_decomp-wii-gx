@@ -19,15 +19,12 @@ public:
         unsigned int streamState;
         int m_5c4;
     };
-    union
-    {
-        struct
-        {
-            NiPointer<BSNodeReferences> m_spNodeReferences;
-        };
-        int unk5c8;
-        int m_5c8;
-    };
+    /* Codex Wii GCC adaptation: this occupies the original +0x5c8 word.
+     * Keep the owning pointer as a direct member so its lifetime is standard
+     * C++; the former anonymous aggregate was rejected by GCC. */
+    NiPointer<BSNodeReferences> m_spNodeReferences;
+    static_assert(sizeof(NiPointer<BSNodeReferences>) == sizeof(int),
+                  "BSStream +0x5c8 pointer word layout changed");
 
     BSStream();
     virtual ~BSStream();

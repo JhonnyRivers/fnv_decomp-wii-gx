@@ -65,8 +65,39 @@ void pal_fp_mad_batch_ps(float* out, const float* a, float s,
 
 void pal_mat4_mul_ps(PalMat4* out, const PalMat4* a, const PalMat4* b)
 {
-    /* Reference path until the matrix kernel is benchmarked. */
+#if defined(GEKKO)
+    /* Compute two adjacent output columns per PS register. The left scalar is
+     * duplicated in each lane; the right operand contains adjacent B columns. */
+    PalMat4 result;
+    for (unsigned r = 0; r < 4; ++r) {
+        float weights[4][2] __attribute__((aligned(8)));
+        for (unsigned k = 0; k < 4; ++k)
+            weights[k][0] = weights[k][1] = a->m[r][k];
+        for (unsigned c = 0; c < 4; c += 2) {
+            double lhs, rhs, acc;
+
+            __asm__ volatile(
+                "psq_l %0,0(%3),0,0\n\t"
+                "psq_l %1,0(%4),0,0\n\t"
+                "ps_mul %2,%0,%1"
+                : "=&f"(lhs), "=&f"(rhs), "=&f"(acc)
+                : "r"(weights[0]), "r"(&b->m[0][c]));
+            for (unsigned k = 1; k < 4; ++k) {
+                __asm__ volatile(
+                    "psq_l %0,0(%3),0,0\n\t"
+                    "psq_l %1,0(%4),0,0\n\t"
+                    "ps_madd %2,%0,%1,%2"
+                    : "=&f"(lhs), "=&f"(rhs), "+f"(acc)
+                    : "r"(weights[k]), "r"(&b->m[k][c]));
+            }
+            __asm__ volatile("psq_st %1,0(%0),0,0"
+                             : : "r"(&result.m[r][c]), "f"(acc) : "memory");
+        }
+    }
+    *out = result;
+#else
     pal_mat4_mul_ref(out, a, b);
+#endif
 }
 
 void pal_transform_vec3_batch_asm(PalVec3* out, const PalVec3* in,

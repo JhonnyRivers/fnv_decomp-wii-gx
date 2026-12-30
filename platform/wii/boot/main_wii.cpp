@@ -32,6 +32,7 @@
 #include "gx/nif_scene.h"
 #include "gx/world_camera.h"
 #include "gx/dds_cmpr.h"
+#include "pal/pal_math.h"
 
 extern "C" int fnv_wii_m1_compat_selftest(void);
 
@@ -91,6 +92,29 @@ void log_memory_arenas() {
     log_both(buf);
 }
 
+void log_pal_math_benchmark() {
+    PalMat4 a = {{{1.25f, -0.5f, 2.0f, 0.25f},
+                  {-1.0f, 3.0f, 0.75f, 2.5f},
+                  {0.125f, -2.0f, 1.5f, 4.0f},
+                  {2.0f, 0.5f, -1.25f, 1.0f}}};
+    PalMat4 b = {{{0.5f, 1.0f, -2.0f, 0.25f},
+                  {3.0f, -1.5f, 0.75f, 2.0f},
+                  {-0.25f, 4.0f, 1.25f, -0.5f},
+                  {1.5f, 0.125f, 2.0f, -3.0f}}};
+    PalMat4 out;
+    constexpr unsigned iterations = 8192;
+    uint64_t start = gettime();
+    for (unsigned i = 0; i < iterations; ++i) pal_mat4_mul_ref(&out, &a, &b);
+    uint32_t ref_us = static_cast<uint32_t>(ticks_to_microsecs(gettime() - start));
+    volatile float sink = out.m[0][0];
+    start = gettime();
+    for (unsigned i = 0; i < iterations; ++i) pal_mat4_mul_ps(&out, &a, &b);
+    uint32_t ps_us = static_cast<uint32_t>(ticks_to_microsecs(gettime() - start));
+    sink = out.m[0][0];
+    SYS_Report("[M3] MAT4_BENCH iterations=%u ref_us=%u ps_us=%u sink=%.3f\n",
+               iterations, ref_us, ps_us, static_cast<double>(sink));
+}
+
 // Codex: load and place a static reference using the open archive indices.
 bool load_reference(const PalStaticReference& ref, PalBsaIndex* meshes, PalBsaIndex* textures) {
     char path[280];
@@ -98,12 +122,28 @@ bool load_reference(const PalStaticReference& ref, PalBsaIndex* meshes, PalBsaIn
     if (written < 0 || static_cast<size_t>(written) >= sizeof(path)) return false;
     void* bytes = nullptr; size_t size = 0;
     int loaded = pal_bsa_read(meshes, path, 16u << 20, &bytes, &size);
-    if (loaded) return false;
+    if (loaded) {
+        static bool reported_bsa_miss = false;
+        if (!reported_bsa_miss) {
+            SYS_Report("[M6] WORLD_FIRST_BSA_READ_FAIL rc=%d path=%s\n", loaded, path);
+            reported_bsa_miss = true;
+        }
+        return false;
+    }
     PalFile* file = pal_fs_open_memory(bytes, size);
     PalNifIndex index = {};
     PalNifScene scene = {};
-    bool ok = file && !pal_nif_index_read(file, &index) &&
-              !pal_nif_scene_read(file, &index, &scene);
+    int index_result = file ? pal_nif_index_read(file, &index) : -1;
+    int scene_result = !index_result ? pal_nif_scene_read(file, &index, &scene) : -1;
+    bool ok = file && !index_result && !scene_result;
+    if (!ok) {
+        static bool reported_nif_failure = false;
+        if (!reported_nif_failure) {
+            SYS_Report("[M6] WORLD_FIRST_NIF_FAIL index=%d scene=%d path=%s\n",
+                       index_result, scene_result, path);
+            reported_nif_failure = true;
+        }
+    }
     pal_nif_index_free(&index);
     pal_fs_close(file);
     pal_free(bytes);
@@ -143,30 +183,55 @@ bool load_reference(const PalStaticReference& ref, PalBsaIndex* meshes, PalBsaIn
 }
 
 // Load a bounded set of static references from one cell.
-bool load_world_scene(const char* plugin_path, const char* archive_path, const char* textures_path) {
+bool load_world_scene(const char* plugin_path, const char* archive_path, const char* textures_path,
+                      uint32_t target_cell = 0) {
     PalFile* plugin = pal_fs_open(plugin_path, "rb");
     if (!plugin) return false;
-    // Keep the reference buffer off the small Wii thread stack.
+    // The first exterior cell can contain many marker references before its
+    // first mesh. Keep this bounded buffer off the small Wii thread stack.
+    constexpr size_t reference_capacity = 256;
     PalStaticReference* refs = static_cast<PalStaticReference*>(
-        pal_alloc(16 * sizeof(PalStaticReference), 32, PAL_ARENA_AUTO));
+        pal_alloc(reference_capacity * sizeof(PalStaticReference), 32, PAL_ARENA_AUTO));
     if (!refs) { pal_fs_close(plugin); return false; }
     size_t count = 0;
-    int found = pal_world_read_cell(plugin, refs, 16, &count);
+    int found = target_cell ? pal_world_read_cell_id(plugin, target_cell, refs,
+                                                      reference_capacity, &count)
+                            : pal_world_read_cell(plugin, refs, reference_capacity, &count);
     pal_fs_close(plugin);
-    if (found || !count) { pal_free(refs); return false; }
+    if (found || !count) {
+        SYS_Report("[M6] WORLD_CELL_SCAN_FAILED result=%d refs=%u\n", found,
+                   static_cast<unsigned>(count));
+        pal_free(refs); return false;
+    }
     PalFile* archive = pal_fs_open(archive_path, "rb");
-    if (!archive) { pal_free(refs); return false; }
+    if (!archive) {
+        SYS_Report("[M6] WORLD_MESH_ARCHIVE_OPEN_FAILED\n");
+        pal_free(refs); return false;
+    }
     PalBsaIndex* meshes = pal_bsa_open(archive);
     bool same_archive = !std::strcmp(archive_path, textures_path);
     PalFile* textures = same_archive ? archive : pal_fs_open(textures_path, "rb");
     PalBsaIndex* texture_index = same_archive ? meshes : pal_bsa_open(textures);
     bool loaded = false;
+    if (!meshes) SYS_Report("[M6] WORLD_MESH_BSA_INDEX_FAILED\n");
+    unsigned attempts = 0;
     for (size_t i = 0; meshes && i < count; ++i) {
-        if (load_reference(refs[i], meshes, texture_index) && !loaded) {
+        ++attempts;
+        bool reference_loaded = load_reference(refs[i], meshes, texture_index);
+        if (reference_loaded && !loaded) {
             g_world_reference = refs[i];
             loaded = true;
         }
     }
+    if (loaded)
+        SYS_Report("[M6] WORLD_SCENE_LOADED refs=%u attempts=%u meshes=%u vertices=%u indices=%u first=%s\n",
+                   static_cast<unsigned>(count), attempts, static_cast<unsigned>(g_world_scene.count),
+                   static_cast<unsigned>(g_world_scene.count ? g_world_scene.instances[0].mesh.vertex_count : 0),
+                   static_cast<unsigned>(g_world_scene.count ? g_world_scene.instances[0].mesh.index_count : 0),
+                   g_world_reference.model);
+    else if (meshes)
+        SYS_Report("[M6] WORLD_MESHES_NOT_FOUND refs=%u attempts=%u first=%s\n",
+                   static_cast<unsigned>(count), attempts, refs[0].model);
     if (!same_archive) { pal_bsa_close(texture_index); pal_fs_close(textures); }
     pal_bsa_close(meshes);
     pal_fs_close(archive);
@@ -368,10 +433,16 @@ int main(int argc, char** argv) {
             log_both("[M6] STATIC_REFERENCE_FIXTURE_OK");
         }
         if (pal_fs_probe_file("Data/FalloutNV.esm", &info) == 0 && info.type == PAL_HDR_TES4 &&
-            probe_record_stream("Data/FalloutNV.esm", false))
+            probe_record_stream("Data/FalloutNV.esm", false)) {
             log_both("[M2] GAME_DATA_RECORD_OK");
-        else
+            if (load_world_scene("Data/FalloutNV.esm", "Data/Fallout - Meshes.bsa",
+                                 "Data/Fallout - Meshes.bsa", 0x00105659))
+                log_both("[M6] STATIC_REFERENCE_LOADED");
+            else
+                log_both("[M6] STATIC_REFERENCE_LOAD_FAILED");
+        } else {
             log_both("[M2] GAME_DATA_UNAVAILABLE");
+        }
     } else {
         log_both("[M2] DEV_SD_UNAVAILABLE");
     }
@@ -379,7 +450,8 @@ int main(int argc, char** argv) {
 
 #ifndef FNV_WII_DEV_SD
     if (pal_fs_init(nullptr) == 0) {
-        if (load_world_scene("Data/FalloutNV.esm", "Data/Fallout - Meshes.bsa", "Data/Fallout - Textures.bsa"))
+        if (load_world_scene("Data/FalloutNV.esm", "Data/Fallout - Meshes.bsa",
+                             "Data/Fallout - Textures.bsa", 0x00105659))
             log_both("[M6] STATIC_REFERENCE_LOADED");
         else
             log_both("[M6] STATIC_REFERENCE_UNAVAILABLE");
@@ -395,6 +467,7 @@ int main(int argc, char** argv) {
     log_both(header_result == 0 ? "[M2] HEADER_OK" : "[M2] HEADER_FAILED");
     const int math_result = pal_math_ref_selftest();
     log_both(math_result == 0 ? "[M3] MATH_REF_OK" : "[M3] MATH_REF_FAILED");
+    if (math_result == 0) log_pal_math_benchmark();
     log_both(pal_camera_selftest() == 0 ? "[M6] CAMERA_OK" : "[M6] CAMERA_FAILED");
     const int os_result = pal_os_selftest();
     log_both(os_result == 0 ? "[M2] OS_OK" : "[M2] OS_FAILED");
@@ -426,6 +499,8 @@ int main(int argc, char** argv) {
         pal_audio_update();
         if (gx_result == 0) {
             pal_gx_begin(60.0f, is_widescreen ? 16.0f / 9.0f : 4.0f / 3.0f, 0.1f, scene_far);
+            uint8_t pre_draw_corner[4] = {};
+            if (g_world_scene.count && frame == 2u) pal_gx_read_pixel(4, 4, pre_draw_corner);
             int draw_result;
             if (g_world_scene.count)
                 draw_result = pal_nif_scene_draw(&g_world_scene, view);
@@ -437,14 +512,16 @@ int main(int argc, char** argv) {
                 if (frame == (g_world_scene.count ? 2u : 0u)) {
                     uint8_t center[4] = {}, corner[4] = {};
                     unsigned sample_x = g_rmode->fbWidth / 2, sample_y = g_rmode->efbHeight / 2;
-                    scene_sample(view, is_widescreen ? 16.0f / 9.0f : 4.0f / 3.0f,
-                                 &sample_x, &sample_y);
+                    bool projected = scene_sample(view, is_widescreen ? 16.0f / 9.0f : 4.0f / 3.0f,
+                                                  &sample_x, &sample_y);
                     pal_gx_read_pixel(sample_x, sample_y, center);
                     pal_gx_read_pixel(4, 4, corner);
-                    SYS_Report("[M4] GX_EFB_%s center=%u,%u,%u corner=%u,%u,%u\n",
+                    SYS_Report("[M4] GX_EFB_%s projected=%u sample=%u,%u center=%u,%u,%u corner=%u,%u,%u pre=%u,%u,%u\n",
                                (center[0] != corner[0] || center[1] != corner[1] ||
                                 center[2] != corner[2]) ? "PIXELS_OK" : "PIXELS_FAILED",
-                               center[0], center[1], center[2], corner[0], corner[1], corner[2]);
+                               projected ? 1u : 0u, sample_x, sample_y,
+                               center[0], center[1], center[2], corner[0], corner[1], corner[2],
+                               pre_draw_corner[0], pre_draw_corner[1], pre_draw_corner[2]);
                 }
                 pal_gx_present();
             }

@@ -115,6 +115,9 @@ Backend = No Audio Output
 [Interface]
 ConfirmStop = False
 PauseOnFocusLost = False
+[Analytics]
+Enabled = False
+PermissionAsked = True
 EOF
 
 cat > "$USER_DIR/Config/Logger.ini" <<EOF

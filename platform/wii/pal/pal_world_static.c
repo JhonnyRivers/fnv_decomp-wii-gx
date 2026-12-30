@@ -30,7 +30,8 @@ static int compare_base(const void* a, const void* b) {
     return (x > y) - (x < y);
 }
 
-int pal_world_read_cell(PalFile* plugin, PalStaticReference* out, size_t capacity, size_t* found) {
+static int world_read_cell(PalFile* plugin, uint32_t target_cell, PalStaticReference* out,
+                           size_t capacity, size_t* found) {
     if (!plugin || !out || !capacity || !found) return -1;
     *found = 0;
     uint32_t cell = 0;
@@ -69,7 +70,8 @@ int pal_world_read_cell(PalFile* plugin, PalStaticReference* out, size_t capacit
     qsort(bases, count, sizeof(*bases), compare_base);
     if (pal_records_init(&reader, plugin)) goto done;
     while ((next = pal_records_next(&reader, &rec)) > 0) {
-        if (*found && rec.cell_id != cell) break;
+        if (target_cell && rec.cell_id != target_cell) continue;
+        if (!target_cell && *found && rec.cell_id != cell) break;
         if (memcmp(rec.type, "REFR", 4) || (rec.flags & 0x20) || !rec.size) continue;
         void* payload; size_t bytes;
         if (pal_records_payload(&reader, &rec, 8u << 20, &payload, &bytes)) goto done;
@@ -89,7 +91,7 @@ int pal_world_read_cell(PalFile* plugin, PalStaticReference* out, size_t capacit
         StaticBase key = {0}; key.id = id;
         StaticBase* base = id ? bsearch(&key, bases, count, sizeof(*bases), compare_base) : NULL;
         if (base && have_transform) {
-            if (!*found) cell = rec.cell_id;
+            if (!*found) cell = target_cell ? target_cell : rec.cell_id;
             PalStaticReference* ref = &out[(*found)++];
             ref->reference_id = rec.form_id; ref->base_id = id; ref->cell_id = cell;
             ref->scale = scale;
@@ -105,6 +107,16 @@ int pal_world_read_cell(PalFile* plugin, PalStaticReference* out, size_t capacit
 done:
     pal_free(bases);
     return result;
+}
+
+int pal_world_read_cell(PalFile* plugin, PalStaticReference* out, size_t capacity, size_t* found) {
+    return world_read_cell(plugin, 0, out, capacity, found);
+}
+
+int pal_world_read_cell_id(PalFile* plugin, uint32_t cell_id, PalStaticReference* out,
+                           size_t capacity, size_t* found) {
+    if (!cell_id) return -1;
+    return world_read_cell(plugin, cell_id, out, capacity, found);
 }
 
 int pal_world_find_static(PalFile* plugin, PalStaticReference* out) {

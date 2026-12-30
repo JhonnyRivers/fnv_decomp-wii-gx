@@ -13,6 +13,8 @@ struct PalBsaIndex {
     Folder* folders;
     Member* members;
     char* names;
+    uint32_t* lookup;
+    uint32_t lookup_capacity;
 };
 
 static int read_at(PalFile* f, int64_t pos, void* out, size_t n) {
@@ -30,9 +32,24 @@ static int equal_path(const char* a, const char* b) {
     return *a == *b;
 }
 
+static uint32_t hash_byte(uint32_t hash, unsigned char c) {
+    if (c == '/') c = '\\';
+    if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
+    return (hash ^ c) * 16777619u;
+}
+
+static uint32_t hash_path(const char* folder, const char* file) {
+    uint32_t hash = 2166136261u;
+    while (*folder) hash = hash_byte(hash, (unsigned char)*folder++);
+    hash = hash_byte(hash, '\\');
+    while (*file) hash = hash_byte(hash, (unsigned char)*file++);
+    return hash;
+}
+
 void pal_bsa_close(PalBsaIndex* index) {
     if (!index) return;
     pal_free(index->names);
+    pal_free(index->lookup);
     pal_free(index->members);
     pal_free(index->folders);
     pal_free(index);
@@ -95,6 +112,20 @@ PalBsaIndex* pal_bsa_open(PalFile* f) {
         index->members[i].name = (uint32_t)cursor;
         cursor = (size_t)(end - index->names) + 1;
     }
+    uint32_t lookup_capacity = 1;
+    while (lookup_capacity < nm * 2u) lookup_capacity <<= 1;
+    index->lookup = pal_alloc((size_t)lookup_capacity * sizeof(*index->lookup),
+                              32, PAL_ARENA_AUTO);
+    if (!index->lookup) goto fail;
+    index->lookup_capacity = lookup_capacity;
+    memset(index->lookup, 0, (size_t)lookup_capacity * sizeof(*index->lookup));
+    for (uint32_t i = 0; i < nm; ++i) {
+        Member* member = &index->members[i];
+        uint32_t slot = hash_path(index->folders[member->folder].name,
+                                  index->names + member->name) & (lookup_capacity - 1);
+        while (index->lookup[slot]) slot = (slot + 1) & (lookup_capacity - 1);
+        index->lookup[slot] = i + 1;
+    }
     return index;
 fail:
     pal_bsa_close(index);
@@ -112,10 +143,18 @@ int pal_bsa_read(PalBsaIndex* index, const char* path, size_t limit, void** data
     char folder_name[256];
     memcpy(folder_name, path, slash - path); folder_name[slash - path] = 0;
     Member* entry = NULL;
-    for (uint32_t i = 0; i < index->members_count; ++i) {
-        Member* m = &index->members[i];
-        if (equal_path(index->folders[m->folder].name, folder_name) &&
-            equal_path(index->names + m->name, slash + 1)) { entry = m; break; }
+    if (!index->lookup || !index->lookup_capacity) return -1;
+    uint32_t slot = hash_path(folder_name, slash + 1) & (index->lookup_capacity - 1);
+    for (uint32_t probes = 0; probes < index->lookup_capacity; ++probes) {
+        uint32_t value = index->lookup[slot];
+        if (!value) break;
+        Member* candidate = &index->members[value - 1];
+        if (equal_path(index->folders[candidate->folder].name, folder_name) &&
+            equal_path(index->names + candidate->name, slash + 1)) {
+            entry = candidate;
+            break;
+        }
+        slot = (slot + 1) & (index->lookup_capacity - 1);
     }
     if (!entry) return -2;
     uint32_t bytes = entry->size & 0x3fffffffu;

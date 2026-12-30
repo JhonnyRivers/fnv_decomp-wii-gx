@@ -11,7 +11,7 @@ try {
     # Dolphin must perform EFB copies into RAM for the pixel readback.
     @('[Hacks]', 'EFBAccessEnable = True', 'EFBToTextureEnable = False',
       'DeferEFBCopies = False') | Set-Content -Encoding ASCII (Join-Path $config 'GFX.ini')
-    $image = Join-Path $root 'build/wii/world-cell-fixture.raw'
+    $image = Join-Path $root 'build/wii/world-cell-fixture-v3.raw'
     if (-not (Test-Path -LiteralPath $image)) {
         & python tools/make_dev_sd_fixture.py $image
         if ($LASTEXITCODE -ne 0) { throw 'Could not create synthetic SD image.' }

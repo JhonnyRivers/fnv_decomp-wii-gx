@@ -47,8 +47,8 @@ def create_image(path):
                   b"BSShaderPPLightingProperty", b"BSShaderTextureSet",
                   b"BSShaderPPLightingProperty", b"BSShaderTextureSet"]
     def av(translation):
-        return (struct.pack("<IIII", 0xFFFFFFFF, 0, 0xFFFFFFFF, 0) +
-                struct.pack("<3f9ffI", *translation, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0xFFFFFFFF))
+        return (struct.pack("<IIIHH", 0xFFFFFFFF, 0, 0xFFFFFFFF, 0, 0) +
+                struct.pack("<3f9ffII", *translation, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0xFFFFFFFF))
     node = av((0.1, 0, 0)) + struct.pack("<IIII", 2, 1, 3, 0)
     shape = av((0, 0, 0)) + struct.pack("<iiIiBii", 2, -1, 0, -1, 0, 5, -1)
     mesh = (struct.pack("<IHBBB", 0, 3, 0, 0, 1) +

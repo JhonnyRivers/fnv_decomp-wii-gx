@@ -72,6 +72,9 @@ $DspBackend
 [Interface]
 ConfirmStop = False
 PauseOnFocusLost = False
+[Analytics]
+Enabled = False
+PermissionAsked = True
 "@ | Set-Content -Path (Join-Path $ConfigDir "Dolphin.ini") -Encoding ASCII
 
 @"
