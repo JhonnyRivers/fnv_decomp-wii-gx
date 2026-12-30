@@ -31,6 +31,10 @@ Legenda obrigatória:
   - Integração parcial em `main` por `@codex` (2026-12-30) concluída. Self-test renomeado e chamado no boot; helpers e ADR-0003 integrados.
   - Evidência: `make -B -f Makefile.wii` → exit 0. Dolphin expanded e retail, 8 s → `[M1] COMPAT_OK`, `[M0] FRAMES_10_OK`.
   - Bloqueio atual: sondagem PowerPC de `src/bscore/*.cpp` com `-Iinclude -include platform/wii/compat/msvc_compat.h -fsyntax-only` → exit 1. Exemplos: enums sem declaração válida, agregados com construtores e `windows.h` ausente. Log local em `build/wii/bscore-probe.log`.
+
+  - Avanço M1 em 2026-12-30 por `@codex` em `main`. Substituídas declarações de enums por includes existentes, adaptados os includes de templates para GCC e o armazenamento de tipos de arquivo no Wii. Layout de `PathingAvoidNode` verificado por `static_assert`.
+  - Evidência: `powershell -ExecutionPolicy Bypass -File tools/wii_probe_bscore.ps1` → 21/29 unidades compiladas em objetos PowerPC, exit 1. Resultados e logs em `build/wii/bscore-probe/`. O build do bootstrap passou com `make -B -f Makefile.wii` (exit 0).
+  - Pendentes: 8 unidades de bscore com erros de templates, tipos e I/O. A sondagem compila separadamente e ainda não valida link do motor.
 - `[!]` **M2 — Camada PAL Base (`PAL_OS`, `PAL_Memory`, `PAL_FS`)** (`@opencode/*`, branch `feat/m2-pal-base`, worktree `.worktrees/m2-pal-base`, 2026-12-29)
   - Escopo: `PAL_OS` sobre Tuxedo (`libogc` 3.x), `PAL_Memory` estilo NVHR separando MEM1/MEM2 com telemetria e modo debug expandido, `PAL_FS` POSIX/`libfat`/`libdvm` para HDD USB 2.0 (IOS58).
   - Critério de DONE: teste automatizado lê/faz parse de `.esm`/`.bsa` de teste no Dolphin e imprime métricas de memória sem leaks/crashes.

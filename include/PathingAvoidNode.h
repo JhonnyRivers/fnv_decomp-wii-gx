@@ -18,6 +18,7 @@ public:
     float fRadius;
     float m_fPathingCostCur;
     int eType;
+    static_assert(sizeof(NiPoint3) == 12, "NiPoint3 layout");
 #else
     union
     {
@@ -56,3 +57,7 @@ public:
     void SaveGame(BGSSaveFormBuffer*);
     void LoadGame(BGSLoadFormBuffer*);
 };
+
+#if defined(GEKKO)
+static_assert(sizeof(PathingAvoidNode) == 0x24, "PathingAvoidNode layout");
+#endif
