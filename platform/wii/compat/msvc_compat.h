@@ -75,19 +75,19 @@
 #define __fnv_declspec_noalias
 #define __fnv_declspec_restrict __restrict
 
-/* MSVC integer typedefs used by decomp/source. */
+/* MSVC integer keywords used with signed/unsigned modifiers by decomp/source. */
 #include <stdint.h>
 #ifndef __int8
-typedef int8_t __int8;
+#define __int8 char
 #endif
 #ifndef __int16
-typedef int16_t __int16;
+#define __int16 short
 #endif
 #ifndef __int32
-typedef int32_t __int32;
+#define __int32 int
 #endif
 #ifndef __int64
-typedef int64_t __int64;
+#define __int64 long long
 #endif
 
 /* MSVC debug/assert helper sometimes referenced in decomp stubs. */

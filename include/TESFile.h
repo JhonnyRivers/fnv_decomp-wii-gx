@@ -3,12 +3,13 @@
 
 #if defined(GEKKO)
 #include <stdint.h>
+class _ULARGE_INTEGER;
+#ifndef FNV_WII_WINDOWS_H
 // Storage-compatible file timestamp. Convert fields explicitly at I/O boundaries.
 struct _FILETIME {
     uint32_t dwLowDateTime;
     uint32_t dwHighDateTime;
 };
-class _ULARGE_INTEGER;
 struct _SYSTEMTIME {
     uint16_t wYear, wMonth, wDayOfWeek, wDay;
     uint16_t wHour, wMinute, wSecond, wMilliseconds;
@@ -21,6 +22,7 @@ struct _WIN32_FIND_DATAA {
     char cAlternateFileName[14];
 };
 static_assert(sizeof(_WIN32_FIND_DATAA) == 320, "Win32 file data storage layout");
+#endif
 #else
 #include <windows.h>
 #endif

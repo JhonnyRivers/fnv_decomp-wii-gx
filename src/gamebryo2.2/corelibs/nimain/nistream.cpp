@@ -4446,7 +4446,12 @@ void NiStream_RegisterThread_Thunk()
     g_01267830.bhkTaskletManagerCallback_bhkThreadState_CreateThreadMemory();
 }
 
+#ifdef GEKKO
+/* Use portable SSE fallback on PowerPC Wii. Codex, 2027-01-02. */
+#include "x86_intrinsics_compat.h"
+#else
 #include <xmmintrin.h>
+#endif
 // ---------------------------------------------------------------------------
 // Stand-ins for the game's objects.
 //

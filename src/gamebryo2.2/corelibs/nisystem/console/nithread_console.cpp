@@ -17,6 +17,7 @@ struct THREADNAME_INFO
 // pdb locals: Thread
 void __cdecl SetDebuggerThreadName(unsigned long hThread, const char* nPriority)
 {
+#ifndef GEKKO
     THREADNAME_INFO info;
     info.dwType = 0x1000;
     info.szName = nPriority;
@@ -28,4 +29,9 @@ void __cdecl SetDebuggerThreadName(unsigned long hThread, const char* nPriority)
     }
     __except (-1)
     {}
+#else
+    /* Windows SEH debugger thread naming is not applicable on Wii. Codex, 2027-01-02. */
+    (void)hThread;
+    (void)nPriority;
+#endif
 }

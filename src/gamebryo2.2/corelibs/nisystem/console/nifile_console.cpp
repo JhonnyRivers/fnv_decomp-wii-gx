@@ -92,7 +92,9 @@ extern int DAT_010a2490;
 extern const char kModeReadBinary[];
 extern const char kModeWriteBinary[];
 
+#ifndef GEKKO
 typedef struct _iobuf FILE;
+#endif
 
 extern "C" int __cdecl FUN_00ec9a5e(FILE** ppFile, const char* name, const char* mode);
 void* __cdecl _NiMalloc_00aa1070(unsigned int size);

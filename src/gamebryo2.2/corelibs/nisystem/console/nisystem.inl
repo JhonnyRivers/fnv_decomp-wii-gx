@@ -8,8 +8,16 @@ int __cdecl NiSprintf(char* buffer, unsigned int size, const char* format, ...)
 {
     if (!size)
         return 1;
+#ifdef GEKKO
+    /* PowerPC EABI requires stdarg va_list instead of stack pointer arithmetic. Codex, 2027-01-02. */
+    va_list args;
+    va_start(args, format);
+    int result = vsprintf_s(buffer, size, format, args);
+    va_end(args);
+#else
     char* args = (char*)(&format + 1);
     int result = vsprintf_s(buffer, size, format, args);
+#endif
     buffer[size - 1] = 0;
     return result;
 }
