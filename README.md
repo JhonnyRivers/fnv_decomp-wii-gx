@@ -59,6 +59,7 @@ powershell -ExecutionPolicy Bypass -File tools/wii_probe_bscore.ps1
 ## Direção do projeto
 
 1. **Fase A** · Compilar o motor e obter um primeiro fluxo jogável no Dolphin com memória expandida.
+   
 2. **Fase B** · Ajustar memória, streaming e desempenho para o Wii real.
 
 As decisões estão nos [ADRs](docs/adr/). O [README original](README.upstream.md) conserva as instruções e os créditos do projeto de origem.
