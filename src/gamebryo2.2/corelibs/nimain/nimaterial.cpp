@@ -3,6 +3,10 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include "../../../../include/NiFixedString.h"
+#ifdef GEKKO
+/* Wii compat header provides CRITICAL_SECTION and Enter/LeaveCriticalSection. Codex, 2027-01-01. */
+#include <windows.h>
+#endif
 #define FNV64_NIPOINTER_INLINE_BODIES
 #include "../../../../include/NiPointer.h"
 #undef FNV64_NIPOINTER_INLINE_BODIES

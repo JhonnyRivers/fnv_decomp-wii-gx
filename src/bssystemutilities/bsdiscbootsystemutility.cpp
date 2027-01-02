@@ -3,7 +3,9 @@
 #include "../../include/BSDiscBootSystemUtility.h"
 #include "../../include/MemoryManager.h"
 
+#ifndef GEKKO
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
+#endif
 
 // @fnv 0x00af3ae0
 // pdb: BSDiscBootSystemUtility::Destroy | BSDiscBootSystemUtility.obj | debug, upstream name already matches, high
@@ -30,11 +32,16 @@ extern "C" void BSDiscBootSystemUtility_ResetVtable();
 // pdb: BSDiscBootSystemUtility::`scalar deleting destructor' | BSDiscBootSystemUtility.obj | debug, object-file run extension, low
 void* BSDiscBootSystemUtility::vf00(unsigned int flags)
 {
+#ifndef GEKKO
     __asm
     {
         mov ecx, this
         call BSDiscBootSystemUtility_ResetVtable
     }
+#else
+    /* PowerPC/Wii path avoids x86 inline assembly. Codex, 2027-01-01. */
+    BSDiscBootSystemUtility_ResetVtable();
+#endif
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

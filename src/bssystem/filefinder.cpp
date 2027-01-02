@@ -314,9 +314,13 @@ inline void DeadQ6()
 class Actor;
 bool __cdecl FileFinder_PlatformFindSingleFile(const char*);
 unsigned int __cdecl strlen(const char*);
+#ifndef GEKKO
 const char* __cdecl strrchr(const char*, int);
+#endif
 void* __cdecl _memmove(void*, const void*, unsigned int);
+#ifndef GEKKO
 void __cdecl strcat_s(char*, unsigned int, const char*);
+#endif
 #include "../../include/BSSimpleList.h"
 template <class T> inline BSSimpleList<T>::BSSimpleList() { m_item = 0; m_pkNext = 0; }
 template <class T> inline BSSimpleList<T>::~BSSimpleList() { RemoveAll(); }

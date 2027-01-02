@@ -32,6 +32,10 @@
 /* Optimization hint; no evaluation on GCC. Codex, 2026-12-30. */
 #define __assume(expression) ((void)0)
 #endif
+#ifndef __pragma
+/* MSVC __pragma(...) operator ignored on GCC. Codex, 2027-01-01. */
+#define __pragma(x)
+#endif
 #ifndef __forceinline
 #define __forceinline inline __attribute__((always_inline))
 #endif
@@ -110,5 +114,9 @@ static inline unsigned int fnv_wii_rdtsc_low(void) {
 #define __rdtsc() fnv_wii_rdtsc_low()
 #endif
 #endif /* powerpc */
+
+/* Secure-CRT helpers used throughout the decompiled MSVC sources
+ * (strcpy_s, memcpy_s, _stricmp, ...). */
+#include "msvc_crt_compat.h"
 
 #endif /* !_MSC_VER */

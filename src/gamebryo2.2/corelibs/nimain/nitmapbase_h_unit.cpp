@@ -1,5 +1,9 @@
 // gamebryo2.2/corelibs/nimain/nitmapbase_h_unit.cpp: SharedAccumulatorState (1 function)
 
+#ifdef GEKKO
+/* Wii compat header provides LPCRITICAL_SECTION and Enter/LeaveCriticalSection. Codex, 2027-01-01. */
+#include <windows.h>
+#endif
 #include "nitmapbase.inl"
 
 // 1 Nov: the included file leaves optimization off (#pragma optimize("", off) never closed); functions added below build

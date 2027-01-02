@@ -3,6 +3,10 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" int __cdecl NiStricmp(char const*, char const*);
+#ifdef GEKKO
+/* Wii atomic compat provides InterlockedIncrement/Decrement. Codex, 2027-01-01. */
+#include "../../../../include/fnv_interlocked_compat.h"
+#endif
 
 // @fnv 0x00a8ad80
 // pdb: NiNIFImageReader::CanReadFile | NiNIFImageReader.obj | retail, string-set bridge, high

@@ -68,6 +68,7 @@ S_SOURCES   :=
 INCLUDES    := \
 	-isystem $(CURDIR)/include \
 	-I$(CURDIR)/platform/wii \
+	-I$(CURDIR)/platform/wii/compat \
 	-I$(LIBOGC_INC)
 
 #---------------------------------------------------------------------------------

@@ -3,7 +3,12 @@
 class TESObjectREFR;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
+#ifdef GEKKO
+/* GCC requires a complete enum definition for PTYPE. Codex, 2027-01-01. */
+#include "PTYPE.h"
+#else
 enum PTYPE;
+#endif
 
 // pdb: class ActorPackageData, size 0x4, 0 members
 class ActorPackageData

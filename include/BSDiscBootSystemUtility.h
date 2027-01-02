@@ -1,6 +1,14 @@
 #pragma once
 
+#ifdef GEKKO
+/* GCC requires a complete enum definition for function pointer params. Codex, 2027-01-01. */
+enum BSDiscBootSystemUtility__NOTIFICATION_TYPE
+{
+    BSDISC_BOOT_NOTIFY_NONE = 0
+};
+#else
 enum BSDiscBootSystemUtility__NOTIFICATION_TYPE;
+#endif
 
 // pdb: class BSDiscBootSystemUtility, size 0x50, 4 members
 class BSDiscBootSystemUtility
