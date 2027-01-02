@@ -108,9 +108,15 @@ $(OBJ_DIR)/third_party/zlib-1.2.1/%.o: CFLAGS += -Wno-old-style-definition -Wno-
 #---------------------------------------------------------------------------------
 # Targets
 #---------------------------------------------------------------------------------
-.PHONY: all clean run
+.PHONY: all clean run hbc
 
 all: $(OUTPUT).dol
+
+hbc: $(OUTPUT).dol platform/wii/hbc/meta.xml
+	@mkdir -p $(OUT_DIR)/wii/hbc/apps/$(TARGET_NAME)
+	@cp -f $(OUTPUT).dol $(OUT_DIR)/wii/hbc/apps/$(TARGET_NAME)/boot.dol
+	@cp -f platform/wii/hbc/meta.xml $(OUT_DIR)/wii/hbc/apps/$(TARGET_NAME)/meta.xml
+	@echo "[HBC] staged $(OUT_DIR)/wii/hbc/apps/$(TARGET_NAME)/{boot.dol,meta.xml}"
 
 $(OUTPUT).dol: $(OUTPUT).elf
 	@echo "[ELF2DOL] $(notdir $@)"

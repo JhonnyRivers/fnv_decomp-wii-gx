@@ -43,6 +43,8 @@ int pal_fs_mount_dev_sd(void);
 void pal_fs_shutdown(void);
 int pal_fs_is_mounted(void);
 const char* pal_fs_get_root(void);
+/* Returns "usb", "sd", "override", or "none" to separate real USB from SD fixtures. */
+const char* pal_fs_get_backend_name(void);
 void pal_fs_set_case_insensitive_hint(int enabled);
 
 PalFile* pal_fs_open(const char* rel_path, const char* mode);
@@ -57,6 +59,9 @@ int pal_fs_exists(const char* rel_path);
 
 int pal_fs_read_file_aligned(const char* rel_path, PalArena arena,
                              void** out_ptr, size_t* out_size);
+/* Reads up to max_bytes in chunk_bytes blocks, computing a CRC32 for streaming verification. */
+int pal_fs_stream_crc32_probe(const char* rel_path, size_t chunk_bytes, size_t max_bytes,
+                              uint64_t* out_bytes, uint32_t* out_crc32);
 
 int pal_fs_probe_bethesda_header(const void* buf, size_t len,
                                  PalBethesdaHeaderInfo* out_info);

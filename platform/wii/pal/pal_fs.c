@@ -8,6 +8,7 @@
 #include <fat.h>
 #include <ogc/usbstorage.h>
 #include <sdcard/wiisd_io.h>
+#include "../../../third_party/zlib-1.2.1/zlib.h"
 #endif
 
 enum { PAL_PATH_CAPACITY = 1024 };
@@ -84,6 +85,13 @@ void pal_fs_shutdown(void) {
 
 int pal_fs_is_mounted(void) { return mounted; }
 const char* pal_fs_get_root(void) { return mounted ? root : NULL; }
+/* Backend identifier added by @codex, 2027-01-02. */
+const char* pal_fs_get_backend_name(void) {
+    if (!mounted) return "none";
+    if (owns_mount == 1) return "usb";
+    if (owns_mount == 2) return "sd";
+    return "override";
+}
 /* FAT performs case folding itself. Other roots follow their filesystem. */
 void pal_fs_set_case_insensitive_hint(int enabled) { case_hint = !!enabled; (void)case_hint; }
 
@@ -204,4 +212,40 @@ int pal_fs_read_file_aligned(const char* relative, PalArena arena,
     *out_ptr = data;
     *out_size = read;
     return 0;
+}
+
+/* Streaming CRC32 probe for real-Wii USB throughput/integrity checks. @codex, 2027-01-02. */
+int pal_fs_stream_crc32_probe(const char* rel_path, size_t chunk_bytes, size_t max_bytes,
+                              uint64_t* out_bytes, uint32_t* out_crc32) {
+    if (!out_bytes || !out_crc32 || chunk_bytes == 0 || chunk_bytes > (1u << 20)) return -1;
+    *out_bytes = 0;
+    *out_crc32 = 0;
+    PalFile* file = pal_fs_open(rel_path, "rb");
+    if (!file) return -1;
+    unsigned char* buf = (unsigned char*)pal_alloc(chunk_bytes, 32, PAL_ARENA_MEM2);
+    if (!buf) { pal_fs_close(file); return -1; }
+    uint64_t total = 0;
+    uint32_t checksum = 0;
+#ifndef PAL_FS_HOST_TEST
+    checksum = crc32(0L, Z_NULL, 0);
+#endif
+    while (max_bytes == 0 || total < (uint64_t)max_bytes) {
+        size_t want = chunk_bytes;
+        if (max_bytes > 0 && (uint64_t)want > (uint64_t)max_bytes - total)
+            want = (size_t)((uint64_t)max_bytes - total);
+        size_t got = pal_fs_read(file, buf, want);
+        if (got == 0) break;
+#ifndef PAL_FS_HOST_TEST
+        checksum = crc32(checksum, buf, (uInt)got);
+#else
+        for (size_t i = 0; i < got; ++i) checksum = (checksum * 33u) ^ buf[i];
+#endif
+        total += (uint64_t)got;
+        if (got < want) break;
+    }
+    pal_free(buf);
+    pal_fs_close(file);
+    *out_bytes = total;
+    *out_crc32 = checksum;
+    return total > 0 ? 0 : -1;
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+  <name>fnv_decomp-wii-gx</name>
+  <coder>fnv_decomp-wii-gx contributors / @codex</coder>
+  <version>0.1.0-m2</version>
+  <release_date>20270102000000</release_date>
+  <short_description>FNV native Wii port (M2/Macro-Phase A)</short_description>
+  <long_description>Native Nintendo Wii port bootstrap for fnv_decomp (PowerPC 750CL / GX / IOS58).
+
+Requirements for USB storage validation on real Wii:
+- Launch from Homebrew Channel running on IOS58 (USB 2.0).
+- Use a single FAT32 USB storage device (external power or Y-cable recommended).
+- Place your own Fallout: New Vegas PC Data/ folder at usb:/Data/.
+- No proprietary game assets or executables are included.
+- Confirm IOS_VERSION=58 in on-screen / OSReport logs at boot.</long_description>
+  <ahb_access/>
+</app>

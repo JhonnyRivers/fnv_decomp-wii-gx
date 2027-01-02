@@ -6,6 +6,7 @@
 
 #include <gccore.h>
 #include <ogc/conf.h>
+#include <ogc/ios.h>
 #include <ogc/libversion.h>
 #include <ogc/pad.h>
 #include <ogc/system.h>
@@ -415,6 +416,21 @@ int main(int argc, char** argv) {
     log_both(buf);
 
     log_memory_arenas();
+#if defined(HW_RVL)
+    {
+        /* Confirm active IOS at runtime (do not assume meta.xml preserved IOS58). @codex, 2027-01-02. */
+        const s32 ios_ver = IOS_GetVersion();
+        const s32 ios_maj = IOS_GetRevisionMajor();
+        const s32 ios_min = IOS_GetRevisionMinor();
+        std::snprintf(buf, sizeof(buf),
+                      "[M2] IOS_VERSION=%d rev=%d.%d ios58=%s",
+                      static_cast<int>(ios_ver),
+                      static_cast<int>(ios_maj),
+                      static_cast<int>(ios_min),
+                      ios_ver == 58 ? "yes" : "no");
+        log_both(buf);
+    }
+#endif
     const int memory_result = pal_mem_init();
     log_both(memory_result == 0 && pal_memory_selftest() == 0
                  ? "[M2] MEMORY_OK" : "[M2] MEMORY_FAILED");
@@ -450,6 +466,29 @@ int main(int argc, char** argv) {
 
 #ifndef FNV_WII_DEV_SD
     if (pal_fs_init(nullptr) == 0) {
+        std::snprintf(buf, sizeof(buf), "[M2] USB_MOUNT_OK backend=%s root=%s",
+                      pal_fs_get_backend_name(),
+                      pal_fs_get_root() ? pal_fs_get_root() : "?");
+        log_both(buf);
+        uint64_t probed_bytes = 0;
+        uint32_t probed_crc = 0;
+        const u64 t0 = gettime();
+        if (pal_fs_stream_crc32_probe("Data/FalloutNV.esm", 32768u, 262144u,
+                                      &probed_bytes, &probed_crc) == 0) {
+            const u64 elapsed_us = ticks_to_microsecs(gettime() - t0);
+            const unsigned kbps = elapsed_us > 0
+                ? static_cast<unsigned>((probed_bytes * 1000000ULL) / (elapsed_us * 1024ULL))
+                : 0u;
+            std::snprintf(buf, sizeof(buf),
+                          "[M2] USB_STREAM_PROBE_OK bytes=%llu crc32=0x%08x us=%llu kbps=%u",
+                          static_cast<unsigned long long>(probed_bytes),
+                          static_cast<unsigned>(probed_crc),
+                          static_cast<unsigned long long>(elapsed_us),
+                          kbps);
+            log_both(buf);
+        } else {
+            log_both("[M2] USB_STREAM_PROBE_UNAVAILABLE");
+        }
         if (load_world_scene("Data/FalloutNV.esm", "Data/Fallout - Meshes.bsa",
                              "Data/Fallout - Textures.bsa", 0x00105659))
             log_both("[M6] STATIC_REFERENCE_LOADED");

@@ -87,7 +87,15 @@ int pal_fs_selftest(void) {
         pal_fs_probe_bethesda_header(data, size, &info) || info.type != PAL_HDR_TES4)
         ++failures;
     pal_free(data);
+    /* Verify backend tag and streaming CRC32 probe. @codex, 2027-01-02. */
+    if (strcmp(pal_fs_get_backend_name(), "override") != 0) ++failures;
+    uint64_t streamed_bytes = 0;
+    uint32_t streamed_crc = 0;
+    if (pal_fs_stream_crc32_probe("fixture.bin", 16, 0, &streamed_bytes, &streamed_crc) != 0 ||
+        streamed_bytes != sizeof(fixture) || streamed_crc == 0)
+        ++failures;
     pal_fs_shutdown();
+    if (strcmp(pal_fs_get_backend_name(), "none") != 0) ++failures;
     RemoveDevice("paltest");
     return failures;
 }
